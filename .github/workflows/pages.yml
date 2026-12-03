@@ -1,4 +1,4 @@
-name: Deploy B1O Development Environment to GitHub Pages
+name: Deploy B1O Installer to GitHub Pages
 
 on:
   push:
@@ -27,42 +27,64 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Verify the complete application
+      - name: Verify B1O Installer and B1O Bridge
         run: |
           set -euo pipefail
           test -s index.html
+          test -s bridge/bridge.mjs
+          test -s bridge/install-linux.sh
+          test -s bridge/install-macos.command
+          test -s bridge/b1o-bridge.svg
           python3 - <<'PY'
           from pathlib import Path
           import re
 
           html = Path("index.html").read_text(encoding="utf-8")
           required = [
-              "<title>B1O // DEV ENVIRONMENT</title>",
+              "<title>B1O // INSTALLER</title>",
               'rel="icon"',
               'id="eyePortal"',
-              'id="mainContent"',
-              'id="terminalForm"',
+              'id="eyeCore"',
+              'id="bridgePill"',
+              'id="deviceCard"',
+              'id="installButton"',
+              'id="manualDownload"',
+              'https://b-1-o.github.io/-/',
+              "./bridge/install-linux.sh",
+              "./bridge/install-macos.command",
               "RAMP_RAW",
               "data:image/jpeg;base64,",
               "api.github.com/repos/",
-              "Download IPA",
           ]
           missing = [marker for marker in required if marker not in html]
           if missing:
-              raise SystemExit("Missing application markers: " + ", ".join(missing))
+              raise SystemExit("Missing installer markers: " + ", ".join(missing))
+          removed = [
+              "Spherical ASCII renderer · 300 columns",
+              "B1O personal system observer",
+              'class="eye-skip"',
+              'id="terminalForm"',
+              'id="mainContent"',
+          ]
+          present = [marker for marker in removed if marker in html]
+          if present:
+              raise SystemExit("Unexpected legacy UI markers: " + ", ".join(present))
           scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
-          if len(scripts) < 2:
-              raise SystemExit("Expected both the original eye renderer and app controller scripts.")
+          if len(scripts) != 2:
+              raise SystemExit("Expected the original eye renderer and installer controller scripts.")
           Path("/tmp/b1o-inline-scripts").mkdir(exist_ok=True)
           for index, script in enumerate(scripts, 1):
               Path(f"/tmp/b1o-inline-scripts/{index}.js").write_text(script, encoding="utf-8")
-          print(f"Verified {len(required)} app markers and {len(scripts)} inline scripts.")
+          print(f"Verified {len(required)} installer markers and {len(scripts)} inline scripts.")
           PY
 
+          node --check bridge/bridge.mjs
+          bash -n bridge/install-linux.sh
+          bash -n bridge/install-macos.command
           for script in /tmp/b1o-inline-scripts/*.js; do
             node --check "$script"
           done
-          echo "Eye renderer and terminal application syntax verified."
+          echo "B1O Installer and Bridge syntax verified."
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
