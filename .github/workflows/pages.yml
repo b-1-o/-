@@ -27,16 +27,42 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Verify compressed application
+      - name: Verify the complete application
         run: |
           set -euo pipefail
-          test -s app.html.gz
-          gzip -t app.html.gz
-          gzip -dc app.html.gz > "$RUNNER_TEMP/b1o-app.html"
-          grep -Fq '<title>B1O // DEV ENVIRONMENT</title>' "$RUNNER_TEMP/b1o-app.html"
-          grep -Fq 'RAMP_RAW' "$RUNNER_TEMP/b1o-app.html"
-          grep -Fq 'data:image/jpeg;base64,' "$RUNNER_TEMP/b1o-app.html"
-          echo "Application payload, original eye renderer, and reference texture verified."
+          test -s index.html
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          html = Path("index.html").read_text(encoding="utf-8")
+          required = [
+              "<title>B1O // DEV ENVIRONMENT</title>",
+              'rel="icon"',
+              'id="eyePortal"',
+              'id="mainContent"',
+              'id="terminalForm"',
+              "RAMP_RAW",
+              "data:image/jpeg;base64,",
+              "api.github.com/repos/",
+              "Download IPA",
+          ]
+          missing = [marker for marker in required if marker not in html]
+          if missing:
+              raise SystemExit("Missing application markers: " + ", ".join(missing))
+          scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
+          if len(scripts) < 2:
+              raise SystemExit("Expected both the original eye renderer and app controller scripts.")
+          Path("/tmp/b1o-inline-scripts").mkdir(exist_ok=True)
+          for index, script in enumerate(scripts, 1):
+              Path(f"/tmp/b1o-inline-scripts/{index}.js").write_text(script, encoding="utf-8")
+          print(f"Verified {len(required)} app markers and {len(scripts)} inline scripts.")
+          PY
+
+          for script in /tmp/b1o-inline-scripts/*.js; do
+            node --check "$script"
+          done
+          echo "Eye renderer and terminal application syntax verified."
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
