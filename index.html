@@ -187,7 +187,7 @@ a{color:inherit;text-decoration:none}
 .term-panel-head{height:35px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 11px;border-bottom:1px solid #292024;background:#0c0a0b;color:#c1b2b8;font-size:8px;letter-spacing:.13em;text-transform:uppercase}
 .term-panel-head span:last-child{color:#6f6268;font-size:7px}
 .term-device{display:flex;flex-direction:column;min-height:100%}
-.ascii-stage{position:relative;height:326px;min-height:270px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 55%,rgba(116,24,39,.14),transparent 65%),#070607;touch-action:none;cursor:grab;user-select:none}
+.ascii-stage{position:relative;height:438px;min-height:340px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 55%,rgba(116,24,39,.14),transparent 65%),#070607;touch-action:none;cursor:grab;user-select:none}
 .ascii-stage:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(rgba(160,43,59,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(160,43,59,.1) 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(ellipse at center,#000,transparent 78%)}
 .ascii-stage:after{content:"";position:absolute;left:8%;right:8%;bottom:8%;height:1px;background:linear-gradient(90deg,transparent,rgba(185,51,68,.3),transparent);box-shadow:0 0 25px rgba(176,42,60,.13)}
 .ascii-stage.dragging{cursor:grabbing}
@@ -217,8 +217,8 @@ a{color:inherit;text-decoration:none}
 .term-platforms{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.term-platform{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 10px;border:1px solid #453138;background:#0d090b;color:#c9b4bc;font-size:8px;white-space:nowrap;transition:.18s}.term-platform:hover{border-color:#ba4859;background:#190d11;color:#fff}.term-platform b{color:#d95c6b;font-size:8px;font-weight:500}.term-platform.active{border-color:#8e3443;color:#f0d5da}.term-platform-note{grid-column:1/-1;margin-top:2px;color:#73666c;font-size:7px;line-height:1.5}
 .terminal-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 2px 0;color:#65595f;font-size:7px;letter-spacing:.1em}.terminal-footer a{color:#9d747e}.terminal-footer a:hover{color:#edd6dc}
 .term-cursor{display:inline-block;width:6px;height:11px;margin-left:4px;vertical-align:-2px;background:#c94b5b;animation:term-blink 1s steps(2,start) infinite}@keyframes term-blink{to{visibility:hidden}}
-@media(max-width:860px){.terminal-main{width:calc(100% - 28px)}.term-grid{grid-template-columns:1fr}.term-device{min-height:0}.ascii-stage{height:300px}.term-bridge-download{grid-template-columns:1fr}.term-bridge-title{padding:0 0 8px;border-right:0;border-bottom:1px solid #2b2226}.term-bridge-title small{display:none}}
-@media(max-width:540px){.terminal-topbar{padding:0 10px}.term-top-left,.term-top-right{gap:8px}.term-path{display:none}.term-clock{display:none}.terminal-main{width:calc(100% - 18px);padding:14px 0 22px}.term-heading{align-items:flex-start}.term-heading-meta{max-width:112px;white-space:normal;line-height:1.5}.ascii-stage{height:280px}.term-device-state{grid-template-columns:1fr}.device-status-code{display:none}.term-console{grid-template-columns:1fr}.term-console-label{border-right:0;border-bottom:1px solid #2a2225}.term-install{grid-template-columns:minmax(0,1fr) auto}.term-platforms{display:grid;grid-template-columns:1fr 1fr}.term-platform{justify-content:center;padding:0 6px}.terminal-footer{align-items:flex-start;flex-direction:column;line-height:1.6}}
+@media(max-width:860px){.terminal-main{width:calc(100% - 28px)}.term-grid{grid-template-columns:1fr}.term-device{min-height:0}.ascii-stage{height:370px}.term-bridge-download{grid-template-columns:1fr}.term-bridge-title{padding:0 0 8px;border-right:0;border-bottom:1px solid #2b2226}.term-bridge-title small{display:none}}
+@media(max-width:540px){.terminal-topbar{padding:0 10px}.term-top-left,.term-top-right{gap:8px}.term-path{display:none}.term-clock{display:none}.terminal-main{width:calc(100% - 18px);padding:14px 0 22px}.term-heading{align-items:flex-start}.term-heading-meta{max-width:112px;white-space:normal;line-height:1.5}.ascii-stage{height:330px}.term-device-state{grid-template-columns:1fr}.device-status-code{display:none}.term-console{grid-template-columns:1fr}.term-console-label{border-right:0;border-bottom:1px solid #2a2225}.term-install{grid-template-columns:minmax(0,1fr) auto}.term-platforms{display:grid;grid-template-columns:1fr 1fr}.term-platform{justify-content:center;padding:0 6px}.terminal-footer{align-items:flex-start;flex-direction:column;line-height:1.6}}
 @media(prefers-reduced-motion:reduce){.term-cursor{animation:none}.scanline{animation:none}}
 
 </style>
@@ -1349,66 +1349,162 @@ a{color:inherit;text-decoration:none}
   const phoneStage = $('#phoneStage');
   const PHONE_POINTS = (() => {
     const points = [];
-    const W = 0.82, H = 1.68, R = 0.12, D = 0.075;
+    const W = 0.92, H = 1.90, R = 0.145, D = 0.078;
     const insideRounded = (x, y, w, h, r) => {
-      const ax = Math.abs(x), ay = Math.abs(y);
-      const qx = Math.max(0, ax - (w / 2 - r));
-      const qy = Math.max(0, ay - (h / 2 - r));
-      return qx * qx + qy * qy <= r * r + 1e-8 && ax <= w/2 && ay <= h/2;
+      const ax=Math.abs(x), ay=Math.abs(y);
+      const qx=Math.max(0,ax-(w/2-r)), qy=Math.max(0,ay-(h/2-r));
+      return qx*qx+qy*qy<=r*r+1e-8 && ax<=w/2 && ay<=h/2;
     };
-    // Front and rear aluminium faces.
-    for (const side of [-1, 1]) {
-      for (let yi = 0; yi <= 78; yi++) {
-        const y = -H/2 + yi * H/78;
-        for (let xi = 0; xi <= 38; xi++) {
-          const x = -W/2 + xi * W/38;
-          if (insideRounded(x, y, W, H, R)) points.push({x,y,z:side*D,nx:0,ny:0,nz:side,part:side>0?'front':'back'});
+    const addRoundedFace=(cx,cy,w,h,r,z,normal,part,nx=0,ny=0,stepX=72,stepY=148)=>{
+      for(let yi=0;yi<=stepY;yi++){
+        const y=cy-h/2+yi*h/stepY;
+        for(let xi=0;xi<=stepX;xi++){
+          const x=cx-w/2+xi*w/stepX;
+          if(insideRounded(x-cx,y-cy,w,h,r))points.push({x,y,z,nx,ny,nz:normal,part});
         }
       }
-    }
-    // Curved side wall, sampled as a continuous rounded-rectangle perimeter.
-    const cornerDefs = [
-      [ W/2-R, H/2-R, 0, Math.PI/2 ],
-      [-W/2+R, H/2-R, Math.PI/2, Math.PI ],
-      [-W/2+R,-H/2+R, Math.PI, Math.PI*1.5 ],
-      [ W/2-R,-H/2+R, Math.PI*1.5, Math.PI*2 ]
-    ];
-    const perimeter = [];
-    for (const [cx,cy,a0,a1] of cornerDefs) {
-      for (let i=0;i<=20;i++) {
-        const a=a0+(a1-a0)*i/20;
-        perimeter.push({x:cx+Math.cos(a)*R,y:cy+Math.sin(a)*R,nx:Math.cos(a),ny:Math.sin(a)});
+    };
+    const addRoundedRim=(cx,cy,w,h,r,z0,z1,part,step=34)=>{
+      const corners=[
+        [cx+w/2-r,cy+h/2-r,0,Math.PI/2],
+        [cx-w/2+r,cy+h/2-r,Math.PI/2,Math.PI],
+        [cx-w/2+r,cy-h/2+r,Math.PI,Math.PI*1.5],
+        [cx+w/2-r,cy-h/2+r,Math.PI*1.5,Math.PI*2]
+      ];
+      for(const [ox,oy,a0,a1] of corners){
+        for(let i=0;i<=step;i++){
+          const a=a0+(a1-a0)*i/step,nx=Math.cos(a),ny=Math.sin(a);
+          for(let z=z0;z<=z1+0.0005;z+=0.0075)points.push({x:ox+nx*r,y:oy+ny*r,z,nx,ny,nz:0,part});
+        }
+      }
+      const lines=[
+        [cx-w/2+r,cy+h/2,cx+w/2-r,cy+h/2,0,1],
+        [cx-w/2+r,cy-h/2,cx+w/2-r,cy-h/2,0,-1],
+        [cx-w/2,cy-h/2+r,cx-w/2,cy+h/2-r,-1,0],
+        [cx+w/2,cy-h/2+r,cx+w/2,cy+h/2-r,1,0]
+      ];
+      for(const [x0,y0,x1,y1,nx,ny] of lines){
+        const n=Math.max(8,Math.ceil(Math.hypot(x1-x0,y1-y0)*95));
+        for(let i=0;i<=n;i++){
+          const u=i/n,x=x0+(x1-x0)*u,y=y0+(y1-y0)*u;
+          for(let z=z0;z<=z1+0.0005;z+=0.0075)points.push({x,y,z,nx,ny,nz:0,part});
+        }
+      }
+    };
+    const addDisc=(cx,cy,z,r,part,normal=-1)=>{
+      for(let ring=0;ring<=8;ring++){
+        const radius=r*ring/8,count=Math.max(12,Math.round(42*ring/8));
+        for(let i=0;i<count;i++){
+          const a=i/count*Math.PI*2;
+          points.push({x:cx+Math.cos(a)*radius,y:cy+Math.sin(a)*radius,z,nx:0,ny:0,nz:normal,part});
+        }
+      }
+    };
+    const addCircleRim=(cx,cy,z,r,part,normal=-1)=>{
+      for(let ring=0;ring<3;ring++){
+        const radius=r*(0.91+ring*0.045);
+        for(let i=0;i<72;i++){
+          const a=i/72*Math.PI*2;
+          points.push({x:cx+Math.cos(a)*radius,y:cy+Math.sin(a)*radius,z,nx:0,ny:0,nz:normal,part});
+        }
+      }
+    };
+
+    // Full-volume aluminium body, sampled at a much denser resolution.
+    addRoundedFace(0,0,W,H,R,D,1,'front',0,0,88,184);
+    addRoundedFace(0,0,W,H,R,-D,-1,'back',0,0,88,184);
+    addRoundedRim(0,0,W,H,R,-D,D,'edge',48);
+
+    // Antenna breaks on the upper and lower rails.
+    for(const y of [H/2-0.11,-H/2+0.11]){
+      for(let x=-W/2+R;x<=W/2-R;x+=0.012){
+        points.push({x,y,z:D+0.001,nx:0,ny:y>0?1:-1,nz:0,part:'antenna'});
+        points.push({x,y,z:-D-0.001,nx:0,ny:y>0?1:-1,nz:0,part:'antenna'});
       }
     }
-    for (const p of perimeter) {
-      for (let z=-D;z<=D+0.001;z+=0.012) points.push({...p,z,nz:0,part:'edge'});
-    }
-    // Glass panel inset into the frame.
-    const SW=0.735, SH=1.565, SR=0.085, SZ=D+0.006;
-    for (let yi=0;yi<=88;yi++) {
-      const y=-SH/2+yi*SH/88;
-      for (let xi=0;xi<=40;xi++) {
-        const x=-SW/2+xi*SW/40;
-        if (!insideRounded(x,y,SW,SH,SR)) continue;
-        let screen='glass';
-        if (y>0.60 && Math.abs(x)<0.145 && y<0.73) screen='island';
-        else if (y>0.74) screen='status';
-        else if (y>0.28 && y<0.50 && [-0.24,-0.08,0.08,0.24].some(v=>Math.abs(x-v)<0.045)) screen='icon';
-        else if (y>-0.16 && y<0.20 && (Math.abs(y-0.12)<0.022||Math.abs(y-0.03)<0.018||Math.abs(y+0.07)<0.02||Math.abs(y+0.13)<0.016) && Math.abs(x)<0.27) screen='text';
-        else if (y<-0.57) screen='dock';
-        points.push({x,y,z:SZ,nx:0,ny:0,nz:1,part:screen});
+
+    // Edge-to-edge front glass, visible bezel, status bar and iOS-style home screen.
+    const SW=0.858,SH=1.824,SR=0.115,SZ=D+0.006;
+    for(let yi=0;yi<=188;yi++){
+      const y=-SH/2+yi*SH/188;
+      for(let xi=0;xi<=88;xi++){
+        const x=-SW/2+xi*SW/88;
+        if(!insideRounded(x,y,SW,SH,SR))continue;
+        let part='display';
+        const ax=Math.abs(x);
+        if(y>0.765&&y<0.865&&ax<0.205)part='island';
+        else if(y>0.752&&y<0.878&&ax<0.225&&ax>0.202)part='islandRim';
+        else if(y>0.845)part='status';
+        else if(y>0.40&&y<0.68&&ax<0.31)part='clock';
+        else if(y>0.05&&y<0.36&&ax<0.37)part='appIcon';
+        else if(y>-0.38&&y<=0.05&&(Math.abs(y)<0.012||Math.abs(y+0.11)<0.012||Math.abs(y+0.22)<0.012||Math.abs(y+0.33)<0.012)&&ax<0.30)part='screenText';
+        else if(y<-0.72)part='dock';
+        points.push({x,y,z:SZ,nx:0,ny:0,nz:1,part});
       }
     }
-    // Camera/speaker apertures and physical side buttons.
-    for (let i=0;i<70;i++) {
-      const a=i/70*Math.PI*2;
-      const x=Math.cos(a)*0.026, y=H/2-0.07+Math.sin(a)*0.026;
-      points.push({x,y,z:SZ+0.002,nx:0,ny:0,nz:1,part:'lens'});
+    addRoundedRim(0,0,SW,SH,SR,SZ,SZ+0.002,'bezel',30);
+    addRoundedFace(0,0.812,0.37,0.082,0.041,SZ+0.003,1,'island',0,0,48,12);
+    addDisc(0.132,0.812,SZ+0.004,0.027,'frontCamera',1);
+    addDisc(-0.125,0.812,SZ+0.004,0.017,'frontSensor',1);
+    for(let i=0;i<=38;i++){
+      const x=-0.096+i*0.192/38;
+      points.push({x,y:0.704,z:SZ+0.003,nx:0,ny:0,nz:1,part:'earpiece'});
+      points.push({x,y:0.700,z:SZ+0.003,nx:0,ny:0,nz:1,part:'earpiece'});
     }
-    for (const y of [0.34,0.16,-0.18,-0.34]) {
-      for (let z=-0.035;z<=0.035;z+=0.007) {
-        for (let s=-1;s<=1;s+=0.1) points.push({x:W/2*s,y,z,nx:1,ny:0,nz:0,part:'button'});
+
+    // Raised rear camera plate with three individually layered optical lenses.
+    const backZ=-D-0.012;
+    addRoundedFace(-0.235,0.615,0.405,0.535,0.088,backZ,-1,'cameraPlate',0,0,42,56);
+    addRoundedRim(-0.235,0.615,0.405,0.535,0.088,-D-0.026,-D-0.012,'cameraPlateEdge',28);
+    const cameras=[[-0.345,0.79],[-0.145,0.79],[-0.345,0.575]];
+    for(const [cx,cy] of cameras){
+      const z=backZ-0.019;
+      addCircleRim(cx,cy,z,0.076,'cameraRimOuter',-1);
+      addCircleRim(cx,cy,z-0.002,0.062,'cameraRimInner',-1);
+      addDisc(cx,cy,z-0.004,0.052,'cameraGlass',-1);
+      addCircleRim(cx,cy,z-0.006,0.029,'cameraInnerRing',-1);
+      addDisc(cx,cy,z-0.008,0.019,'cameraCore',-1);
+      points.push({x:cx-0.012,y:cy+0.014,z:z-0.009,nx:0,ny:0,nz:-1,part:'lensGlint'});
+    }
+    addCircleRim(-0.145,0.575,backZ-0.019,0.028,'flashRim',-1);
+    addDisc(-0.145,0.575,backZ-0.022,0.020,'flash',-1);
+    addCircleRim(-0.145,0.465,backZ-0.019,0.026,'lidarRim',-1);
+    addDisc(-0.145,0.465,backZ-0.022,0.016,'lidar',-1);
+
+    // Small etched mark on the rear glass.
+    for(let yi=0;yi<=86;yi++){
+      const y=-0.36+yi*0.72/86;
+      for(let xi=0;xi<=48;xi++){
+        const x=-0.31+xi*0.62/48;
+        if(Math.hypot(x,y+0.02)<0.12)points.push({x,y,z:-D-0.003,nx:0,ny:0,nz:-1,part:'rearEmblem'});
       }
+    }
+
+    // Real physical side keys and mute switch.
+    const addSideButton=(x,y,length,side,part)=>{
+      for(let yi=0;yi<=Math.round(length*180);yi++){
+        const yy=y-length/2+yi*length/Math.round(length*180);
+        for(let zi=0;zi<=8;zi++){
+          const z=-0.048+zi*0.096/8;
+          points.push({x:x+side*0.012,y:yy,z,nx:side,ny:0,nz:0,part});
+        }
+      }
+      for(const edge of [-1,1])for(let z=-0.05;z<=0.05;z+=0.008)
+        points.push({x:x+side*0.013,y:y+edge*length/2,z,nx:side,ny:edge,nz:0,part:'buttonEdge'});
+    };
+    addSideButton(-W/2,0.63,0.105,-1,'muteSwitch');
+    addSideButton(-W/2,0.36,0.19,-1,'volumeButton');
+    addSideButton(-W/2,0.105,0.19,-1,'volumeButton');
+    addSideButton(W/2,0.25,0.31,1,'powerButton');
+
+    // Lightning connector and precision speaker/microphone holes on the lower rail.
+    for(let i=0;i<=54;i++){
+      const x=-0.105+i*0.21/54;
+      points.push({x,y:-H/2-0.001,z:D*0.48,nx:0,ny:-1,nz:0,part:'chargingPort'});
+      points.push({x,y:-H/2-0.001,z:-D*0.48,nx:0,ny:-1,nz:0,part:'chargingPort'});
+    }
+    for(const side of [-1,1])for(let i=0;i<7;i++)for(let j=0;j<5;j++){
+      points.push({x:side*(0.17+i*0.036),y:-H/2-0.002,z:-0.025+j*0.012,nx:0,ny:-1,nz:0,part:'speakerHole'});
     }
     return points;
   })();
@@ -1420,74 +1516,113 @@ a{color:inherit;text-decoration:none}
     const width=Math.max(1,Math.floor(rect.width*dpr));
     const height=Math.max(1,Math.floor(rect.height*dpr));
     if(phoneCanvas.width!==width||phoneCanvas.height!==height){phoneCanvas.width=width;phoneCanvas.height=height;}
-    const fontSize=Math.max(9,Math.min(12,rect.width/57));
+    const fontSize=Math.max(7.5,Math.min(10.5,rect.width/78));
     phoneCtx.font=`${fontSize}px "SFMono-Regular",Consolas,"Liberation Mono",monospace`;
-    phoneCellW=fontSize*0.62;phoneCellH=fontSize*1.22;
-    phoneCols=Math.max(30,Math.floor(width/(phoneCellW*dpr)));
-    phoneRows=Math.max(18,Math.floor(height/(phoneCellH*dpr)));
+    phoneCellW=fontSize*0.61;phoneCellH=fontSize*1.14;
+    phoneCols=Math.max(40,Math.floor(width/(phoneCellW*dpr)));
+    phoneRows=Math.max(24,Math.floor(height/(phoneCellH*dpr)));
   }
   const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
-  function screenGlyph(point, brightness, t) {
+  function screenGlyph(point,brightness,now){
+    if(point.part==='island')return ' ';
+    if(point.part==='islandRim')return brightness>0.4?'-':'.';
+    if(point.part==='frontCamera'||point.part==='frontSensor')return brightness>0.58?'@':'o';
+    if(point.part==='earpiece')return '·';
+    if(point.part==='status')return brightness>0.38?':':'.';
+    if(point.part==='clock'){
+      const digits=[
+        {cx:-0.205,pattern:['111','101','101','101','111']},
+        {cx:-0.070,pattern:['101','101','111','001','001']},
+        {cx:0.070,pattern:['111','010','010','010','111']},
+        {cx:0.205,pattern:['010','110','010','010','111']}
+      ];
+      for(const digit of digits){
+        const col=Math.floor((point.x-(digit.cx-0.043))/0.029);
+        const row=Math.floor((0.65-point.y)/0.043);
+        if(col>=0&&col<3&&row>=0&&row<5)return digit.pattern[row][col]==='1'?'#':'.';
+      }
+      return '.';
+    }
+    if(point.part==='appIcon'){
+      const col=Math.floor((point.x+0.39)/0.195),row=Math.floor((0.37-point.y)/0.155);
+      const gx=(point.x+0.39)/0.195-col,gy=(0.37-point.y)/0.155-row;
+      if(gx<0.08||gx>0.92||gy<0.1||gy>0.9)return brightness>0.32?'#':'.';
+      const glyphs=['@','*','M','O','+','#','S','='];
+      return glyphs[(row*4+col+8)%glyphs.length];
+    }
+    if(point.part==='screenText')return brightness>0.57?'=':brightness>0.35?'-':'.';
+    if(point.part==='dock')return brightness>0.5?'#':'.';
+    if(point.part==='cameraPlate'||point.part==='cameraPlateEdge')return brightness>0.48?'#':'%';
+    if(point.part==='cameraRimOuter'||point.part==='cameraRimInner'||point.part==='cameraInnerRing')return brightness>0.55?'@':'O';
+    if(point.part==='cameraGlass')return brightness>0.6?'0':'o';
+    if(point.part==='cameraCore')return brightness>0.58?'@':'0';
+    if(point.part==='lensGlint')return '*';
+    if(point.part==='flash'||point.part==='lidar')return brightness>0.45?'*':'o';
+    if(point.part==='flashRim'||point.part==='lidarRim')return 'o';
+    if(point.part==='rearEmblem')return brightness>0.62?'O':'.';
+    if(point.part==='edge'||point.part==='bezel'||point.part==='buttonEdge')return brightness>0.52?'#':brightness>0.28?'+':'.';
+    if(point.part==='muteSwitch'||point.part==='volumeButton'||point.part==='powerButton'||point.part==='button')return brightness>0.42?'|':'=';
+    if(point.part==='chargingPort')return '#';
+    if(point.part==='speakerHole')return '·';
+    if(point.part==='antenna')return brightness>0.28?'-':'.';
+    if(point.part==='display'){
+      const wave=(Math.sin(now*0.001+point.x*8+point.y*10)+1)*0.06;
+      const ramp=' .,:;irsXA253hMHGS#9B&@';
+      return ramp[Math.max(0,Math.min(ramp.length-1,Math.round((brightness*0.48+wave)*(ramp.length-1))))];
+    }
+    if(point.part==='front')return brightness>0.58?'#':'+';
+    if(point.part==='back')return brightness>0.48?'%':'.';
     const ramp=' .,:;+=xX%#@';
-    if(point.part==='island') return ' '; 
-    if(point.part==='lens') return brightness>0.55?'·':' ';
-    if(point.part==='status') return brightness>0.48?':':'.';
-    if(point.part==='icon') return brightness>0.52?'+':'.';
-    if(point.part==='text') return brightness>0.64?'=':brightness>0.38?'-':'.';
-    if(point.part==='dock') return brightness>0.55?'#':'.';
-    if(point.part==='button') return brightness>0.42?'|':'.';
-    const wave=(Math.sin(t*0.001+point.x*9+point.y*5)+1)*0.04;
-    return ramp[Math.max(0,Math.min(ramp.length-1,Math.round((brightness+wave)*(ramp.length-1))))];
+    return ramp[Math.max(0,Math.min(ramp.length-1,Math.round(brightness*(ramp.length-1))))];
   }
-  function renderPhone(now) {
+  function renderPhone(now){
     requestAnimationFrame(renderPhone);
-    if(now-lastPhoneFrame<32)return;
+    if(now-lastPhoneFrame<28)return;
     lastPhoneFrame=now;
     if(!phoneCols)resizePhoneCanvas();
     const cols=phoneCols,rows=phoneRows;
-    const chars=new Array(cols*rows).fill(' '),depth=new Float32Array(cols*rows);depth.fill(-Infinity);
-    const tones=new Array(cols*rows).fill(0);
+    const chars=new Array(cols*rows).fill(' ');
+    const depth=new Float32Array(cols*rows);depth.fill(-Infinity);
+    const tones=new Uint8Array(cols*rows);
     const cy=Math.cos(phoneView.yaw),sy=Math.sin(phoneView.yaw),cp=Math.cos(phoneView.pitch),sp=Math.sin(phoneView.pitch);
-    if(!phoneView.drag){phoneView.yaw+=phoneView.vyaw;phoneView.pitch=clamp(phoneView.pitch+phoneView.vpitch,-1.15,1.15);phoneView.vyaw*=0.94;phoneView.vpitch*=0.92;if(Math.abs(phoneView.vyaw)<0.00015)phoneView.vyaw=0;if(Math.abs(phoneView.vpitch)<0.00015)phoneView.vpitch=0;if(!phoneView.vyaw)phoneView.yaw+=0.00135;}
-    const scale=Math.min(cols/1.72,rows/2.38)*phoneView.zoom;
-    const camera=3.8;
-    const light={x:-0.36,y:0.56,z:0.75};
-    const t=now;
+    if(!phoneView.drag){
+      phoneView.yaw+=phoneView.vyaw;
+      phoneView.pitch=clamp(phoneView.pitch+phoneView.vpitch,-1.18,1.18);
+      phoneView.vyaw*=0.94;phoneView.vpitch*=0.92;
+      if(Math.abs(phoneView.vyaw)<0.00015)phoneView.vyaw=0;
+      if(Math.abs(phoneView.vpitch)<0.00015)phoneView.vpitch=0;
+      if(!phoneView.vyaw)phoneView.yaw+=0.0009;
+    }
+    const xAspect=phoneCellH/phoneCellW;
+    const scale=Math.min(rows/2.02,cols/(0.92*1.9*xAspect*1.22));
+    const camera=4.1,light={x:-0.43,y:0.54,z:0.72};
     for(const point of PHONE_POINTS){
-      const x1=point.x*cy+point.z*sy;
-      const z1=-point.x*sy+point.z*cy;
-      const y2=point.y*cp-z1*sp;
-      const z2=point.y*sp+z1*cp;
-      const nx1=point.nx*cy+point.nz*sy;
-      const nz1=-point.nx*sy+point.nz*cy;
-      const ny2=point.ny*cp-nz1*sp;
-      const nz2=point.ny*sp+nz1*cp;
+      const x1=point.x*cy+point.z*sy,z1=-point.x*sy+point.z*cy;
+      const y2=point.y*cp-z1*sp,z2=point.y*sp+z1*cp;
+      const nx1=point.nx*cy+point.nz*sy,nz1=-point.nx*sy+point.nz*cy;
+      const ny2=point.ny*cp-nz1*sp,nz2=point.ny*sp+nz1*cp;
       const persp=camera/(camera-z2);
-      const gx=Math.round(cols/2+x1*scale*persp);
-      const gy=Math.round(rows/2-y2*scale*persp);
+      const gx=Math.round(cols/2+x1*scale*xAspect*persp),gy=Math.round(rows/2-y2*scale*persp);
       if(gx<0||gx>=cols||gy<0||gy>=rows)continue;
-      const index=gy*cols+gx;
-      if(z2<=depth[index])continue;
+      const index=gy*cols+gx;if(z2<=depth[index])continue;
       depth[index]=z2;
       const diffuse=Math.max(0,nx1*light.x+ny2*light.y+nz2*light.z);
-      const edgeBoost=point.part==='edge'||point.part==='button'?0.24:0;
-      const frontBoost=point.part==='glass'||point.part==='front'?0.10:0;
-      const shimmer=(Math.sin(now*0.0012+point.x*12+point.y*7)+1)*0.035;
-      const brightness=clamp(0.12+diffuse*0.78+edgeBoost+frontBoost+shimmer,0,1);
-      chars[index]=screenGlyph(point,brightness,t);
-      tones[index]=point.part==='edge'||point.part==='button'||point.part==='lens'?2:(point.part==='glass'||point.part==='front'||point.part==='icon'||point.part==='status'||point.part==='dock'?1:0);
+      const highlight=['edge','bezel','buttonEdge','cameraRimOuter','cameraRimInner','cameraInnerRing','lensGlint','flashRim','lidarRim','antenna'].includes(point.part)?0.24:0;
+      const glassBoost=['cameraGlass','cameraCore','frontCamera','flash','lidar'].includes(point.part)?0.16:0;
+      const shimmer=(Math.sin(now*0.0011+point.x*15+point.y*11)+1)*0.035;
+      const brightness=clamp(0.10+diffuse*0.78+highlight+glassBoost+shimmer,0,1);
+      chars[index]=point.char||screenGlyph(point,brightness,now);
+      tones[index]=['edge','bezel','buttonEdge','cameraRimOuter','cameraRimInner','cameraInnerRing','lensGlint','flashRim','lidarRim','antenna','muteSwitch','volumeButton','powerButton','chargingPort','speakerHole'].includes(point.part)?2:
+        ['cameraPlate','cameraPlateEdge','cameraGlass','cameraCore','frontCamera','frontSensor','flash','lidar','status','clock','appIcon','screenText','dock','islandRim','earpiece','rearEmblem'].includes(point.part)?1:0;
     }
     phoneCtx.clearRect(0,0,phoneCanvas.width,phoneCanvas.height);
-    const dpr=Math.min(window.devicePixelRatio||1,1.5);
-    const fontSize=phoneCellH/1.22;
+    const dpr=Math.min(window.devicePixelRatio||1,1.5),fontSize=phoneCellH/1.14;
     phoneCtx.font=`${fontSize*dpr}px "SFMono-Regular",Consolas,"Liberation Mono",monospace`;
     phoneCtx.textBaseline='top';
-    for(let y=0;y<rows;y++){
-      for(let x=0;x<cols;x++){
-        const i=y*cols+x,ch=chars[i];if(ch===' ')continue;
-        phoneCtx.fillStyle=tones[i]===2?'rgba(232,107,124,.95)':tones[i]===1?'rgba(205,132,144,.76)':'rgba(204,194,199,.68)';
-        phoneCtx.fillText(ch,x*phoneCellW*dpr,y*phoneCellH*dpr);
-      }
+    for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+      const i=y*cols+x,ch=chars[i];if(ch===' ')continue;
+      phoneCtx.fillStyle=tones[i]===2?'rgba(235,118,134,.98)':tones[i]===1?'rgba(218,163,173,.91)':'rgba(208,200,205,.84)';
+      phoneCtx.fillText(ch,x*phoneCellW*dpr,y*phoneCellH*dpr);
     }
   }
   phoneStage.addEventListener('pointerdown',event=>{phoneView.drag={x:event.clientX,y:event.clientY};phoneView.vyaw=0;phoneView.vpitch=0;phoneStage.classList.add('dragging');phoneStage.setPointerCapture(event.pointerId)});
