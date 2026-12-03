@@ -1,25 +1,28 @@
-# B1O / Personal OS
+# B1O // Development Environment
 
-A single-page personal world built around the Crimson Eye intro, a scroll-to-enter transition, a project index, and a small interactive terminal.
+An interactive Linux-style workspace for Rubygram and Biogram development. The opening sequence uses the original 3D spherical ASCII eye renderer from the supplied wallpaper project, including its reference texture, cursor tracking, blinking, and scroll-to-pupil transition.
 
-## Publish
+## Live site
 
-This repository uses the GitHub Pages Actions workflow at \`.github/workflows/pages.yml\`.
+https://b-1-o.github.io/-/
 
-One-time repository setup:
+## What is inside
 
-1. Open **Settings → Pages**.
-2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-3. The workflow deploys automatically after every push to \`main\`. You can also start it manually from the **Actions** tab.
+- Project switcher for Rubygram and Biogram.
+- Live public GitHub API data for branches, recent commits, Actions runs, release assets, and build metadata.
+- Build panels link to the actual GitHub prerelease IPA assets; CI panels display real workflow job steps and link to raw runner logs.
+- Terminal commands: `help`, `projects`, `status`, `branch`, `log`, `builds`, `open rubygram`, `open biogram`, `refresh`, and `clear`.
 
-Live URL: https://b-1-o.github.io/-/
+The latest published release and the tracked development branch are displayed separately. They can point to different branches; the interface does not pretend otherwise.
 
-## Project information
+## Payload format
 
-Rubygram and Biogram app versions shown on the page come from the \`versions.json\` files in their respective repositories (currently \`12.9.2\` in both checked branches). Rubygram's development branch is \`ghost-mode-dev\`; Biogram's public branch is \`main\`.
+`app.html.gz` contains the self-contained application document, original eye renderer, and the reference texture. `index.html` is a small bootstrap loader that uses the browser's `DecompressionStream` API to unpack it. To inspect or edit the source locally:
 
-Project descriptions and links are based on the repositories' README files.
+```sh
+gzip -dc app.html.gz > app.source.html
+```
 
-## Stack
+## Deploy
 
-Plain HTML, CSS and JavaScript. No package installation, build step, external UI framework, or runtime API is required.
+GitHub Pages is deployed through `.github/workflows/pages.yml` on pushes to `main`. The Pages source should be set to **GitHub Actions** under Settings → Pages.
