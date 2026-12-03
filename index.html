@@ -1,4 +1,1503 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050405"><meta name="description" content="B1O Development Environment — Rubygram and Biogram iOS development, commits, CI runs and IPA builds."><title>B1O // DEV ENVIRONMENT</title><style>html,body{margin:0;min-height:100%;background:#050405;color:#eae3e5;font:12px ui-monospace,monospace}body{display:grid;place-items:center}.boot{width:min(520px,calc(100% - 44px));border:1px solid #292225;background:#090809;padding:24px;box-sizing:border-box}.mark{color:#e35a68;letter-spacing:.18em}.bar{height:2px;background:#25171b;margin:22px 0 13px;overflow:hidden}.bar i{display:block;width:42%;height:100%;background:#bb3040;animation:load 1.4s ease-in-out infinite alternate}@keyframes load{to{width:96%}}p{color:#95888d;line-height:1.8}button{display:none;background:transparent;color:#e35a68;border:1px solid #8e1c2b;padding:9px 12px;font:inherit}a{color:#e35a68}@media(prefers-reduced-motion:reduce){.bar i{animation:none;width:100%}}</style></head><body><main class="boot"><div class="mark">B1O // BOOTSTRAP</div><div class="bar"><i></i></div><p id="status">Mounting development environment…</p><button id="retry" type="button">Retry loading</button></main><script>
-(async()=>{const status=document.getElementById("status"),retry=document.getElementById("retry");async function boot(){try{if(!( "DecompressionStream" in window))throw new Error("This browser does not support the gzip stream API. Open in a current Chrome, Firefox or Safari release.");status.textContent="Loading app payload…";const response=await fetch("app.html.gz",{cache:"no-store"});if(!response.ok)throw new Error("Payload request failed: HTTP "+response.status);const stream=response.body.pipeThrough(new DecompressionStream("gzip"));const html=await new Response(stream).text();if(!html.includes("B1O // DEV ENVIRONMENT"))throw new Error("The application payload is incomplete.");document.open();document.write(html);document.close()}catch(error){status.textContent=error.message;retry.style.display="inline-block"}}retry.addEventListener("click",boot);await boot()})();
-</script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050405">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23050405%27/%3E%3Cpath d=%27M5 32Q32 7 59 32Q32 57 5 32Z%27 fill=%27none%27 stroke=%27%23b52a3a%27 stroke-width=%273%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2710%27 fill=%27%23c83d4e%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%274%27 fill=%27%23050405%27/%3E%3C/svg%3E">
+<link rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23050405%27/%3E%3Cpath d=%27M5 32Q32 7 59 32Q32 57 5 32Z%27 fill=%27none%27 stroke=%27%23b52a3a%27 stroke-width=%273%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2710%27 fill=%27%23c83d4e%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%274%27 fill=%27%23050405%27/%3E%3C/svg%3E">
+<meta name="description" content="B1O Development Environment — Rubygram and Biogram iOS development, commits, CI runs and IPA builds.">
+<meta property="og:title" content="B1O // Development Environment">
+<meta property="og:description" content="A private terminal into the development of Rubygram and Biogram.">
+<title>B1O // DEV ENVIRONMENT</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#050405;--surface:#090809;--panel:#0d0b0c;--panel-2:#121012;
+  --line:#292225;--line-soft:#1b1719;--text:#eae3e5;--muted:#95888d;
+  --dim:#685e63;--red:#8e1c2b;--red-2:#bb3040;--hot:#e35a68;
+  --success:#a4b98d;--warning:#cda46b;--mono:"JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --side:224px;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;min-width:320px;background:var(--bg);color:var(--text);font-family:var(--mono);font-size:12px;overflow-x:hidden}
+button,input{font:inherit}
+button{color:inherit}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(190,43,59,.45);color:white}
+:focus-visible{outline:1px solid var(--hot);outline-offset:3px}
+.skip-link{position:fixed;z-index:1000;top:12px;left:12px;padding:10px 14px;background:#f4e9ec;color:#080607;transform:translateY(-160%)}
+.skip-link:focus{transform:translateY(0)}
+
+/* Full-screen eye portal — the renderer itself is the original project engine. */
+.eye-portal{position:fixed;z-index:100;inset:0;background:#030304;overflow:hidden;transform:translateZ(0);will-change:opacity}
+.eye-core{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform}
+#c{position:absolute;inset:0;display:block;width:100%;height:100%}
+.eye-shade{position:absolute;z-index:2;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 17%,rgba(0,0,0,.18) 54%,#030304 100%);mix-blend-mode:multiply}
+.eye-grid{position:absolute;z-index:3;inset:0;pointer-events:none;opacity:.12;background-image:linear-gradient(rgba(166,39,56,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(166,39,56,.12) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at center,#000,transparent 78%)}
+.eye-top,.eye-bottom{position:absolute;z-index:5;left:clamp(18px,4vw,56px);right:clamp(18px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:16px;pointer-events:none}
+.eye-top{top:clamp(18px,4vh,38px)}
+.eye-bottom{bottom:clamp(22px,4vh,44px);justify-content:center;flex-direction:column;gap:12px}
+.eye-brand{display:flex;align-items:center;gap:11px;color:rgba(244,233,236,.8);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.eye-seal{width:25px;height:25px;display:grid;place-items:center;border:1px solid rgba(206,57,74,.7);border-radius:50%;color:#ec6571;font-size:9px;box-shadow:0 0 22px rgba(170,24,43,.18)}
+.eye-meta{color:rgba(225,206,212,.55);font-size:9px;letter-spacing:.15em;text-transform:uppercase}
+.eye-message{color:rgba(236,219,224,.6);font-size:9px;letter-spacing:.25em;text-align:center;text-transform:uppercase}
+.eye-enter{display:flex;align-items:center;gap:12px;color:#eee4e7;font-size:10px;letter-spacing:.17em;text-transform:uppercase}
+.eye-enter i{display:block;width:32px;height:1px;background:linear-gradient(90deg,transparent,#ce4958)}
+.eye-enter i:last-child{transform:rotate(180deg)}
+.eye-progress{width:min(250px,64vw);height:1px;background:rgba(239,224,228,.15);overflow:hidden}
+.eye-progress span{display:block;height:100%;width:0;background:#d94b5b;box-shadow:0 0 12px #bc3043}
+.eye-skip{position:absolute;z-index:7;right:clamp(18px,4vw,56px);bottom:clamp(22px,4vh,44px);padding:9px 12px;border:1px solid rgba(242,225,231,.18);background:rgba(5,4,5,.5);color:rgba(241,225,230,.62);font-size:9px;letter-spacing:.12em;text-transform:uppercase;pointer-events:auto;cursor:pointer}
+.eye-skip:hover{border-color:#c94354;color:#fff}
+.portal-spacer{height:100svh;min-height:540px}
+
+/* The terminal workspace */
+.desktop{position:relative;min-height:100vh;background-color:var(--bg);background-image:linear-gradient(rgba(130,22,36,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(130,22,36,.035) 1px,transparent 1px);background-size:34px 34px}
+.desktop:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 70% 0%,rgba(102,16,29,.09),transparent 52%)}
+.topbar{height:48px;position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:0 17px;border-bottom:1px solid var(--line);background:rgba(7,6,7,.96);backdrop-filter:blur(16px)}
+.top-left,.top-right{display:flex;align-items:center;gap:17px;min-width:0}
+.window-dots{display:flex;gap:6px}
+.window-dots i{display:block;width:8px;height:8px;border-radius:50%;background:#50232a;border:1px solid #70303b}
+.window-dots i:nth-child(2){background:#5d4c34;border-color:#786143}
+.window-dots i:nth-child(3){background:#3b4938;border-color:#56654e}
+.top-brand{display:flex;align-items:center;gap:8px;white-space:nowrap;color:#e7dfe2;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.top-brand b{color:#df5462;font-weight:500}
+.top-path{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dim);font-size:10px}
+.top-state{display:flex;align-items:center;gap:7px;color:#9d8e93;font-size:9px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.state-dot{width:6px;height:6px;border-radius:50%;background:var(--success);box-shadow:0 0 9px rgba(164,185,141,.55)}
+.top-clock{color:#c5b7bc;font-size:10px;white-space:nowrap}
+.top-link{color:#bdaeb4;font-size:9px;letter-spacing:.11em;text-transform:uppercase}
+.top-link:hover{color:#fff}
+.mobile-menu{display:none;border:1px solid var(--line);padding:7px 9px;background:#0b090a;color:#cdbfc4;font-size:9px;text-transform:uppercase}
+
+.app-grid{position:relative;z-index:2;display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:calc(100vh - 48px)}
+.sidebar{position:sticky;top:48px;align-self:start;height:calc(100vh - 48px);min-height:580px;display:flex;flex-direction:column;border-right:1px solid var(--line);background:rgba(8,7,8,.94)}
+.side-head{padding:21px 17px 18px;border-bottom:1px solid var(--line-soft)}
+.side-overline{color:var(--dim);font-size:8px;letter-spacing:.18em;text-transform:uppercase}
+.workspace-id{display:flex;align-items:center;gap:10px;margin-top:12px}
+.workspace-icon{width:30px;height:30px;display:grid;place-items:center;border:1px solid rgba(196,48,65,.45);color:#d95766;background:rgba(125,20,35,.08);font-size:10px}
+.workspace-id strong{display:block;color:#e5dadd;font-size:11px;font-weight:500}
+.workspace-id small{display:block;margin-top:4px;color:var(--dim);font-size:8px}
+.side-section{padding:17px 10px 5px}
+.side-label{padding:0 8px 8px;color:#6d6267;font-size:8px;letter-spacing:.17em;text-transform:uppercase}
+.nav-btn{position:relative;width:100%;display:flex;align-items:center;gap:10px;padding:10px 9px;margin:1px 0;border:1px solid transparent;background:transparent;color:#91848a;text-align:left;font-size:10px;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.nav-btn .nav-icon{width:17px;color:#8a404a;text-align:center;font-size:11px}
+.nav-btn small{margin-left:auto;color:#695d63;font-size:8px}
+.nav-btn:hover{background:#110e10;color:#e9dfe2}
+.nav-btn.active{border-color:rgba(170,42,57,.25);background:rgba(113,19,32,.12);color:#f0e4e7}
+.nav-btn.active:before{content:"";position:absolute;left:-1px;top:7px;bottom:7px;width:2px;background:#ce4353;box-shadow:0 0 9px rgba(206,67,83,.4)}
+.nav-btn.active .nav-icon{color:#ed6875}
+.project-entry{display:flex;align-items:center;gap:9px;width:100%;padding:9px 8px;margin:1px 0;border:1px solid transparent;background:transparent;color:#988b90;text-align:left;cursor:pointer}
+.project-entry:hover{background:#100d0f;color:#eee}
+.project-entry.active{border-color:rgba(170,42,57,.22);background:rgba(108,18,32,.10);color:#f3e8eb}
+.project-glyph{width:20px;height:20px;display:grid;place-items:center;border:1px solid #503038;color:#dd6a77;font-size:8px}
+.project-entry span:nth-child(2){font-size:10px}
+.project-entry small{margin-left:auto;color:#6b6065;font-size:8px}
+.side-spacer{flex:1}
+.side-status{margin:12px 11px 14px;padding:12px;border:1px solid var(--line-soft);background:#090708}
+.side-status .side-label{padding:0 0 9px}
+.side-status-row{display:flex;justify-content:space-between;gap:6px;padding:4px 0;color:#908389;font-size:9px}
+.side-status-row b{color:#cfc1c6;font-weight:400}
+.side-footer{padding:12px 17px;border-top:1px solid var(--line-soft);color:#62585d;font-size:8px;line-height:1.8}
+
+.main-area{min-width:0;padding:22px clamp(15px,2.2vw,32px) 34px}
+.workspace-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:4px 0 17px;border-bottom:1px solid var(--line)}
+.crumb{color:#85777d;font-size:9px;letter-spacing:.08em}
+.crumb b{color:#d15a68;font-weight:400}
+.title-line{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.title-line h1{margin:0;color:#f0e8ea;font-family:var(--sans);font-size:clamp(21px,2.5vw,29px);font-weight:500;letter-spacing:-.045em}
+.title-line .tag{padding:4px 7px;border:1px solid rgba(190,48,66,.35);color:#d46a76;font-size:8px;letter-spacing:.12em;text-transform:uppercase}
+.head-meta{margin-top:7px;color:#84777d;font-size:9px}
+.head-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.tool-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:30px;padding:0 10px;border:1px solid var(--line);background:#0b090a;color:#b8aab0;font-size:9px;cursor:pointer;transition:border-color .18s,color .18s,background .18s}
+.tool-btn:hover{border-color:#87303b;color:white;background:#140c0f}
+.tool-btn.accent{border-color:rgba(188,49,66,.42);color:#e17a85;background:rgba(113,20,34,.10)}
+.tool-btn:disabled{opacity:.4;cursor:default}
+.view-tabs{display:flex;align-items:center;gap:2px;margin:15px 0 19px;overflow-x:auto;border-bottom:1px solid var(--line-soft)}
+.view-tab{position:relative;flex:0 0 auto;padding:10px 13px 11px;border:0;background:transparent;color:#84777d;font-size:9px;cursor:pointer}
+.view-tab:hover{color:#e9dfe2}
+.view-tab.active{color:#e7dce0}
+.view-tab.active:after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:#b93647}
+.view-tab .tab-index{margin-right:7px;color:#665b60;font-size:8px}
+
+.content{min-width:0}
+.section-kicker{display:flex;align-items:center;gap:9px;color:#c65a68;font-size:8px;letter-spacing:.18em;text-transform:uppercase}
+.section-kicker:before{content:"";width:17px;height:1px;background:#a82a3a}
+.panel{border:1px solid var(--line);background:rgba(11,9,10,.93);min-width:0}
+.panel-head{min-height:38px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 13px;border-bottom:1px solid var(--line-soft);color:#a99ba1;font-size:9px}
+.panel-head strong{color:#d6c9ce;font-weight:400}
+.panel-head .panel-meta{color:#685e63;font-size:8px;letter-spacing:.08em;text-transform:uppercase}
+.panel-body{padding:14px}
+.grid-overview{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.8fr);gap:12px}
+.project-switch{display:flex;gap:7px;margin:0 0 13px}
+.switch-btn{display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid var(--line);background:#090708;color:#93868c;font-size:9px;cursor:pointer}
+.switch-btn.active{border-color:rgba(177,46,63,.45);background:rgba(119,21,36,.12);color:#eedee2}
+.switch-btn .switch-mark{width:7px;height:7px;border-radius:50%;background:#85303b}
+.switch-btn.active .switch-mark{background:#df5967;box-shadow:0 0 9px #a92b3e}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.metric{min-height:74px;padding:11px;border:1px solid var(--line-soft);background:#090809}
+.metric-label{color:#776b71;font-size:8px;letter-spacing:.12em;text-transform:uppercase}
+.metric-value{margin-top:9px;color:#eadfe3;font-size:18px;letter-spacing:-.04em}
+.metric-value.red{color:#d86875}
+.metric-note{margin-top:3px;color:#766970;font-size:8px}
+.repo-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.repo-block{padding:12px;border:1px solid var(--line-soft);background:#090809}
+.repo-label{color:#74686e;font-size:8px;letter-spacing:.12em;text-transform:uppercase}
+.repo-value{margin-top:8px;color:#d7cbd0;font-size:10px;overflow-wrap:anywhere}
+.repo-value .branch{color:#d56a77}
+.repo-value small{display:block;margin-top:5px;color:#71666c;font-size:8px}
+.status-line{display:inline-flex;align-items:center;gap:7px;color:#b2c09d;font-size:8px;letter-spacing:.1em;text-transform:uppercase}
+.status-line i{width:6px;height:6px;border-radius:50%;background:#9fb184}
+.status-line.fail{color:#e28a90}.status-line.fail i{background:#d84b5b}
+.status-line.pending{color:#d2b17c}.status-line.pending i{background:#c79b54}
+.build-spotlight{position:relative;overflow:hidden;border:1px solid rgba(178,45,62,.32);background:linear-gradient(120deg,rgba(113,20,35,.14),rgba(10,8,9,.95) 55%)}
+.build-spotlight:after{content:"";position:absolute;right:-35px;top:-48px;width:160px;height:160px;border:1px solid rgba(160,40,55,.17);border-radius:50%;box-shadow:0 0 0 18px rgba(160,40,55,.025),0 0 0 40px rgba(160,40,55,.02);pointer-events:none}
+.build-spotlight .panel-body{position:relative;z-index:1;padding:16px}
+.build-version{display:flex;align-items:baseline;gap:8px;margin:10px 0 4px}
+.build-version strong{color:#f0e6e9;font-family:var(--sans);font-size:25px;letter-spacing:-.055em;font-weight:500}
+.build-version span{color:#d76a77;font-size:9px}
+.build-branch{color:#85787e;font-size:9px;overflow-wrap:anywhere}
+.build-data{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 13px;padding-top:12px;border-top:1px solid rgba(182,51,68,.18)}
+.build-data span{display:block;color:#70656b;font-size:8px;text-transform:uppercase;letter-spacing:.1em}
+.build-data b{display:block;margin-top:5px;color:#cfc1c6;font-size:9px;font-weight:400}
+.build-actions{display:flex;gap:7px;flex-wrap:wrap}
+.download-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid rgba(194,56,72,.46);background:rgba(133,22,39,.18);color:#f0cbd0;font-size:9px}
+.download-btn:hover{background:rgba(160,29,47,.3);border-color:#bc4657}
+.ghost-link{padding:9px 0;color:#9e8e94;font-size:9px}
+.ghost-link:hover{color:#f0dfe3}
+.split-panels{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:12px;margin-top:12px}
+.feed{display:flex;flex-direction:column}
+.feed-row{display:grid;grid-template-columns:84px minmax(0,1fr) auto;align-items:start;gap:10px;padding:11px 0;border-bottom:1px solid var(--line-soft)}
+.feed-row:last-child{border-bottom:0}
+.feed-date{color:#786d72;font-size:8px;line-height:1.7}
+.feed-message{min-width:0;color:#d2c6cb;font-size:9px;line-height:1.65;overflow-wrap:anywhere}
+.feed-message small{display:block;margin-top:4px;color:#71666c;font-size:8px}
+.hash{color:#c96b76;font-size:8px;white-space:nowrap}
+.commit-link:hover .feed-message{color:white}
+.mini-list{display:flex;flex-direction:column}
+.mini-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-soft);color:#bfb2b8;font-size:9px}
+.mini-row:last-child{border-bottom:0}
+.mini-row small{color:#72666c;font-size:8px;text-align:right}
+.branch-list{display:flex;flex-wrap:wrap;gap:6px}
+.branch-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 8px;border:1px solid var(--line-soft);background:#090809;color:#bbaeb4;font-size:8px}
+.branch-pill:before{content:"";width:5px;height:5px;border-radius:50%;background:#7e3943}
+.branch-pill.current{border-color:rgba(193,57,73,.33);color:#e0c3c9;background:rgba(112,20,32,.09)}
+.branch-pill.current:before{background:#e05b68}
+.empty{padding:24px 10px;color:#71666c;text-align:center;font-size:9px;line-height:1.8}
+.loading{color:#a18f96}
+.error-note{color:#c99b78;font-size:8px;line-height:1.7}
+.view-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin:0 0 13px}
+.view-intro h2{margin:7px 0 0;color:#eee4e7;font-family:var(--sans);font-size:22px;font-weight:500;letter-spacing:-.04em}
+.view-intro p{max-width:520px;margin:6px 0 0;color:#7f7379;font-size:9px;line-height:1.7}
+.large-feed{padding:2px 15px}
+.large-feed .feed-row{grid-template-columns:105px minmax(0,1fr) 72px;padding:14px 0}
+.large-feed .feed-message{font-size:10px}
+.large-feed .feed-message small{font-size:8px}
+.release-list,.run-list,.branch-rows{display:flex;flex-direction:column;gap:8px}
+.release-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:14px;border:1px solid var(--line-soft);background:#090809}
+.release-title{color:#e6dce0;font-size:11px}
+.release-sub{margin-top:6px;color:#7b7075;font-size:8px;line-height:1.7}
+.release-assets{display:flex;justify-content:flex-end;align-items:center;gap:7px;flex-wrap:wrap}
+.asset-link{padding:8px 10px;border:1px solid rgba(181,47,64,.35);color:#e1adb4;background:rgba(132,21,38,.1);font-size:8px;white-space:nowrap}
+.asset-link:hover{border-color:#cd5260;background:rgba(132,21,38,.22);color:#fff}
+.run-row{padding:13px;border:1px solid var(--line-soft);background:#090809}
+.run-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.run-name{color:#e4d9de;font-size:10px}
+.run-info{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;color:#7c7076;font-size:8px}
+.step-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:14px}
+.step{display:flex;align-items:center;gap:8px;min-width:0;padding:7px 8px;border:1px solid var(--line-soft);background:#080708;color:#9d9096;font-size:8px}
+.step i{width:6px;height:6px;flex:0 0 auto;border-radius:50%;background:#9db184}
+.step.fail i{background:#cf5360}.step.skipped i{background:#736970}
+.step span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.run-links{display:flex;gap:12px;margin-top:12px}
+.run-links a{color:#bc9299;font-size:8px;text-transform:uppercase;letter-spacing:.08em}
+.run-links a:hover{color:#fff}
+.branch-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:11px 13px;border:1px solid var(--line-soft);background:#090809}
+.branch-name{color:#d8cbd0;font-size:9px}
+.branch-sha{margin-top:5px;color:#766b71;font-size:8px}
+.branch-open{align-self:center;color:#b98a92;font-size:8px}
+.branch-open:hover{color:#fff}
+.term-window{margin-top:14px;border:1px solid #33272b;background:#070607;box-shadow:0 18px 54px rgba(0,0,0,.2)}
+.term-titlebar{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 11px;border-bottom:1px solid #2c2226;color:#8e8086;font-size:8px}
+.term-titlebar span:last-child{color:#5f555a}
+.term-output{height:165px;overflow:auto;padding:11px 13px;color:#ab9da3;font-size:9px;line-height:1.8}
+.term-line{white-space:pre-wrap;overflow-wrap:anywhere}
+.term-line .prompt{color:#d95968}
+.term-line .ok{color:#a9b98f}
+.term-line .dim{color:#73686d}
+.term-form{display:flex;align-items:center;gap:8px;padding:9px 13px;border-top:1px solid #251e21}
+.term-form label{color:#d55a68;white-space:nowrap;font-size:9px}
+.term-form input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#e7dce0;font-size:9px}
+.term-form input::placeholder{color:#594f54}
+.term-hint{padding:0 13px 10px;color:#5e5459;font-size:8px}
+.footer-line{display:flex;justify-content:space-between;gap:12px;margin-top:23px;padding:13px 0;border-top:1px solid var(--line-soft);color:#62585d;font-size:8px}
+.footer-line a{color:#8c7d83}
+.footer-line a:hover{color:#e5d7dc}
+.toast{position:fixed;right:18px;bottom:18px;z-index:80;max-width:min(340px,calc(100vw - 36px));padding:11px 13px;border:1px solid #68404a;background:#100b0d;color:#e6cbd1;font-size:9px;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translateY(0)}
+.scanline{position:fixed;z-index:5;left:0;right:0;top:-10%;height:1px;background:linear-gradient(90deg,transparent,rgba(177,42,57,.12),transparent);box-shadow:0 0 18px rgba(177,42,57,.09);pointer-events:none;animation:scan 14s linear infinite}
+@keyframes scan{to{top:110%}}
+.blink-cursor{display:inline-block;width:6px;height:11px;margin-left:4px;vertical-align:-2px;background:#c84555;animation:cursor 1s steps(2,end) infinite}
+@keyframes cursor{50%{opacity:0}}
+@media(max-width:1060px){:root{--side:198px}.grid-overview,.split-panels{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:760px){
+  :root{--side:0px}
+  .topbar{padding:0 10px}.top-left,.top-right{gap:9px}.top-path{display:none}.top-state{font-size:8px}.top-clock{font-size:9px}.top-link{display:none}.mobile-menu{display:inline-flex}
+  .app-grid{display:block;min-height:calc(100vh - 48px)}
+  .sidebar{position:fixed;z-index:40;top:48px;bottom:0;left:0;width:min(280px,86vw);height:auto;min-height:0;transform:translateX(-105%);transition:transform .24s ease;box-shadow:14px 0 38px rgba(0,0,0,.55)}
+  .sidebar.open{transform:translateX(0)}
+  .main-area{padding:16px 12px 28px}
+  .workspace-head{flex-direction:column}
+  .head-actions{justify-content:flex-start}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .repo-summary{grid-template-columns:1fr}
+  .release-row{grid-template-columns:1fr}
+  .release-assets{justify-content:flex-start}
+  .large-feed .feed-row{grid-template-columns:78px minmax(0,1fr);gap:8px}
+  .large-feed .hash{grid-column:2}
+  .step-list{grid-template-columns:1fr}
+  .footer-line{flex-direction:column}
+}
+@media(max-width:390px){.metric{padding:9px}.metric-value{font-size:16px}.title-line h1{font-size:21px}.switch-btn{padding:7px 8px;font-size:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#workspace">Skip intro</a>
+
+<div class="eye-portal" id="eyePortal" aria-label="Crimson Eye portal">
+  <div class="eye-core" id="eyeCore"><canvas id="c" aria-hidden="true"></canvas></div>
+  <div class="eye-shade"></div><div class="eye-grid"></div>
+  <div class="eye-top">
+    <div class="eye-brand"><span class="eye-seal">B1O</span><span>Observer / personal system</span></div>
+    <div class="eye-meta">Spherical ASCII renderer · 300 columns</div>
+  </div>
+  <div class="eye-bottom">
+    <div class="eye-message">A private window into the source</div>
+    <div class="eye-enter"><i></i> Scroll to initialize <i></i></div>
+    <div class="eye-progress"><span id="eyeProgress"></span></div>
+  </div>
+  <a class="eye-skip" href="#workspace">Enter environment ↗</a>
+</div>
+<div class="portal-spacer" aria-hidden="true"></div>
+
+<div class="desktop" id="workspace">
+  <div class="scanline"></div>
+  <header class="topbar">
+    <div class="top-left">
+      <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <a class="top-brand" href="#workspace"><b>B1O</b> / DEV ENV</a>
+      <span class="top-path">~/work/telegram-clients</span>
+    </div>
+    <div class="top-right">
+      <span class="top-state"><i class="state-dot"></i><span id="connectionText">GitHub API / connecting</span></span>
+      <span class="top-clock" id="clock">--:--:--</span>
+      <a class="top-link" href="https://github.com/b-1-o" target="_blank" rel="noopener noreferrer">source ↗</a>
+      <button class="mobile-menu" id="mobileMenu" aria-expanded="false">Menu</button>
+    </div>
+  </header>
+
+  <div class="app-grid">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-head">
+        <div class="side-overline">Development workspace</div>
+        <div class="workspace-id">
+          <div class="workspace-icon">⌘</div>
+          <div><strong>telegram-mods</strong><small>2 repositories · iOS / Swift</small></div>
+        </div>
+      </div>
+
+      <div class="side-section">
+        <div class="side-label">Environment</div>
+        <button class="nav-btn active" data-view="overview"><span class="nav-icon">▦</span>Overview <small>01</small></button>
+        <button class="nav-btn" data-view="activity"><span class="nav-icon">↳</span>Development log <small>02</small></button>
+        <button class="nav-btn" data-view="builds"><span class="nav-icon">▣</span>IPA artifacts <small>03</small></button>
+        <button class="nav-btn" data-view="logs"><span class="nav-icon">⌁</span>CI / build logs <small>04</small></button>
+        <button class="nav-btn" data-view="branches"><span class="nav-icon">⑂</span>Branches <small>05</small></button>
+      </div>
+
+      <div class="side-section">
+        <div class="side-label">Repositories</div>
+        <button class="project-entry active" data-project="rubygram">
+          <span class="project-glyph">RG</span><span>Rubygram</span><small>12.9.2</small>
+        </button>
+        <button class="project-entry" data-project="biogram">
+          <span class="project-glyph">BG</span><span>Biogram</span><small>12.9.2</small>
+        </button>
+      </div>
+
+      <div class="side-section">
+        <div class="side-label">Eye engine</div>
+        <button class="nav-btn" id="eyeDetail"><span class="nav-icon">◉</span>ASCII density <small id="eyeDensityValue">300</small></button>
+      </div>
+      <div class="side-spacer"></div>
+      <div class="side-status">
+        <div class="side-label">Remote status</div>
+        <div class="side-status-row"><span>GitHub API</span><b id="apiStatus">CONNECTING</b></div>
+        <div class="side-status-row"><span>Rubygram CI</span><b id="rubyStatus">—</b></div>
+        <div class="side-status-row"><span>Biogram CI</span><b id="bioStatus">—</b></div>
+        <div class="side-status-row"><span>App version</span><b>12.9.2</b></div>
+      </div>
+      <div class="side-footer">B1O // PERSONAL DEV ENVIRONMENT<br>READ-ONLY GITHUB MIRROR</div>
+    </aside>
+
+    <main class="main-area">
+      <div class="workspace-head">
+        <div>
+          <div class="crumb">/ home / work / telegram-clients / <b id="crumb">rubygram</b></div>
+          <div class="title-line"><h1 id="pageTitle">Rubygram</h1><span class="tag" id="pageTag">ghost-mode-dev</span></div>
+          <div class="head-meta" id="pageSubtitle">Unofficial Telegram iOS client · Ghost Mode / privacy / media archive</div>
+        </div>
+        <div class="head-actions">
+          <button class="tool-btn" id="refreshButton">↻ Sync GitHub</button>
+          <a class="tool-btn" id="repoButton" href="https://github.com/b-1-o/Rubygram" target="_blank" rel="noopener noreferrer">↗ Repository</a>
+          <a class="tool-btn accent" id="actionsButton" href="https://github.com/b-1-o/Rubygram/actions" target="_blank" rel="noopener noreferrer">Build workflow ↗</a>
+        </div>
+      </div>
+
+      <nav class="view-tabs" aria-label="Workspace views">
+        <button class="view-tab active" data-view="overview"><span class="tab-index">01</span>Overview</button>
+        <button class="view-tab" data-view="activity"><span class="tab-index">02</span>Commits / devlog</button>
+        <button class="view-tab" data-view="builds"><span class="tab-index">03</span>IPA builds</button>
+        <button class="view-tab" data-view="logs"><span class="tab-index">04</span>CI logs</button>
+        <button class="view-tab" data-view="branches"><span class="tab-index">05</span>Branches</button>
+      </nav>
+
+      <section class="content" id="mainContent" aria-live="polite">
+        <div class="empty loading">Initializing repository data<span class="blink-cursor"></span></div>
+      </section>
+
+      <section class="term-window" aria-label="Interactive terminal">
+        <div class="term-titlebar"><span>terminal / b1o@dev-env:~</span><span>bash · local command layer</span></div>
+        <div class="term-output" id="terminalOutput">
+          <div class="term-line"><span class="dim">B1O development environment — public GitHub data mirror.</span></div>
+          <div class="term-line"><span class="prompt">b1o@dev-env</span>:~$ help</div>
+          <div class="term-line"><span class="ok">Commands:</span> help · status · projects · log · builds · branches · open rubygram · open biogram · clear</div>
+        </div>
+        <form class="term-form" id="terminalForm">
+          <label for="terminalInput">b1o@dev-env:~$</label>
+          <input id="terminalInput" name="command" autocomplete="off" spellcheck="false" placeholder="enter command..." aria-label="Terminal command">
+        </form>
+        <div class="term-hint">Local command interface. GitHub actions and repository links open their official source pages.</div>
+      </section>
+
+      <div class="footer-line">
+        <span>SESSION // B1O DEVELOPMENT ENVIRONMENT</span>
+        <span><a href="https://github.com/b-1-o/Rubygram" target="_blank" rel="noopener noreferrer">RUBYGRAM</a> &nbsp;·&nbsp; <a href="https://github.com/b-1-o/Biogram" target="_blank" rel="noopener noreferrer">BIOGRAM</a></span>
+        <span id="lastSync">SYNC: WAITING</span>
+      </div>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d", { alpha: false });
+
+  // Wallpaper Engine customizable properties
+  const cfg = {
+    accent: [0.62, 0.08, 0.10], // deep muted gothic oxblood-crimson (matches original ink aesthetic)
+    asciiDetail: window.innerWidth >= 2600 ? 380 : (window.innerWidth <= 700 ? 190 : 300), // responsive dense ASCII field
+    eyeSize: 0.72,              // balanced sleek eye scale relative to monitor
+    mouseSens: 1.0,
+    autoBlink: true,
+    blinkSpeed: 0.55,           // slower, heavier, hypnotic natural blink by default
+    blinkInterval: 8.0,         // seconds between natural blinks
+    audioReactive: true,
+    showCodeBg: false,
+    antiFlicker: false,         // calm smooth mode: minimal glyph ramp, zero jitter, gentler contrast
+  };
+
+  // Rich 57-char raw code/ink ramp + silky eye-friendly minimal ramp for Soft / No-Flicker Mode
+  const RAMP_RAW  = " .'`^,:;i!l><~+-_?][}{1)(|/tfjrxnvczXJCLQ0OZmwq*#MW&8%B@$";
+  const RAMP_SOFT = " .·:-=+*#%@";
+  let activeRamp = RAMP_RAW;
+  let activeRampLen = activeRamp.length;
+
+  const CODE_BG = [
+    "class CrimsonEyeEngine(SphericalASCII):",
+    "    def project(self, nx, ny, nz, yaw, pitch):",
+    "        x1 = nx * cos(-yaw) + nz * sin(-yaw)",
+    "        z1 = -nx * sin(-yaw) + nz * cos(-yaw)",
+    "        y2 = ny * cos(pitch) - z1 * sin(pitch)",
+    "        rad = hypot(u - 0.5, v - 0.5)",
+    "        pupil_r = 0.132 * self.pupil_scale",
+    "        veins = abs(sin(ang*16 + sin(rad*26)*2.4))**10",
+    "        return ascii_ramp[density * 56]",
+  ];
+
+  // GPU-friendly pre-rendered glyph atlas (57 glyphs x 48 tonal palette rows)
+  const PAL_GRAY = 16;   // rows 0..15: chalk-white & sclera grayscale
+  const PAL_ACC  = 16;   // rows 16..31: rich accent/crimson tones
+  const PAL_MIX  = 16;   // rows 32..47: bright accent-to-white blend (iris fibers, veins)
+  const PAL_TOTAL = PAL_GRAY + PAL_ACC + PAL_MIX;
+  const atlasCanvas = document.createElement("canvas");
+  const atlasCtx = atlasCanvas.getContext("2d");
+  let atlasCellW = 6, atlasCellH = 9;
+
+  function buildGlyphAtlas() {
+    activeRamp = cfg.antiFlicker ? RAMP_SOFT : RAMP_RAW;
+    activeRampLen = activeRamp.length;
+    atlasCellW = Math.max(4, Math.ceil(CELL_W));
+    atlasCellH = Math.max(6, Math.ceil(CELL_H));
+    atlasCanvas.width = activeRampLen * atlasCellW;
+    atlasCanvas.height = PAL_TOTAL * atlasCellH;
+
+    atlasCtx.clearRect(0, 0, atlasCanvas.width, atlasCanvas.height);
+    atlasCtx.font = `${cfg.antiFlicker ? "" : "bold "}${FONT_SIZE}px Consolas, "Courier New", monospace`;
+    atlasCtx.textBaseline = "top";
+    atlasCtx.textAlign = "left";
+
+    const [ar, ag, ab] = cfg.accent;
+    const dim = cfg.antiFlicker ? 0.78 : 1.0;
+
+    for (let p = 0; p < PAL_TOTAL; p++) {
+      let r = 0, g = 0, b = 0;
+      if (p < PAL_GRAY) {
+        // Cold xerox chalk-silver grayscale (gentler in Soft Mode)
+        const k = (0.16 + (p / (PAL_GRAY - 1)) * 0.78) * dim;
+        r = k * 0.95; g = k * 0.96; b = k * 0.99;
+      } else if (p < PAL_GRAY + PAL_ACC) {
+        // Deep, moody dried-blood crimson (no neon overboost!)
+        const idx = p - PAL_GRAY;
+        const k = (0.14 + (idx / (PAL_ACC - 1)) * 0.88) * (cfg.antiFlicker ? 0.86 : 1.0);
+        r = Math.min(1, ar * k);
+        g = Math.min(1, (ag + 0.015) * k);
+        b = Math.min(1, (ab + 0.020) * k);
+      } else {
+        // Clean muted crimson -> cold chalk-silver transition
+        const idx = p - (PAL_GRAY + PAL_ACC);
+        const m = idx / (PAL_MIX - 1);
+        r = Math.min(1, (ar * 0.94 * (1 - m) + 0.88 * m) * dim);
+        g = Math.min(1, ((ag + 0.02) * (1 - m) + 0.89 * m) * dim);
+        b = Math.min(1, ((ab + 0.025) * (1 - m) + 0.92 * m) * dim);
+      }
+
+      atlasCtx.fillStyle = `rgb(${(r * 255) | 0},${(g * 255) | 0},${(b * 255) | 0})`;
+      const py = p * atlasCellH;
+      for (let i = 1; i < activeRampLen; i++) {
+        atlasCtx.fillText(activeRamp[i], i * atlasCellW, py);
+      }
+    }
+  }
+
+  window.wallpaperPropertyListener = {
+    applyUserProperties(props) {
+      let needAtlas = false;
+      let needResize = false;
+      if (props.accentcolor && props.accentcolor.value) {
+        const parts = props.accentcolor.value.split(" ").map(Number);
+        if (parts.length === 3 && !parts.some(Number.isNaN)) {
+          cfg.accent = parts;
+          needAtlas = true;
+        }
+      }
+      if (props.asciidetail) {
+        const val = Math.max(160, Math.min(420, Math.round(Number(props.asciidetail.value) || 300)));
+        if (val !== cfg.asciiDetail) {
+          cfg.asciiDetail = val;
+          needResize = true;
+        }
+      }
+      if (props.eyesize) {
+        const val = Math.max(0.40, Math.min(1.20, Number(props.eyesize.value) || 0.72));
+        if (Math.abs(val - cfg.eyeSize) > 0.001) {
+          cfg.eyeSize = val;
+          needResize = true;
+        }
+      }
+      if (props.mousesensitivity) cfg.mouseSens = Number(props.mousesensitivity.value) || 1.0;
+      if (props.autoblink !== undefined) cfg.autoBlink = Boolean(props.autoblink.value);
+      if (props.blinkspeed) cfg.blinkSpeed = Math.max(0.15, Math.min(2.5, Number(props.blinkspeed.value) || 0.55));
+      if (props.blinkinterval) cfg.blinkInterval = Math.max(1.5, Math.min(25.0, Number(props.blinkinterval.value) || 8.0));
+      if (props.audioreactive !== undefined) cfg.audioReactive = Boolean(props.audioreactive.value);
+      if (props.showcodebg !== undefined) cfg.showCodeBg = Boolean(props.showcodebg.value);
+      if (props.antiflicker !== undefined) {
+        const val = Boolean(props.antiflicker.value);
+        if (val !== cfg.antiFlicker) {
+          cfg.antiFlicker = val;
+          needAtlas = true;
+        }
+      }
+      if (needResize) resize();
+      else if (needAtlas) buildGlyphAtlas();
+    }
+  };
+
+  // Wallpaper Engine Audio Listener (bass transients trigger sharp glitch pulses)
+  let audioBass = 0.0, prevBass = 0.0;
+  if (window.wallpaperRegisterAudioListener) {
+    window.wallpaperRegisterAudioListener((audioArray) => {
+      if (!cfg.audioReactive || !audioArray || audioArray.length < 16) return;
+      let sum = 0;
+      for (let i = 0; i < 10; i++) sum += audioArray[i] + audioArray[i + 64];
+      const bass = Math.min(1.5, sum / 14.0);
+      const jump = bass - prevBass;
+      prevBass = bass;
+      audioBass = bass;
+      if (jump > 0.28 && glitchPulse < 0.35) {
+        glitchPulse = Math.min(1.0, jump * 1.45);
+      }
+    });
+  }
+
+  // Native full-resolution reference crimson ink eye texture
+  let texData = null, texW = 0, texH = 0;
+  const img = new Image();
+  img.onload = () => {
+    const oc = document.createElement("canvas");
+    texW = Math.min(768, img.naturalWidth || 736);
+    texH = Math.min(768, img.naturalHeight || 736);
+    oc.width = texW;
+    oc.height = texH;
+    const octx = oc.getContext("2d");
+    octx.drawImage(img, 0, 0, texW, texH);
+    texData = octx.getImageData(0, 0, texW, texH).data;
+  };
+  img.src = "data:image/jpeg;base64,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";
+
+  // Precomputed full-screen per-cell geometry tables
+  let W = 0, H = 0, eyeCols = 300, eyeRows = 120;
+  let CELL_W = 6, CELL_H = 9, FONT_SIZE = 9, offX = 0, offY = 0;
+  let grain, tAx, tAy, tNx, tNy, tNz, tTiltX, tTiltY, tArch, tSkinN, tLashU, tLashL, tVignette, tPullMask;
+  let rowShift = new Int16Array(400);
+
+  function hashNoise(x, y, seed) {
+    return 0.5 + 0.5 * (
+      Math.sin(x * 2.3 + y * 3.1 + seed) * 0.45 +
+      Math.cos(x * 5.7 - y * 4.9 + seed * 1.6) * 0.30 +
+      Math.sin(x * 13.1 + y * 11.7 - seed * 2.1) * 0.15 +
+      Math.cos(x * 27.3 - y * 23.9 + seed * 0.7) * 0.10
+    );
+  }
+
+  function smoothstep(e0, e1, x) {
+    const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0 + 1e-6)));
+    return t * t * (3 - 2 * t);
+  }
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
+    W = Math.floor(window.innerWidth * dpr);
+    H = Math.floor(window.innerHeight * dpr);
+    canvas.width = W;
+    canvas.height = H;
+    ctx.imageSmoothingEnabled = false;
+
+    // 100% full-screen seamless ASCII grid (zero vertical black cutoff bars on 16:9 / 21:9!)
+    eyeCols = cfg.asciiDetail;
+    CELL_W = W / eyeCols;
+    CELL_H = CELL_W * 1.46; // crisp monospace terminal aspect
+    eyeRows = Math.max(40, Math.ceil(H / CELL_H));
+    FONT_SIZE = Math.max(6, Math.round(CELL_H * 1.08));
+    offX = 0;
+    offY = Math.floor((H - eyeRows * CELL_H) * 0.5);
+
+    const n = eyeCols * eyeRows;
+    grain = new Float32Array(n);
+    tAx = new Float32Array(n);
+    tAy = new Float32Array(n);
+    tNx = new Float32Array(n);
+    tNy = new Float32Array(n);
+    tNz = new Float32Array(n);
+    tTiltX = new Float32Array(n);
+    tTiltY = new Float32Array(n);
+    tArch = new Float32Array(n);
+    tSkinN = new Float32Array(n);
+    tLashU = new Float32Array(n);
+    tLashL = new Float32Array(n);
+    tVignette = new Float32Array(n);
+    tPullMask = new Float32Array(n);
+    rowShift = new Int16Array(eyeRows + 4);
+
+    // Isotropic eye coordinate scaling controlled by cfg.eyeSize (clean breathing room on desktop!)
+    const unitPx = Math.min(W * 0.5625, H) * 0.50 * cfg.eyeSize;
+    const invUnit = 1.0 / Math.max(10, unitPx);
+    const halfW = W * 0.5, halfH = H * 0.5;
+    const rSphere = 1.18, rSphere2 = rSphere * rSphere, invR = 1.0 / rSphere;
+    let s = 6661337;
+
+    for (let r = 0; r < eyeRows; r++) {
+      const py = offY + (r + 0.5) * CELL_H;
+      const ay = (py - halfH) * invUnit;
+      const nyScreen = (py - halfH) / Math.max(1, halfH);
+      for (let c = 0; c < eyeCols; c++) {
+        const idx = r * eyeCols + c;
+        const px = (c + 0.5) * CELL_W;
+        const ax = (px - halfW) * invUnit;
+        const nxScreen = (px - halfW) / Math.max(1, halfW);
+
+        tAx[idx] = ax;
+        tAy[idx] = ay;
+        tNx[idx] = ax * invR;
+        tNy[idx] = ay * invR;
+        const r2 = ax * ax + ay * ay;
+        tNz[idx] = r2 < rSphere2 ? Math.sqrt(rSphere2 - r2) * invR : 0.0;
+
+        const tx = ax * 0.97 + ay * 0.20;
+        const ty = -ax * 0.20 + ay * 0.97;
+        tTiltX[idx] = tx;
+        tTiltY[idx] = ty;
+        const abx = Math.abs(tx);
+        if (abx < 1.46) {
+          const u = 1.0 - (tx / 1.46) * (tx / 1.46);
+          // Exponent 0.86 creates crisp, sharp almond corners where upper & lower lids meet cleanly!
+          tArch[idx] = Math.pow(Math.max(0, u), 0.86);
+        } else {
+          tArch[idx] = 0.0;
+        }
+
+        // Smooth skin blink-pull mask: only skin directly above/below the eyelid moves during blinks (zero side seams!)
+        tPullMask[idx] = smoothstep(1.68, 0.95, abx) * smoothstep(1.55, 0.35, Math.abs(ty));
+
+        // Organic radial screen fade so grunge dissolves smoothly near monitor edges with zero box cutoff
+        const ed = Math.hypot(nxScreen * 0.92, nyScreen * 0.96);
+        tVignette[idx] = 1.0 - smoothstep(0.68, 1.18, ed) * 0.82;
+
+        tSkinN[idx] = hashNoise(ax * 7.8, ay * 8.8, 2.4);
+        tLashU[idx] =
+          Math.sin(tx * 28.0 + Math.sin(ty * 17.0) * 2.2) +
+          0.62 * Math.cos(tx * 53.0 - ty * 12.0) +
+          0.25 * Math.sin(tx * 89.0 + ty * 7.0);
+        tLashL[idx] =
+          Math.sin(tx * 24.0 - Math.cos(ty * 15.0) * 1.9) +
+          0.55 * Math.cos(tx * 47.0 + ty * 11.0);
+
+        s = (s * 1664525 + 1013904223) >>> 0;
+        grain[idx] = ((s / 4294967296) - 0.5) * 0.14;
+      }
+    }
+
+    buildGlyphAtlas();
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  // Pointer tracking (mouse + touch)
+  let targetMX = 0.0, targetMY = 0.0;
+  let lastMoveTime = performance.now() * 0.001;
+  let clickPulse = 0.0, glitchPulse = 0.0;
+  let blinkT = -1.0, nextBlink = 5.5;
+
+  function updatePointer(clientX, clientY) {
+    targetMX = Math.max(-1, Math.min(1, (clientX / window.innerWidth) * 2 - 1));
+    targetMY = Math.max(-1, Math.min(1, (clientY / window.innerHeight) * 2 - 1));
+    lastMoveTime = performance.now() * 0.001;
+  }
+  window.addEventListener("mousemove", (e) => updatePointer(e.clientX, e.clientY));
+  window.addEventListener("mousedown", () => {
+    blinkT = 0.0;
+    clickPulse = 1.0;
+    glitchPulse = 0.85;
+  });
+  window.addEventListener("touchmove", (e) => {
+    if (e.touches.length > 0) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+  window.addEventListener("touchstart", (e) => {
+    if (e.touches.length > 0) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+    blinkT = 0.0; clickPulse = 1.0; glitchPulse = 0.75;
+  }, { passive: true });
+
+  // Gaze spring physics state
+  let yaw = 0, pitch = 0, vyaw = 0, vpitch = 0, pupilScale = 1.0;
+  let prevTime = performance.now() * 0.001;
+
+  // Fast bilinear texture lookup (zero allocations)
+  let sr = 0.35, sg = 0.08, sb = 0.09;
+  function sampleTexBilinear(u, v) {
+    if (!texData) { sr = 0.35; sg = 0.08; sb = 0.09; return; }
+    const fx = Math.max(0, Math.min(texW - 1.001, u * (texW - 1)));
+    const fy = Math.max(0, Math.min(texH - 1.001, v * (texH - 1)));
+    const x0 = fx | 0, y0 = fy | 0;
+    const dx = fx - x0, dy = fy - y0;
+    const w00 = (1 - dx) * (1 - dy), w10 = dx * (1 - dy);
+    const w01 = (1 - dx) * dy,       w11 = dx * dy;
+    const p00 = (y0 * texW + x0) * 4;
+    const p10 = p00 + 4;
+    const p01 = p00 + texW * 4;
+    const p11 = p01 + 4;
+    const inv = 1 / 255;
+    sr = (texData[p00] * w00 + texData[p10] * w10 + texData[p01] * w01 + texData[p11] * w11) * inv;
+    sg = (texData[p00 + 1] * w00 + texData[p10 + 1] * w10 + texData[p01 + 1] * w01 + texData[p11 + 1] * w11) * inv;
+    sb = (texData[p00 + 2] * w00 + texData[p10 + 2] * w10 + texData[p01 + 2] * w01 + texData[p11 + 2] * w11) * inv;
+  }
+
+  function frame(nowMs) {
+    const t = nowMs * 0.001;
+    const dt = Math.min(0.05, Math.max(0.001, t - prevTime));
+    prevTime = t;
+
+    // Gentle organic idle gaze if cursor hasn't moved for 6+ seconds
+    let mx = targetMX, my = targetMY;
+    if (t - lastMoveTime > 6.0) {
+      mx = Math.sin(t * 0.45) * 0.46 + Math.cos(t * 0.95) * 0.14;
+      my = Math.cos(t * 0.36) * 0.28;
+    }
+
+    // Customizable slow, organic blink that seals 100% cleanly shut
+    if (cfg.autoBlink && t > nextBlink && blinkT < 0) {
+      blinkT = 0.0;
+      const jitter = (Math.sin(t * 1.9) * 0.5 + 0.5) * (cfg.blinkInterval * 0.45);
+      nextBlink = t + cfg.blinkInterval + jitter;
+    }
+    let manualBlink = 0.0;
+    if (blinkT >= 0) {
+      const blinkDur = 0.25 / Math.max(0.15, cfg.blinkSpeed);
+      blinkT += dt;
+      if (blinkT < blinkDur) {
+        const u = blinkT / blinkDur;
+        // Smooth close (0..0.34), tiny natural hold shut (0.34..0.44), heavier slow open (0.44..1.0)
+        if (u < 0.34) {
+          manualBlink = Math.sin((u / 0.34) * Math.PI * 0.5);
+        } else if (u < 0.44) {
+          manualBlink = 1.0;
+        } else {
+          manualBlink = Math.sin((1.0 - (u - 0.44) / 0.56) * Math.PI * 0.5);
+        }
+      } else {
+        blinkT = -1.0;
+      }
+    }
+
+    clickPulse = Math.max(0, clickPulse - dt * 2.2);
+    glitchPulse = Math.max(0, glitchPulse - dt * 3.5);
+
+    // Gentle calm micro-motion (zero buzzing jitter in Soft / No-Flicker Mode!)
+    const saccX = cfg.antiFlicker ? 0.0 : (0.005 * Math.sin(t * 2.1) + 0.0025 * Math.cos(t * 4.7));
+    const saccY = cfg.antiFlicker ? 0.0 : (0.004 * Math.cos(t * 1.9) + 0.0020 * Math.sin(t * 4.1));
+    const sens = cfg.mouseSens;
+    const desYaw = Math.max(-0.62, Math.min(0.62, mx * 0.56 * sens + saccX));
+    const desPitch = Math.max(-0.46, Math.min(0.46, my * 0.44 * sens + saccY));
+
+    const stiff = cfg.antiFlicker ? 38.0 : 72.0;
+    const damp  = cfg.antiFlicker ? 13.0 : 15.0;
+    vyaw += ((desYaw - yaw) * stiff - vyaw * damp) * dt;
+    vpitch += ((desPitch - pitch) * stiff - vpitch * damp) * dt;
+    yaw += vyaw * dt;
+    pitch += vpitch * dt;
+
+    const distC = Math.hypot(mx, my);
+    const proximity = Math.max(0, Math.min(1, 1.0 - distC / 0.85));
+    const threat = Math.min(1.25, proximity * 0.85 + clickPulse * 0.9 + (cfg.audioReactive ? audioBass * 0.4 : 0));
+
+    const desPupil = 1.12 - 0.46 * proximity - 0.25 * clickPulse;
+    pupilScale += (desPupil - pupilScale) * Math.min(1.0, dt * 10.0);
+
+    const baseOpen = 0.72 - 0.14 * clickPulse - 0.06 * proximity;
+    // Closes all the way to 0.0 (no peeking gap during blink!)
+    const lidOpen = Math.max(0.0, Math.min(0.88, baseOpen * (1.0 - manualBlink)));
+    const openFactor = Math.min(1.0, lidOpen / 0.30);
+
+    ctx.fillStyle = "#030304";
+    ctx.fillRect(0, 0, W, H);
+
+    if (cfg.showCodeBg) {
+      ctx.font = `${Math.max(12, Math.round(H * 0.013))}px Consolas, monospace`;
+      ctx.fillStyle = "rgba(92, 86, 88, 0.20)";
+      const lh = Math.round(H * 0.023);
+      for (let y = lh; y < H; y += lh) {
+        const line = CODE_BG[((y / lh) | 0) % CODE_BG.length];
+        ctx.fillText(line, Math.round(W * 0.028), y);
+      }
+    }
+
+    rowShift.fill(0);
+    if (!cfg.antiFlicker && glitchPulse > 0.05) {
+      let seed = ((t * 48) | 0) * 2654435761;
+      const count = (6 + glitchPulse * 18) | 0;
+      for (let k = 0; k < count; k++) {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        const rr = 2 + (seed % (eyeRows - 4));
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        rowShift[rr] = ((seed % 41) - 20);
+      }
+    }
+
+    const cy = Math.cos(-yaw), sy = Math.sin(-yaw);
+    const cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const irisOuter = 0.34;
+    const pupilR = 0.132 * pupilScale;
+    const gazeLidShift = pitch * 0.30;
+    const cornerY = gazeLidShift * 0.22; // exact shared baseline so corners ALWAYS meet cleanly!
+    const invPupilFactor = (1.0 / Math.max(0.48, pupilScale) - 1.0) * 0.52;
+    const cw = atlasCellW, ch = atlasCellH;
+    const blinkPull = (0.72 - lidOpen) * 0.20;
+
+    for (let r = 0; r < eyeRows; r++) {
+      const py = (offY + r * CELL_H) | 0;
+      const shC = rowShift[r];
+      const rowOff = r * eyeCols;
+      const rowBoost = (glitchPulse > 0.05 && shC !== 0 && (r % 3 === 0)) ? glitchPulse * 0.45 : 0.0;
+
+      for (let c = 0; c < eyeCols; c++) {
+        const sc = shC === 0 ? c : (c - shC + eyeCols) % eyeCols;
+        const idx = rowOff + sc;
+
+        const ax = tAx[idx], ay = tAy[idx];
+        const tiltX = tTiltX[idx], tiltY = tTiltY[idx];
+        const absTiltX = Math.abs(tiltX);
+        const arch = tArch[idx];
+
+        // Upper & lower lids share cornerY and meet 100% seamlessly at the corners AND when fully shut!
+        const midShift = gazeLidShift * 0.38 * arch * openFactor;
+        const upperY = cornerY + midShift - lidOpen * 0.90 * arch;
+        const lowerY = cornerY + midShift + lidOpen * 0.78 * arch;
+        const insideLids = (lidOpen > 0.012) && (tiltY > upperY) && (tiltY < lowerY) && (absTiltX < 1.46);
+
+        let toneMode = 0;
+        let lum = 0.02;
+        let mixWhite = 0.0;
+
+        if (insideLids) {
+          const nx = tNx[idx], ny = tNy[idx], nz = tNz[idx];
+          const x1 = nx * cy + nz * sy;
+          const z1 = -nx * sy + nz * cy;
+          const y2 = ny * cp - z1 * sp;
+          const z2 = ny * sp + z1 * cp;
+
+          const proj = 0.54 / Math.max(0.35, z2 + 0.50);
+          const uIris = 0.50 + x1 * proj;
+          const vIris = 0.50 + y2 * proj;
+          const du = uIris - 0.50, dv = vIris - 0.50;
+          const rad = Math.hypot(du, dv);
+          const ang = Math.atan2(dv, du);
+
+          if (rad >= irisOuter) {
+            const mainVeins = Math.pow(Math.abs(Math.sin(ang * 15.0 + Math.sin(rad * 24.0) * 2.3)), 10.0);
+            const microVeins = 0.55 * Math.pow(Math.abs(Math.sin(ang * 31.0 - Math.cos(rad * 36.0) * 1.9)), 12.0);
+            const veins = Math.min(1.0, (mainVeins + microVeins) * smoothstep(irisOuter, irisOuter + 0.18, rad));
+
+            const splat = hashNoise(uIris * 28.0, vIris * 28.0, 3.1);
+            const scratch = (Math.abs(Math.sin(vIris * 120.0 + Math.cos(uIris * 18.0))) > 0.965) && (splat > 0.60);
+            if (splat > 0.88 || scratch) {
+              lum = 0.02;
+            } else {
+              const sh = Math.max(0.18, Math.min(0.88, 0.86 - (rad - irisOuter) * 1.18 - 0.22 * (1.0 - nz)));
+              if (veins > 0.26) {
+                toneMode = 1;
+                lum = Math.min(0.85, sh * 0.80 + veins * 0.32);
+              } else if (veins > 0.14) {
+                toneMode = 2;
+                lum = sh * 0.90;
+                mixWhite = Math.max(0.0, 1.0 - veins * 2.4);
+              } else {
+                toneMode = 0;
+                lum = sh;
+              }
+            }
+          } else if (rad < pupilR) {
+            lum = 0.01;
+          } else {
+            const warpZ = smoothstep(irisOuter, 0.06, rad);
+            const radW = rad * (1.0 + warpZ * invPupilFactor);
+            sampleTexBilinear(0.50 + Math.cos(ang) * radW, 0.50 + Math.sin(ang) * radW);
+            const refLum = 0.30 * sr + 0.59 * sg + 0.11 * sb;
+
+            const shard =
+              Math.pow(Math.abs(Math.sin(ang * 7.0 + 0.35)), 11.0) * 0.82 +
+              Math.pow(Math.abs(Math.cos(ang * 15.0 - 0.8)), 14.0) * 0.68 +
+              Math.pow(Math.abs(Math.sin(ang * 29.0 + rad * 24.0)), 7.0) * 0.52 +
+              Math.pow(Math.abs(Math.cos(ang * 54.0 - rad * 18.0)), 9.0) * 0.32;
+
+            const dCol = rad - (pupilR + 0.045);
+            const collarette = Math.exp(-(dCol * dCol) / 0.00055) * (0.45 + 0.55 * Math.sin(ang * 22.0 + rad * 40.0));
+
+            const dRim = rad - (irisOuter - 0.052);
+            const rimF = Math.exp(-(dRim * dRim) / 0.0018) * (0.45 + 0.85 * hashNoise(ang * 6.0, rad * 26.0, 1.7));
+
+            const iWhite = Math.min(1.0, (refLum > 0.39 ? 0.90 : 0.0) + shard * 0.78 + rimF * 0.85 + collarette * 0.40);
+            // Crisp dark-crimson radial spokes radiating from the pupil (matching reference screenshot!)
+            const spokes =
+              Math.pow(Math.abs(Math.sin(ang * 9.0 + 0.25)), 6.0) * 0.72 +
+              Math.pow(Math.abs(Math.cos(ang * 17.0 - 0.6)), 8.0) * 0.45;
+            const innerSpokeMask = smoothstep(irisOuter - 0.02, pupilR + 0.03, rad);
+            const iFib = 0.36 + 0.64 * Math.abs(Math.sin(ang * 42.0 + Math.sin(rad * 34.0) * 1.8));
+            const iAcc = Math.min(0.95, (0.38 + 0.48 * sr + 0.32 * iFib + spokes * innerSpokeMask * 0.55) * (1.0 + 0.28 * threat));
+
+            // Keep outer iris & shards crisp cold silver-white, while red spokes stay rich deep oxblood!
+            if (iWhite >= 0.62 && (spokes * innerSpokeMask < 0.46)) {
+              toneMode = 0;
+              lum = Math.min(0.94, 0.55 + iWhite * 0.38);
+            } else if (iWhite > 0.36 && (spokes * innerSpokeMask < 0.52)) {
+              toneMode = 2;
+              lum = Math.max(iAcc, iWhite * 0.88);
+              mixWhite = Math.min(1.0, (iWhite - 0.28) * 1.35);
+            } else {
+              toneMode = 1;
+              lum = iAcc * 0.86;
+            }
+
+            if (rad >= irisOuter - 0.030) {
+              lum *= 0.20;
+              toneMode = 1;
+            }
+          }
+
+          const s1dx = ax + 0.18 - yaw * 0.45, s1dy = ay + 0.16 - pitch * 0.45;
+          const s2dx = ax - 0.24 - yaw * 0.35, s2dy = ay - 0.12 - pitch * 0.35;
+          const glint = Math.min(1.0,
+            Math.exp(-(s1dx * s1dx + s1dy * s1dy) / 0.0040) +
+            0.88 * Math.exp(-(s2dx * s2dx + s2dy * s2dy) / 0.0016)
+          );
+          if (glint > 0.28) {
+            toneMode = 0;
+            lum = Math.min(1.0, Math.max(lum, glint * 1.05));
+          }
+
+          const lidSh = smoothstep(0.0, 0.14, tiltY - upperY) * smoothstep(0.0, 0.06, lowerY - tiltY);
+          lum *= 0.26 + 0.74 * lidSh;
+        } else {
+          // Outer Gothic Xerox skin + crisp tangled lashes + unified closed-blink crease
+          let inkBlack = false;
+          if (absTiltX < 1.48) {
+            const rimScale = 0.65 + 0.35 * arch; // cleanly tapers at eye corners!
+            if (Math.abs(tiltY - upperY) < 0.042 * rimScale || Math.abs(tiltY - lowerY) < 0.032 * rimScale) {
+              inkBlack = true;
+            } else if (tiltY <= upperY + 0.04 && tiltY > upperY - 0.38 * (0.35 + 0.65 * arch) && absTiltX < 1.42) {
+              if (tLashU[idx] > 0.28 + (upperY - tiltY) * 1.95) inkBlack = true;
+            } else if (tiltY >= lowerY - 0.03 && tiltY < lowerY + 0.30 * (0.35 + 0.65 * arch) && absTiltX < 1.40) {
+              if (tLashL[idx] > 0.38 + (tiltY - lowerY) * 2.25) inkBlack = true;
+            }
+          }
+          if (!inkBlack) {
+            const vig = tVignette[idx];
+            // Only sample reference skin texture near the eye; far desktop corners blend cleanly via procedural xerox noise!
+            const nearEye = smoothstep(2.45, 1.35, Math.abs(ax)) * smoothstep(1.85, 0.95, Math.abs(ay));
+            let sLum = 0.0;
+            if (nearEye > 0.01) {
+              const midLid = (upperY + lowerY) * 0.5;
+              const pullSign = Math.tanh((tiltY - midLid) * 8.0); // smooth, zero hard jump!
+              const vShift = blinkPull * pullSign * tPullMask[idx];
+              sampleTexBilinear(
+                Math.max(0.02, Math.min(0.98, 0.50 + ax * 0.30)),
+                Math.max(0.02, Math.min(0.98, 0.50 + ay * 0.40 + vShift))
+              );
+              const refSkin = 0.35 * sr + 0.50 * sg + 0.35 * tSkinN[idx];
+              const outerSkin = tSkinN[idx] * 0.54;
+              sLum = Math.min(1.0, (refSkin * nearEye + outerSkin * (1.0 - nearEye)) * vig);
+            } else {
+              sLum = Math.min(1.0, tSkinN[idx] * 0.52 * vig);
+            }
+
+            if (sLum > 0.63) {
+              // Stark cold chalk-white xerox patches around the lower/upper lids
+              toneMode = 0;
+              lum = 0.86 * vig;
+            } else if (sLum > 0.27) {
+              // Deep, muted dried-blood crimson outer shadow (never bright neon red!)
+              toneMode = 1;
+              lum = Math.max(0.16, Math.min(0.62, sLum * 0.76 * (1.0 + 0.16 * threat)));
+            }
+          }
+        }
+
+        if (rowBoost > 0) {
+          lum = Math.min(1.0, lum + rowBoost);
+          if (toneMode === 0) { toneMode = 2; mixWhite = 0.55; }
+        }
+
+        const grainAmt = cfg.antiFlicker ? 0.14 : 0.62;
+        const density = Math.max(0, Math.min(1, lum + grain[idx] * grainAmt));
+        if (density <= 0.10) continue;
+
+        const chIdx = (density * (activeRampLen - 1)) | 0;
+        if (chIdx === 0) continue;
+
+        let palIdx = 0;
+        if (toneMode === 0) {
+          palIdx = Math.max(0, Math.min(PAL_GRAY - 1, (lum * (PAL_GRAY - 1)) | 0));
+        } else if (toneMode === 1 || lum < 0.48) {
+          palIdx = PAL_GRAY + Math.max(0, Math.min(PAL_ACC - 1, (lum * (PAL_ACC - 1)) | 0));
+        } else {
+          const effMix = mixWhite * Math.min(1.0, (lum - 0.35) / 0.65);
+          palIdx = PAL_GRAY + PAL_ACC + Math.max(0, Math.min(PAL_MIX - 1, (effMix * (PAL_MIX - 1)) | 0));
+        }
+
+        ctx.drawImage(
+          atlasCanvas,
+          chIdx * cw, palIdx * ch, cw, ch,
+          (offX + c * CELL_W) | 0, py, cw, ch
+        );
+      }
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(function(){
+"use strict";
+
+const PROJECTS = {
+  rubygram: {
+    key:"rubygram", name:"Rubygram", short:"RG", repo:"b-1-o/Rubygram",
+    branch:"ghost-mode-dev", version:"12.9.2", releaseBuild:"3975",
+    subtitle:"Unofficial Telegram iOS client · Ghost Mode / privacy / media archive",
+    workflow:"https://github.com/b-1-o/Rubygram/actions/workflows/build.yml",
+    description:"A Telegram-derived iOS client focused on privacy controls, deleted-message history and preserved media. The current development line is ghost-mode-dev; published builds may come from a separate maintenance branch.",
+    features:["Don't Read Messages","Don't Send Typing","Don't Send Online","Save Deleted Messages","Save Deleted Media","Save Expiring Media / TTL","Deleted media archive"],
+    stack:"Swift · Objective-C · C++ · Bazel",
+    fallback:{
+      head:"bc49c42983f5543d0228f88efb73fa0270ef5341",
+      latestRelease:{name:"Rubygram 12.9.2 (3975)",tag_name:"build-3975",published_at:"2026-11-24T05:24:46Z",prerelease:true,body:"Rubygram iOS build\nVersion: 12.9.2\nBuild: 3975\nCommit: 4664198bc391493f186efe4c22d05243cab87b45\nBranch: ghost-mode-archive-fixes",assets:[
+        {name:"Rubygram.ipa",size:84615787,browser_download_url:"https://github.com/b-1-o/Rubygram/releases/download/build-3975/Rubygram.ipa"},
+        {name:"Rubygram.DSYMs.zip",size:154674538,browser_download_url:"https://github.com/b-1-o/Rubygram/releases/download/build-3975/Rubygram.DSYMs.zip"}]},
+      releases:[
+        {name:"Rubygram 12.9.2 (3975)",tag_name:"build-3975",published_at:"2026-11-24T05:24:46Z",prerelease:true,body:"Version: 12.9.2\nBuild: 3975\nBranch: ghost-mode-archive-fixes",assets:[{name:"Rubygram.ipa",size:84615787,browser_download_url:"https://github.com/b-1-o/Rubygram/releases/download/build-3975/Rubygram.ipa"},{name:"Rubygram.DSYMs.zip",size:154674538,browser_download_url:"https://github.com/b-1-o/Rubygram/releases/download/build-3975/Rubygram.DSYMs.zip"}]},
+        {name:"Rubygram 12.9.2 (3963)",tag_name:"build-3963",published_at:"2026-11-08T03:54:09Z",prerelease:true,body:"Version: 12.9.2\nBuild: 3963\nBranch: ghost-mode-dev",assets:[{name:"Rubygram.ipa",size:84599752,browser_download_url:"https://github.com/b-1-o/Rubygram/releases/download/build-3963/Rubygram.ipa"},{name:"Rubygram.DSYMs.zip",size:154648249,browser_download_url:"https://github.com/b-1-o/Rubygram/releases/download/build-3963/Rubygram.DSYMs.zip"}]}
+      ],
+      commits:[
+        {sha:"bc49c42983f5543d0228f88efb73fa0270ef5341",commit:{message:"Document and align Ghost Mode media cleanup path",author:{date:"2026-11-24T01:58:52Z"}},html_url:"https://github.com/b-1-o/Rubygram/commit/bc49c42983f5543d0228f88efb73fa0270ef5341"},
+        {sha:"9692c6b0f348331cfcfc4a6dbf9c2cb4ffc16824",commit:{message:"Polish Biogram card customization and Ghost Mode archive integrity",author:{date:"2026-11-24T01:54:26Z"}},html_url:"https://github.com/b-1-o/Rubygram/commit/9692c6b0f348331cfcfc4a6dbf9c2cb4ffc16824"},
+        {sha:"5dc3b7816544d7821eca45a24b949db899723c7b",commit:{message:"Capture expiring media before view-once consumption",author:{date:"2026-11-24T01:30:08Z"}},html_url:"https://github.com/b-1-o/Rubygram/commit/5dc3b7816544d7821eca45a24b949db899723c7b"},
+        {sha:"7ba95578515644f76d57228594c9bb3da2b15123",commit:{message:"Expose Ghost Mode media capture for view-once preview",author:{date:"2026-11-24T01:29:57Z"}},html_url:"https://github.com/b-1-o/Rubygram/commit/7ba95578515644f76d57228594c9bb3da2b15123"},
+        {sha:"94df2ed84d8c69f48b2a21ea536a74628aaa78ea",commit:{message:"Fix Ghost Mode trash icon layout creation",author:{date:"2026-11-24T01:29:51Z"}},html_url:"https://github.com/b-1-o/Rubygram/commit/94df2ed84d8c69f48b2a21ea536a74628aaa78ea"},
+        {sha:"9f1c05a72c2b2e7808246b9eb90bb3fe9e845c48",commit:{message:"Cache Ghost Mode media asynchronously in MediaBox",author:{date:"2026-11-08T07:25:45Z"}},html_url:"https://github.com/b-1-o/Rubygram/commit/9f1c05a72c2b2e7808246b9eb90bb3fe9e845c48"}
+      ],
+      runs:[{id:42441433072,name:"Rubygram CI",run_number:25,head_branch:"ghost-mode-dev",created_at:"2026-11-08T03:08:19Z",updated_at:"2026-11-08T03:54:23Z",status:"completed",conclusion:"success",html_url:"https://github.com/b-1-o/Rubygram/actions/runs/42441433072"}],
+      branches:[{name:"feat/biogram-cloud-profiles",commit:{sha:"c8cc685e21a2ed5d5cfc8fc21e066bf6876572a0"}},{name:"fix/biogram-branding-fog-wallet-infra",commit:{sha:"7e86bf8a4237894e0f903da0345b2cac2959d6d6"}},{name:"fix/restore-biogram-profile-card",commit:{sha:"672db163abecca1a54ada7bbe3c5307ea7f52c16"}},{name:"ghost-mode-archive-fixes",commit:{sha:"d406b6112b1fff630eddc0f3018337c8d31e1a75"}},{name:"ghost-mode-dev",commit:{sha:"bc49c42983f5543d0228f88efb73fa0270ef5341"}},{name:"main",commit:{sha:"fd25226ed02bf446f4b81da1de6ad16f6f214c5b"}},{name:"mirror-test",commit:{sha:"92deadd9ef390934d4c2c17d2ea4cd2cee269a43"}},{name:"polish/biogram-card-ghostmode",commit:{sha:"9692c6b0f348331cfcfc4a6dbf9c2cb4ffc16824"}}]
+    }
+  },
+  biogram: {
+    key:"biogram", name:"Biogram", short:"BG", repo:"b-1-o/Biogram",
+    branch:"main", version:"12.9.2", releaseBuild:"3872",
+    subtitle:"Telegram-derived iOS client · profile identity / customization / rich text",
+    workflow:"https://github.com/b-1-o/Biogram/actions/workflows/build.yml",
+    description:"An iOS client with a separate personal identity layer: profile colours, patterns, banners, aliases and collectibles, alongside native rich-text editing and rendering work.",
+    features:["Profile colours","Decorative patterns","Profile banners","Aliases","Collectibles","Local Premium presentation","Native rich-text editor","Rich message rendering"],
+    stack:"Swift · UIKit · AsyncDisplayKit / Texture · Bazel",
+    fallback:{
+      head:"ce00a0773497e8dbb557852e7f6082f5ead82f18",
+      latestRelease:{name:"Biogram 12.9.2 (3872)",tag_name:"build-3872",published_at:"2026-11-02T22:19:48Z",prerelease:true,body:"Biogram iOS build\nVersion: 12.9.2\nBuild: 3872\nBranch: fix/restore-biogram-profile-card",assets:[
+        {name:"Biogram.ipa",size:84881012,browser_download_url:"https://github.com/b-1-o/Biogram/releases/download/build-3872/Biogram.ipa"},
+        {name:"Biogram.DSYMs.zip",size:154521763,browser_download_url:"https://github.com/b-1-o/Biogram/releases/download/build-3872/Biogram.DSYMs.zip"}]},
+      releases:[
+        {name:"Biogram 12.9.2 (3872)",tag_name:"build-3872",published_at:"2026-11-02T22:19:48Z",prerelease:true,body:"Version: 12.9.2\nBuild: 3872\nBranch: fix/restore-biogram-profile-card",assets:[{name:"Biogram.ipa",size:84881012,browser_download_url:"https://github.com/b-1-o/Biogram/releases/download/build-3872/Biogram.ipa"},{name:"Biogram.DSYMs.zip",size:154521763,browser_download_url:"https://github.com/b-1-o/Biogram/releases/download/build-3872/Biogram.DSYMs.zip"}]},
+        {name:"Biogram 12.9.2 (3862)",tag_name:"build-3862",published_at:"2026-11-02T06:21:03Z",prerelease:true,body:"Version: 12.9.2\nBuild: 3862\nBranch: fix/restore-biogram-profile-card",assets:[{name:"Biogram.ipa",size:84882359,browser_download_url:"https://github.com/b-1-o/Biogram/releases/download/build-3862/Biogram.ipa"}]},
+        {name:"Biogram 12.9.2 (3759)",tag_name:"build-3759",published_at:"2026-10-30T09:18:56Z",prerelease:true,body:"Version: 12.9.2\nBuild: 3759\nBranch: main",assets:[{name:"Biogram.ipa",size:84787301,browser_download_url:"https://github.com/b-1-o/Biogram/releases/download/build-3759/Biogram.ipa"}]}
+      ],
+      commits:[
+        {sha:"ce00a0773497e8dbb557852e7f6082f5ead82f18",commit:{message:"Update README.md",author:{date:"2026-10-30T07:07:08Z"}},html_url:"https://github.com/b-1-o/Biogram/commit/ce00a0773497e8dbb557852e7f6082f5ead82f18"},
+        {sha:"ec3877cc2ef2435a2ae2e351e5e8a5dd9cfe0149",commit:{message:"docs: restore Biogram banner and app icon",author:{date:"2026-10-30T07:05:48Z"}},html_url:"https://github.com/b-1-o/Biogram/commit/ec3877cc2ef2435a2ae2e351e5e8a5dd9cfe0149"},
+        {sha:"b21bce4ce6e37b3b779c546680860174d8ad3627",commit:{message:"docs: refresh README screenshot gallery",author:{date:"2026-10-30T07:02:58Z"}},html_url:"https://github.com/b-1-o/Biogram/commit/b21bce4ce6e37b3b779c546680860174d8ad3627"}
+      ],
+      runs:[{id:41018114805,name:"Biogram CI",run_number:26,head_branch:"main",created_at:"2026-10-30T07:07:10Z",updated_at:"2026-10-30T09:19:12Z",status:"completed",conclusion:"success",html_url:"https://github.com/b-1-o/Biogram/actions/runs/41018114805"}],
+      branches:[{name:"main",commit:{sha:"ce00a0773497e8dbb557852e7f6082f5ead82f18"}}]
+    }
+  }
+};
+
+const state = {
+  project:"rubygram", view:"overview", detail:300, busy:false,
+  data:{
+    rubygram:{...PROJECTS.rubygram.fallback},
+    biogram:{...PROJECTS.biogram.fallback}
+  },
+  live:{rubygram:false,biogram:false},
+  jobs:{}
+};
+
+const $ = (s,root=document)=>root.querySelector(s);
+const $$ = (s,root=document)=>Array.from(root.querySelectorAll(s));
+const esc = value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const project = ()=>PROJECTS[state.project];
+const data = ()=>state.data[state.project];
+const fmtDate = value=>{
+  if(!value)return "—";
+  const d=new Date(value);
+  if(Number.isNaN(d.getTime()))return "—";
+  return d.toLocaleString(undefined,{year:"numeric",month:"short",day:"2-digit",hour:"2-digit",minute:"2-digit"});
+};
+const fmtShortDate = value=>{
+  if(!value)return "—";
+  const d=new Date(value);
+  if(Number.isNaN(d.getTime()))return "—";
+  return d.toLocaleDateString(undefined,{month:"short",day:"2-digit"});
+};
+const bytes = n=>{
+  if(!n)return "—";
+  return n>=1073741824?(n/1073741824).toFixed(2)+" GB":n>=1048576?(n/1048576).toFixed(1)+" MB":Math.round(n/1024)+" KB";
+};
+const shortSha = sha=>(sha||"").slice(0,7);
+const branchFromRelease = release=>{
+  const match=(release?.body||"").match(/Branch:\s*(.+)/i);
+  return match?match[1].trim():"—";
+};
+const ipaAsset = release=>(release?.assets||[]).find(a=>/\.ipa$/i.test(a.name));
+const dsymAsset = release=>(release?.assets||[]).find(a=>/DSYMs?\.zip$/i.test(a.name));
+const statusLabel = run=>{
+  if(!run)return "NO RUN DATA";
+  if(run.status==="in_progress"||run.status==="queued")return "RUNNING";
+  if(run.conclusion==="success")return "SUCCESS";
+  if(run.conclusion==="failure"||run.conclusion==="timed_out")return "FAILED";
+  if(run.conclusion==="cancelled")return "CANCELLED";
+  return (run.conclusion||run.status||"UNKNOWN").toUpperCase();
+};
+const statusClass = run=>{
+  if(!run)return "pending";
+  if(run.status==="in_progress"||run.status==="queued")return "pending";
+  if(run.conclusion==="success")return "";
+  if(run.conclusion==="failure"||run.conclusion==="timed_out"||run.conclusion==="cancelled")return "fail";
+  return "pending";
+};
+function toast(message){
+  const el=$("#toast");el.textContent=message;el.classList.add("show");
+  clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2700);
+}
+function setConnection(ok,text){
+  $("#connectionText").textContent=text|| (ok?"GitHub API / online":"GitHub API / snapshot");
+  $("#apiStatus").textContent=ok?"ONLINE":"SNAPSHOT";
+}
+function updateSidebarStatus(){
+  $("#rubyStatus").textContent=statusLabel(state.data.rubygram.runs?.[0]);
+  $("#bioStatus").textContent=statusLabel(state.data.biogram.runs?.[0]);
+}
+function updateHeader(){
+  const p=project(),d=data();
+  $("#crumb").textContent=p.key;
+  $("#pageTitle").textContent=p.name;
+  $("#pageTag").textContent=p.branch;
+  $("#pageSubtitle").textContent=p.subtitle;
+  $("#repoButton").href="https://github.com/"+p.repo;
+  $("#actionsButton").href=p.workflow;
+  $$(".project-entry").forEach(el=>el.classList.toggle("active",el.dataset.project===state.project));
+  $$(".nav-btn[data-view],.view-tab[data-view]").forEach(el=>el.classList.toggle("active",el.dataset.view===state.view));
+  $$(".view-tab").forEach(el=>el.classList.toggle("active",el.dataset.view===state.view));
+}
+function renderOverview(){
+  const p=project(),d=data(),release=d.releases?.[0]||d.latestRelease;
+  const run=(d.runs||[]).find(r=>r.status==="in_progress"||r.conclusion==="success")||(d.runs||[])[0];
+  const ipa=ipaAsset(release),dsym=dsymAsset(release);
+  const commits=(d.commits||[]).slice(0,5);
+  const runDate=run?.updated_at||run?.created_at;
+  const releaseBranch=branchFromRelease(release);
+  const metrics=`
+    <div class="metrics">
+      <div class="metric"><div class="metric-label">App version</div><div class="metric-value red">${esc(p.version)}</div><div class="metric-note">versions.json</div></div>
+      <div class="metric"><div class="metric-label">Latest IPA</div><div class="metric-value">${esc(release?.tag_name?.replace("build-","")||"—")}</div><div class="metric-note">${esc(fmtShortDate(release?.published_at))} published</div></div>
+      <div class="metric"><div class="metric-label">Latest CI</div><div class="metric-value">${run?("#"+esc(run.run_number)):"—"}</div><div class="metric-note">${esc(statusLabel(run))}</div></div>
+      <div class="metric"><div class="metric-label">Commit feed</div><div class="metric-value">${commits.length?commits.length:"—"}</div><div class="metric-note">recent entries</div></div>
+    </div>`;
+  const releaseSpot=`
+    <div class="panel build-spotlight">
+      <div class="panel-head"><strong>Latest published build</strong><span class="panel-meta">GitHub release · ${release?.prerelease?"pre-release":"release"}</span></div>
+      <div class="panel-body">
+        <div class="status-line"><i></i> IPA artifact available</div>
+        <div class="build-version"><strong>${esc(p.name)} ${esc(p.version)}</strong><span>build ${esc(release?.tag_name?.replace("build-","")||"—")}</span></div>
+        <div class="build-branch">source branch // ${esc(releaseBranch)}</div>
+        <div class="build-data">
+          <div><span>Published</span><b>${esc(fmtDate(release?.published_at))}</b></div>
+          <div><span>IPA package</span><b>${esc(bytes(ipa?.size))}</b></div>
+          <div><span>DSYM symbols</span><b>${esc(bytes(dsym?.size))}</b></div>
+          <div><span>Tag</span><b>${esc(release?.tag_name||"—")}</b></div>
+        </div>
+        <div class="build-actions">
+          ${ipa?`<a class="download-btn" href="${esc(ipa.browser_download_url)}" target="_blank" rel="noopener noreferrer">↓ Download IPA</a>`:""}
+          ${release?.html_url?`<a class="ghost-link" href="${esc(release.html_url)}" target="_blank" rel="noopener noreferrer">Release details ↗</a>`:""}
+        </div>
+      </div>
+    </div>`;
+  const latestCommits=commits.length?commits.map(c=>`
+    <a class="feed-row commit-link" href="${esc(c.html_url||("https://github.com/"+p.repo+"/commit/"+c.sha))}" target="_blank" rel="noopener noreferrer">
+      <span class="feed-date">${esc(fmtShortDate(c.commit?.author?.date||c.committer?.date))}</span>
+      <span class="feed-message">${esc((c.commit?.message||"").split("\n")[0])}<small>${esc(c.commit?.author?.name||"contributor")} · ${esc(p.branch)}</small></span>
+      <span class="hash">${esc(shortSha(c.sha))}</span>
+    </a>`).join(""):`<div class="empty">No commit data returned from GitHub.</div>`;
+  const branches=(d.branches||[]).filter(b=>b.name).slice(0,8);
+  $("#mainContent").innerHTML=`
+    <div class="project-switch">
+      <button class="switch-btn ${state.project==="rubygram"?"active":""}" data-project="rubygram"><i class="switch-mark"></i> Rubygram</button>
+      <button class="switch-btn ${state.project==="biogram"?"active":""}" data-project="biogram"><i class="switch-mark"></i> Biogram</button>
+    </div>
+    ${metrics}
+    <div class="grid-overview">
+      <div>
+        <div class="panel">
+          <div class="panel-head"><strong>Repository state</strong><span class="panel-meta">${esc(p.repo)}</span></div>
+          <div class="panel-body">
+            <div class="repo-summary">
+              <div class="repo-block"><div class="repo-label">Tracked development branch</div><div class="repo-value"><span class="branch">${esc(p.branch)}</span><small>HEAD // ${esc(shortSha(d.head||p.fallback.head))}</small></div></div>
+              <div class="repo-block"><div class="repo-label">Toolchain / build environment</div><div class="repo-value">Xcode 26.2 · Bazel 8.4.2<small>macOS 26 · iOS / arm64</small></div></div>
+            </div>
+            <div class="repo-value" style="line-height:1.8;color:#b9acb1">${esc(p.description)}</div>
+            <div class="branch-list" style="margin-top:14px">${branches.slice(0,5).map(b=>`<span class="branch-pill ${b.name===p.branch?"current":""}">${esc(b.name)}</span>`).join("")}</div>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:12px">
+          <div class="panel-head"><strong>Recent development // git log</strong><button class="tool-btn" data-jump="activity">View history ↗</button></div>
+          <div class="panel-body feed">${latestCommits}</div>
+        </div>
+      </div>
+      <div>
+        ${releaseSpot}
+        <div class="panel" style="margin-top:12px">
+          <div class="panel-head"><strong>Build pipeline</strong><span class="panel-meta">GitHub Actions</span></div>
+          <div class="panel-body">
+            <div class="status-line ${statusClass(run)}"><i></i> ${esc(statusLabel(run))}</div>
+            <div class="repo-value" style="margin-top:9px">Run #${esc(run?.run_number||"—")} · ${esc(run?.head_branch||p.branch)}</div>
+            <div class="repo-value"><small>${esc(fmtDate(runDate))}</small></div>
+            <div class="build-actions" style="margin-top:13px">
+              <a class="tool-btn" href="${esc(run?.html_url||p.workflow)}" target="_blank" rel="noopener noreferrer">Open CI log ↗</a>
+              <button class="tool-btn" data-jump="logs">Steps / details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+function renderActivity(){
+  const p=project(),d=data(),commits=d.commits||[];
+  const rows=commits.map(c=>{
+    const date=c.commit?.author?.date||c.committer?.date;
+    const message=(c.commit?.message||"Commit").split("\n")[0];
+    return `<a class="feed-row commit-link" href="${esc(c.html_url||("https://github.com/"+p.repo+"/commit/"+c.sha))}" target="_blank" rel="noopener noreferrer">
+      <span class="feed-date">${esc(fmtDate(date))}</span>
+      <span class="feed-message">${esc(message)}<small>${esc(c.commit?.author?.name||"developer")} · ${esc(p.branch)}</small></span>
+      <span class="hash">${esc(shortSha(c.sha))}</span>
+    </a>`;
+  }).join("");
+  $("#mainContent").innerHTML=`
+    <div class="view-intro"><div><div class="section-kicker">Repository / history</div><h2>Development log</h2><p>Recent commits from the tracked branch. Entries link directly to their GitHub diffs.</p></div><a class="tool-btn" href="https://github.com/${esc(p.repo)}/commits/${esc(p.branch)}" target="_blank" rel="noopener noreferrer">Full git history ↗</a></div>
+    <div class="panel"><div class="panel-head"><strong>git log --oneline --decorate</strong><span class="panel-meta">${esc(p.branch)} · ${commits.length} commits loaded</span></div><div class="large-feed feed">${rows||'<div class="empty">No commit records available.</div>'}</div></div>`;
+}
+function renderBuilds(){
+  const p=project(),d=data(),releases=d.releases||[];
+  const rows=releases.map(r=>{
+    const ipa=ipaAsset(r),dsym=dsymAsset(r),b=branchFromRelease(r);
+    return `<div class="release-row">
+      <div><div class="release-title">${esc(r.name||p.name+" build")} <span class="tag" style="margin-left:7px">${r.prerelease?"PRE-RELEASE":"RELEASE"}</span></div>
+        <div class="release-sub">TAG // ${esc(r.tag_name||"—")}<br>BRANCH // ${esc(b)}<br>PUBLISHED // ${esc(fmtDate(r.published_at))}</div>
+      </div>
+      <div class="release-assets">
+        ${ipa?`<a class="asset-link" href="${esc(ipa.browser_download_url)}" target="_blank" rel="noopener noreferrer">↓ IPA · ${esc(bytes(ipa.size))}</a>`:""}
+        ${dsym?`<a class="asset-link" href="${esc(dsym.browser_download_url)}" target="_blank" rel="noopener noreferrer">DSYM · ${esc(bytes(dsym.size))}</a>`:""}
+        ${r.html_url?`<a class="asset-link" href="${esc(r.html_url)}" target="_blank" rel="noopener noreferrer">Release ↗</a>`:""}
+      </div>
+    </div>`;
+  }).join("");
+  $("#mainContent").innerHTML=`
+    <div class="view-intro"><div><div class="section-kicker">Artifacts / iOS arm64</div><h2>IPA release archive</h2><p>Published GitHub pre-releases and their uploaded IPA / dSYM assets. Downloads are served by the source repository.</p></div><a class="tool-btn" href="https://github.com/${esc(p.repo)}/releases" target="_blank" rel="noopener noreferrer">All releases ↗</a></div>
+    <div class="panel"><div class="panel-head"><strong>Releases // ${esc(p.name)}</strong><span class="panel-meta">${releases.length} available records</span></div><div class="panel-body"><div class="release-list">${rows||'<div class="empty">No published IPA releases found.</div>'}</div></div></div>`;
+}
+function renderLogs(){
+  const p=project(),d=data(),runs=d.runs||[];
+  const active=runs[0];
+  const steps=state.jobs[state.project]||[];
+  const rows=runs.map(r=>`
+    <div class="run-row">
+      <div class="run-top"><span class="run-name">${esc(r.name||"GitHub Actions")} · #${esc(r.run_number||"—")}</span><span class="status-line ${statusClass(r)}"><i></i>${esc(statusLabel(r))}</span></div>
+      <div class="run-info"><span>BRANCH // ${esc(r.head_branch||"—")}</span><span>EVENT // ${esc(r.event||"—")}</span><span>UPDATED // ${esc(fmtDate(r.updated_at||r.created_at))}</span></div>
+      <div class="run-links"><a href="${esc(r.html_url||("https://github.com/"+p.repo+"/actions"))}" target="_blank" rel="noopener noreferrer">Open full runner log ↗</a></div>
+    </div>`).join("");
+  const stepMarkup=steps.length?`
+    <div class="step-list">${steps.map(s=>`<div class="step ${s.conclusion==="failure"?"fail":s.conclusion==="skipped"?"skipped":""}"><i></i><span>${esc(s.name)} · ${esc((s.conclusion||s.status||"unknown").toUpperCase())}</span></div>`).join("")}</div>`:`<div class="empty">Step summary unavailable. Open the workflow run for full runner output.</div>`;
+  $("#mainContent").innerHTML=`
+    <div class="view-intro"><div><div class="section-kicker">Actions / runner</div><h2>CI & build logs</h2><p>Real GitHub Actions run status and job steps. The complete stdout / stderr remains on GitHub's runner log page.</p></div><a class="tool-btn" href="${esc(p.workflow)}" target="_blank" rel="noopener noreferrer">Workflow definition ↗</a></div>
+    <div class="split-panels">
+      <div class="panel"><div class="panel-head"><strong>Recent workflow runs</strong><span class="panel-meta">Actions API</span></div><div class="panel-body"><div class="run-list">${rows||'<div class="empty">No workflow runs returned.</div>'}</div></div></div>
+      <div class="panel"><div class="panel-head"><strong>Latest successful run // job steps</strong><span class="panel-meta">build</span></div><div class="panel-body">
+        <div class="status-line ${statusClass(active)}"><i></i>${esc(statusLabel(active))}</div>
+        <div class="repo-value" style="margin-top:9px">RUN #${esc(active?.run_number||"—")} · ${esc(active?.head_branch||p.branch)}</div>
+        <div class="repo-value"><small>${esc(fmtDate(active?.updated_at||active?.created_at))}</small></div>
+        ${stepMarkup}
+        <div class="run-links"><a href="${esc(active?.html_url||p.workflow)}" target="_blank" rel="noopener noreferrer">View raw logs ↗</a></div>
+      </div></div>
+    </div>`;
+}
+function renderBranches(){
+  const p=project(),d=data(),branches=d.branches||[];
+  const rows=branches.map(b=>`
+    <div class="branch-row">
+      <div><div class="branch-name">${esc(b.name)} ${b.name===p.branch?'<span class="tag">TRACKED</span>':""}</div><div class="branch-sha">HEAD // ${esc(shortSha(b.commit?.sha))}</div></div>
+      <a class="branch-open" href="https://github.com/${esc(p.repo)}/tree/${encodeURIComponent(b.name).replace(/%2F/g,"/")}" target="_blank" rel="noopener noreferrer">Browse ↗</a>
+    </div>`).join("");
+  $("#mainContent").innerHTML=`
+    <div class="view-intro"><div><div class="section-kicker">Git / refs</div><h2>Branch map</h2><p>Remote branch heads from the GitHub repository API. The selected development branch is marked.</p></div><a class="tool-btn" href="https://github.com/${esc(p.repo)}/branches" target="_blank" rel="noopener noreferrer">All branches ↗</a></div>
+    <div class="panel"><div class="panel-head"><strong>git branch -r</strong><span class="panel-meta">${branches.length} remote branches</span></div><div class="panel-body"><div class="branch-rows">${rows||'<div class="empty">No branch data returned.</div>'}</div></div></div>`;
+}
+function render(){
+  updateHeader();
+  if(state.view==="overview")renderOverview();
+  else if(state.view==="activity")renderActivity();
+  else if(state.view==="builds")renderBuilds();
+  else if(state.view==="logs")renderLogs();
+  else if(state.view==="branches")renderBranches();
+}
+function selectProject(key){
+  if(!PROJECTS[key])return;
+  state.project=key;state.view="overview";render();closeMobileNav();
+}
+function selectView(view){
+  state.view=view;render();closeMobileNav();
+}
+function closeMobileNav(){
+  $("#sidebar").classList.remove("open");
+  $("#mobileMenu").setAttribute("aria-expanded","false");
+}
+function jumpTo(view){selectView(view)}
+async function apiJSON(url){
+  const response=await fetch(url,{headers:{"Accept":"application/vnd.github+json"},cache:"no-store"});
+  if(!response.ok)throw new Error("GitHub API "+response.status);
+  return response.json();
+}
+async function refreshProject(key){
+  const p=PROJECTS[key];
+  const base="https://api.github.com/repos/"+p.repo;
+  const branch=p.branch;
+  const results=await Promise.allSettled([
+    apiJSON(base+"/releases?per_page=8"),
+    apiJSON(base+"/commits?sha="+encodeURIComponent(branch)+"&per_page=10"),
+    apiJSON(base+"/actions/runs?branch="+encodeURIComponent(branch)+"&per_page=8"),
+    apiJSON(base+"/branches?per_page=100")
+  ]);
+  let d=state.data[key];
+  const release=results[0].status==="fulfilled"?results[0].value:null;
+  const commits=results[1].status==="fulfilled"?results[1].value:null;
+  const runs=results[2].status==="fulfilled"?results[2].value.workflow_runs:null;
+  const branches=results[3].status==="fulfilled"?results[3].value:null;
+  if(release||commits||runs||branches){
+    state.data[key]={
+      ...d,
+      releases:release||d.releases,
+      latestRelease:release?.[0]||d.latestRelease,
+      commits:commits||d.commits,
+      runs:runs||d.runs,
+      branches:branches||d.branches,
+      head:branches?.find(b=>b.name===branch)?.commit?.sha||d.head
+    };
+    state.live[key]=true;
+  }
+  const usable=state.data[key].runs?.find(r=>r.conclusion==="success")||state.data[key].runs?.[0];
+  if(usable?.id){
+    try{
+      const jobData=await apiJSON(base+"/actions/runs/"+usable.id+"/jobs?per_page=30");
+      state.jobs[key]=jobData.jobs?.flatMap(j=>j.steps||[])||[];
+    }catch(e){ /* fallback step records stay unavailable rather than invented */ }
+  }
+  return results.some(r=>r.status==="fulfilled");
+}
+async function refreshAll(){
+  if(state.busy)return;
+  state.busy=true;$("#refreshButton").disabled=true;$("#refreshButton").textContent="↻ Syncing...";
+  try{
+    const results=await Promise.all([refreshProject("rubygram"),refreshProject("biogram")]);
+    const online=results.some(Boolean);
+    setConnection(online,online?"GitHub API / live":"GitHub API / cached snapshot");
+    updateSidebarStatus();
+    $("#lastSync").textContent="SYNC: "+new Date().toLocaleTimeString();
+    render();
+    toast(online?"Repository data refreshed.":"Using last known public repository snapshot.");
+  }catch(e){
+    setConnection(false,"GitHub API / snapshot");render();
+    toast("GitHub API unavailable. Showing last known public data.");
+  }finally{
+    state.busy=false;$("#refreshButton").disabled=false;$("#refreshButton").textContent="↻ Sync GitHub";
+  }
+}
+
+/* Main application interactions */
+$$("[data-view]").forEach(el=>el.addEventListener("click",()=>selectView(el.dataset.view)));
+$$("[data-project]").forEach(el=>el.addEventListener("click",()=>selectProject(el.dataset.project)));
+$("#mainContent").addEventListener("click",e=>{
+  const projectSwitch=e.target.closest("[data-project]");
+  if(projectSwitch){selectProject(projectSwitch.dataset.project);return;}
+  const jump=e.target.closest("[data-jump]");
+  if(jump){jumpTo(jump.dataset.jump);return;}
+});
+$("#refreshButton").addEventListener("click",refreshAll);
+$("#mobileMenu").addEventListener("click",()=>{
+  const open=$("#sidebar").classList.toggle("open");
+  $("#mobileMenu").setAttribute("aria-expanded",String(open));
+});
+$("#eyeDetail").addEventListener("click",()=>{
+  const levels=[190,240,300,360,400];
+  const current=Number($("#eyeDensityValue").textContent)||300;
+  const next=levels[(levels.indexOf(current)+1)%levels.length];
+  $("#eyeDensityValue").textContent=String(next);
+  if(window.wallpaperPropertyListener?.applyUserProperties){
+    window.wallpaperPropertyListener.applyUserProperties({asciidetail:{value:next}});
+    toast("Crimson Eye detail set to "+next+" columns.");
+  }else toast("Eye renderer setting is not available.");
+});
+
+/* Local terminal command parser — this is a UI command layer, not a remote shell. */
+const output=$("#terminalOutput"),input=$("#terminalInput");
+function termLine(html){const div=document.createElement("div");div.className="term-line";div.innerHTML=html;output.appendChild(div);output.scrollTop=output.scrollHeight;}
+function runCommand(raw){
+  const cmd=raw.trim().toLowerCase();
+  if(!cmd)return;
+  termLine('<span class="prompt">b1o@dev-env</span>:~$ '+esc(raw));
+  const p=project(),d=data();
+  if(cmd==="help"){
+    termLine('<span class="ok">help</span> · status · projects · log · builds · branches · open rubygram · open biogram · clear · refresh');
+  }else if(cmd==="status"){
+    termLine('<span class="ok">GitHub API:</span> '+(state.live.rubygram||state.live.biogram?"connected":"cached snapshot"));
+    termLine('Rubygram CI: '+esc(statusLabel(state.data.rubygram.runs?.[0]))+' · Biogram CI: '+esc(statusLabel(state.data.biogram.runs?.[0])));
+    termLine('Versions: Rubygram '+PROJECTS.rubygram.version+' / Biogram '+PROJECTS.biogram.version);
+  }else if(cmd==="projects"||cmd==="ls"){
+    termLine('<span class="ok">/work/telegram-clients</span>');
+    termLine('drwxr-xr-x  rubygram/  [ghost-mode-dev]');
+    termLine('drwxr-xr-x  biogram/  [main]');
+  }else if(cmd==="log"){
+    jumpTo("activity");termLine('<span class="ok">Opened recent commit history for '+esc(p.name)+'.</span>');
+  }else if(cmd==="builds"||cmd==="ipa"){
+    jumpTo("builds");termLine('<span class="ok">Opened published IPA archive for '+esc(p.name)+'.</span>');
+  }else if(cmd==="branches"||cmd==="git branch"){
+    jumpTo("branches");termLine('<span class="ok">Loaded remote branch map for '+esc(p.name)+'.</span>');
+  }else if(cmd==="open rubygram"||cmd==="cd rubygram"){
+    selectProject("rubygram");termLine('<span class="ok">workspace switched → Rubygram</span>');
+  }else if(cmd==="open biogram"||cmd==="cd biogram"){
+    selectProject("biogram");termLine('<span class="ok">workspace switched → Biogram</span>');
+  }else if(cmd==="refresh"||cmd==="sync"){
+    refreshAll();termLine('<span class="dim">requesting public GitHub repository data...</span>');
+  }else if(cmd==="whoami"){
+    termLine('<span class="ok">Erik G. // b-1-o // frontend / iOS project developer</span>');
+  }else if(cmd==="clear"){
+    output.innerHTML="";
+  }else{
+    termLine('<span class="dim">command not found: '+esc(cmd)+'. Type help.</span>');
+  }
+}
+$("#terminalForm").addEventListener("submit",e=>{
+  e.preventDefault();const value=input.value;input.value="";runCommand(value);
+});
+$("#terminalForm").addEventListener("keydown",e=>{
+  if(e.key==="Escape")input.value="";
+});
+
+/* Portal zoom: scroll turns the original eye into the entry tunnel. */
+const portal=$("#eyePortal"),core=$("#eyeCore"),bar=$("#eyeProgress");
+let target=0,current=0;
+const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function updatePortal(){target=Math.max(0,Math.min(1,window.scrollY/Math.max(1,window.innerHeight*.92)));}
+function animatePortal(){
+  current+=(target-current)*(reduced?1:.075);
+  if(Math.abs(target-current)<.001)current=target;
+  const p=Math.max(0,Math.min(1,current));
+  const eased=p*p*(3-2*p);
+  core.style.transform="scale("+(1+eased*13.5)+")";
+  portal.style.opacity=String(1-eased);
+  portal.style.visibility=eased>.997?"hidden":"visible";
+  bar.style.width=(p*100)+"%";
+  requestAnimationFrame(animatePortal);
+}
+window.addEventListener("scroll",updatePortal,{passive:true});
+window.addEventListener("resize",updatePortal,{passive:true});
+updatePortal();requestAnimationFrame(animatePortal);
+
+/* Clock and first render */
+function tickClock(){$("#clock").textContent=new Date().toLocaleTimeString(undefined,{hour12:false});}
+tickClock();setInterval(tickClock,1000);
+render();updateSidebarStatus();
+refreshAll();
+})();
+</script>
+</body>
+</html>
