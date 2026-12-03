@@ -1,0 +1,136 @@
+name: Build B1O Bridge for Windows
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'bridge/**'
+      - '.github/workflows/bridge-windows.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: b1o-bridge-windows
+  cancel-in-progress: true
+
+jobs:
+  build-windows:
+    runs-on: windows-2022
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare staging directories
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path bridge/package/tools, bridge/dist | Out-Null
+
+      - name: Download verified Node.js 24 x64 runtime
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $base = 'https://nodejs.org/dist/latest-v24.x/'
+          $index = Invoke-RestMethod -Uri ($base + 'index.json')
+          $version = $index[0].version
+          $archive = "node-$version-win-x64.zip"
+          $shaFile = Invoke-WebRequest -Uri ($base + 'SHASUMS256.txt')
+          $line = ($shaFile.Content -split "`n" | Where-Object { $_ -match "\s+$([regex]::Escape($archive))$" } | Select-Object -First 1)
+          if (-not $line) { throw "Could not find official SHA256 for $archive" }
+          $expected = ($line -split '\s+')[0].ToLowerInvariant()
+          $zip = Join-Path $env:RUNNER_TEMP $archive
+          Invoke-WebRequest -Uri ($base + $archive) -OutFile $zip
+          $actual = (Get-FileHash -Algorithm SHA256 $zip).Hash.ToLowerInvariant()
+          if ($actual -ne $expected) { throw 'Node.js archive SHA256 verification failed.' }
+          Expand-Archive -Path $zip -DestinationPath (Join-Path $env:RUNNER_TEMP 'node') -Force
+          $nodeExe = Get-ChildItem -Path (Join-Path $env:RUNNER_TEMP 'node') -Filter node.exe -Recurse | Select-Object -First 1
+          if (-not $nodeExe) { throw 'node.exe was not found in the verified Node.js archive.' }
+          Copy-Item $nodeExe.FullName bridge/package/node.exe -Force
+          $nodeRoot = $nodeExe.Directory.FullName
+          Copy-Item (Join-Path $nodeRoot 'LICENSE') bridge/package/Node-LICENSE.txt -Force
+          "Node.js $version verified and staged." | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+
+      - name: Download and verify libimobiledevice Windows tools
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archiveUrl = 'https://github.com/chrstph-gg/libimobiledevice-suite/releases/download/v20261129/libimobile-suite-latest_w64.zip'
+          $expected = '2510160837ec7b18609e4e80fbd3f7d6c0dc178ea9e76fa2b7c0bdda4916c548'
+          $zip = Join-Path $env:RUNNER_TEMP 'libimobile-suite.zip'
+          Invoke-WebRequest -Uri $archiveUrl -OutFile $zip
+          $actual = (Get-FileHash -Algorithm SHA256 $zip).Hash.ToLowerInvariant()
+          if ($actual -ne $expected) { throw 'libimobiledevice suite SHA256 verification failed.' }
+          $extract = Join-Path $env:RUNNER_TEMP 'libimobile-suite'
+          Expand-Archive -Path $zip -DestinationPath $extract -Force
+          $installer = Get-ChildItem -Path $extract -Filter ideviceinstaller.exe -Recurse | Select-Object -First 1
+          $deviceId = Get-ChildItem -Path $extract -Filter idevice_id.exe -Recurse | Select-Object -First 1
+          $deviceInfo = Get-ChildItem -Path $extract -Filter ideviceinfo.exe -Recurse | Select-Object -First 1
+          if (-not $installer -or -not $deviceId -or -not $deviceInfo) {
+            throw 'The pinned Windows suite is missing ideviceinstaller.exe, idevice_id.exe or ideviceinfo.exe.'
+          }
+          # Keep the sibling DLLs, helper binaries and licenses together.
+          Copy-Item (Join-Path $installer.Directory.FullName '*') bridge/package/tools -Recurse -Force
+          foreach ($required in @('ideviceinstaller.exe','idevice_id.exe','ideviceinfo.exe')) {
+            if (-not (Test-Path (Join-Path 'bridge/package/tools' $required))) { throw "Missing packaged tool: $required" }
+          }
+          "libimobiledevice suite v20261129 verified and staged." | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+
+      - name: Stage B1O Bridge and launcher
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Copy-Item bridge/bridge.mjs bridge/package/bridge.mjs -Force
+          Copy-Item bridge/windows/start-hidden.vbs bridge/package/start-hidden.vbs -Force
+          Copy-Item bridge/windows/open-installer.cmd bridge/package/open-installer.cmd -Force
+          Copy-Item bridge/windows/THIRD-PARTY-NOTICES.txt bridge/package/THIRD-PARTY-NOTICES.txt -Force
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: choco install innosetup --yes --no-progress
+
+      - name: Compile B1O Bridge Setup.exe
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $compiler = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
+          if (-not (Test-Path $compiler)) { throw 'Inno Setup compiler was not installed.' }
+          & $compiler 'bridge/windows/B1O-Bridge.iss'
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed with exit code $LASTEXITCODE" }
+          $setup = 'bridge/dist/B1O-Bridge-Setup.exe'
+          if (-not (Test-Path $setup)) { throw 'B1O-Bridge-Setup.exe was not generated.' }
+          $hash = (Get-FileHash -Algorithm SHA256 $setup).Hash.ToLowerInvariant()
+          "$hash  B1O-Bridge-Setup.exe" | Set-Content 'bridge/dist/B1O-Bridge-Setup.exe.sha256'
+          "**Windows installer SHA256:** ``$hash``" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+
+      - name: Upload Windows installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: B1O-Bridge-Windows-x64
+          path: |
+            bridge/dist/B1O-Bridge-Setup.exe
+            bridge/dist/B1O-Bridge-Setup.exe.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish Windows installer release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: bridge-v0.2.0
+          name: B1O Bridge v0.2.0
+          body: |
+            Windows x64 desktop companion for the B1O Installer.
+
+            - Includes a verified Node.js runtime and a pinned libimobiledevice suite.
+            - Requires Apple Devices or Apple Mobile Device Support for USB pairing.
+            - The first connection requires allowing this website's Loopback / Apps on device browser permission.
+
+            Source and third-party notices: https://github.com/b-1-o/-/tree/main/bridge
+          files: |
+            bridge/dist/B1O-Bridge-Setup.exe
+            bridge/dist/B1O-Bridge-Setup.exe.sha256
+          overwrite_files: true
+          prerelease: false
+          make_latest: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
