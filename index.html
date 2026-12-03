@@ -166,10 +166,64 @@ a{color:inherit;text-decoration:none}
 @media(max-width:820px){.installer-grid{grid-template-columns:1fr}.device-visual{min-height:220px}.bridge-download{grid-template-columns:1fr}.platform-actions{justify-content:flex-start}.platform-note{grid-column:auto}}
 @media(max-width:520px){.topbar{height:54px;padding:0 14px}.top-clock{display:none}.installer-main{width:calc(100% - 26px);padding:34px 0 36px}.intro-row{align-items:flex-start;margin-bottom:18px}.intro-copy h1{font-size:34px}.intro-copy p{font-size:11px;max-width:250px}.refresh-link{padding:8px;font-size:8px}.device-visual{min-height:205px}.device-orbit{width:214px;height:214px}.device-state h2{font-size:17px}.bridge-download{padding:15px}.platform-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}.platform-download{justify-content:center}.platform-note{align-items:flex-start;flex-direction:column}.installer-footer{align-items:flex-start;flex-direction:column;gap:8px}}
 @media(max-width:360px){.bridge-pill{padding:7px 8px;font-size:8px}.intro-copy h1{font-size:30px}.refresh-link{gap:5px}.mod-option{padding:10px}.mod-icon{width:39px;height:39px}}
+
+/* B1O terminal installer — compact monospace workspace, no generic dashboard cards. */
+.terminal-topbar{height:46px;position:sticky;top:0;z-index:35;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #30262a;background:rgba(7,6,7,.96);backdrop-filter:blur(14px)}
+.term-top-left,.term-top-right{display:flex;align-items:center;gap:15px;min-width:0}
+.window-dots{display:flex;gap:6px}.window-dots i{width:8px;height:8px;border-radius:50%;display:block;background:#642d36;border:1px solid #8d3b49}.window-dots i:nth-child(2){background:#60503b;border-color:#80704f}.window-dots i:nth-child(3){background:#3f563d;border-color:#5e7658}
+.term-title{color:#e6dce0;font-size:10px;letter-spacing:.13em;white-space:nowrap}.term-title b{color:#d95464;font-weight:500}.term-path{color:#776a70;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.term-clock{color:#84777d;font-size:9px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.term-bridge{display:inline-flex;align-items:center;gap:8px;padding:6px 9px;border:1px solid #3b3034;background:#0b090a;color:#9f8f95;font-size:8px;letter-spacing:.1em;white-space:nowrap}
+.term-bridge i{width:6px;height:6px;display:block;border-radius:50%;background:#8a3946;box-shadow:0 0 8px rgba(170,40,58,.45)}
+.term-bridge.online{border-color:#465541;color:#bcc9b1}.term-bridge.online i{background:#a3bd8b;box-shadow:0 0 9px rgba(163,189,139,.5)}
+.terminal-main{position:relative;z-index:2;width:min(1220px,calc(100% - 40px));margin:0 auto;padding:23px 0 32px}
+.term-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px;padding:0 0 13px;border-bottom:1px solid #2d2327}
+.term-heading-left{min-width:0}.term-overline{color:#bb5664;font-size:8px;letter-spacing:.18em}.term-pathline{margin-top:7px;color:#ddd2d6;font-size:12px}.term-pathline span{color:#d45564}.term-heading-meta{color:#76696f;font-size:8px;letter-spacing:.12em;text-align:right;white-space:nowrap}
+.term-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:30px;padding:0 10px;border:1px solid #5d3039;background:rgba(105,20,35,.13);color:#dca2aa;font:inherit;font-size:8px;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;transition:.18s}
+.term-action:hover{border-color:#c24a5b;background:rgba(126,25,42,.22);color:#fff}.term-action:disabled{opacity:.38;cursor:not-allowed}
+.term-action svg{width:13px;height:13px}
+.term-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:11px;align-items:stretch}
+.term-panel{position:relative;min-width:0;border:1px solid #302529;background:rgba(9,8,9,.96);box-shadow:0 17px 46px rgba(0,0,0,.18)}
+.term-panel-head{height:35px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 11px;border-bottom:1px solid #292024;background:#0c0a0b;color:#c1b2b8;font-size:8px;letter-spacing:.13em;text-transform:uppercase}
+.term-panel-head span:last-child{color:#6f6268;font-size:7px}
+.term-device{display:flex;flex-direction:column;min-height:100%}
+.ascii-stage{position:relative;height:326px;min-height:270px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 55%,rgba(116,24,39,.14),transparent 65%),#070607;touch-action:none;cursor:grab;user-select:none}
+.ascii-stage:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(rgba(160,43,59,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(160,43,59,.1) 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(ellipse at center,#000,transparent 78%)}
+.ascii-stage:after{content:"";position:absolute;left:8%;right:8%;bottom:8%;height:1px;background:linear-gradient(90deg,transparent,rgba(185,51,68,.3),transparent);box-shadow:0 0 25px rgba(176,42,60,.13)}
+.ascii-stage.dragging{cursor:grabbing}
+#phoneAscii{position:relative;z-index:1;display:block;width:100%;height:100%;font-family:var(--mono);pointer-events:auto;touch-action:none}
+.ascii-hint{position:absolute;z-index:2;left:11px;bottom:11px;color:#6c5b62;font-size:7px;letter-spacing:.1em;pointer-events:none}
+.term-device-state{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 12px 11px;border-top:1px solid #2b2226}
+.device-state-main{min-width:0}.device-state-title{color:#e2d7db;font-size:10px;letter-spacing:.08em;text-transform:uppercase}.device-state-description{margin-top:5px;color:#82747b;font-size:8px;line-height:1.6;max-width:430px;overflow-wrap:anywhere}
+.device-badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.device-badge{padding:4px 6px;border:1px solid #392b30;color:#95858b;font-size:7px;letter-spacing:.04em}
+.device-status-code{color:#8b7b82;font-size:8px;white-space:nowrap}.device-status-code.ready{color:#acc097}
+.term-device-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border-top:1px solid #241d20}
+.term-device-actions small{color:#6f6268;font-size:7px;letter-spacing:.1em}
+.term-apps{display:flex;flex-direction:column;min-height:100%}
+.term-apps-intro{padding:13px 12px 9px;border-bottom:1px solid #211a1d}.term-apps-intro strong{display:block;color:#e4dade;font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}.term-apps-intro p{margin:6px 0 0;color:#75696f;font-size:8px;line-height:1.55}
+.term-mod-list{display:grid;gap:0}
+.term-mod{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr) 22px;align-items:center;gap:9px;width:100%;padding:15px 12px;border:0;border-bottom:1px solid #241d20;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer;transition:background .18s}
+.term-mod:hover{background:rgba(114,22,37,.09)}.term-mod.selected{background:linear-gradient(90deg,rgba(119,22,39,.22),rgba(13,9,11,.12));box-shadow:inset 2px 0 #b83b4d}
+.term-mod-index{color:#8c3b47;font-size:9px}.term-mod-copy{min-width:0}.term-mod-title{display:flex;align-items:baseline;gap:9px;color:#e7dce0;font-size:11px;letter-spacing:.12em}.term-mod-title small{color:#9b858d;font-size:8px;letter-spacing:0}.term-mod-sub{margin-top:5px;color:#8b7c82;font-size:8px;line-height:1.45}.term-mod-build{margin-top:7px;color:#bd808a;font-size:7px;letter-spacing:.1em;text-transform:uppercase}
+.term-mod-check{width:13px;height:13px;display:grid;place-items:center;border:1px solid #594149;color:transparent;font-size:9px}.term-mod.selected .term-mod-check{border-color:#c34a5b;background:#7e1d2e;color:#f6dfe3}
+.term-install{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:auto;padding:12px;border-top:1px solid #2b2226;background:#0a0809}
+.term-install-button{min-height:38px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 11px;border:1px solid #9e3345;background:linear-gradient(90deg,rgba(104,20,34,.44),rgba(42,11,17,.8));color:#f0d9de;font:inherit;font-size:9px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.term-install-button:hover:not(:disabled){border-color:#e05a6a;background:linear-gradient(90deg,rgba(144,28,46,.55),rgba(58,12,21,.9))}.term-install-button:disabled{opacity:.37;cursor:not-allowed}
+.term-install-button b{color:#d85a6a;font-weight:500}.term-manual{padding:9px 8px;border:1px solid #33252a;color:#a68a92;font-size:8px;text-transform:uppercase}.term-manual:hover{border-color:#9b3a4a;color:#f4dfe4}
+.term-progress{padding:10px 12px;border-top:1px solid #34232a;background:#090708}.term-progress[hidden]{display:none}.term-progress-top{display:flex;align-items:center;justify-content:space-between;color:#bfb0b6;font-size:8px}.term-progress-top span:last-child{color:#d56a78}.term-progress-track{height:3px;margin-top:8px;background:#291b20}.term-progress-track span{display:block;height:100%;width:0;background:#cb4658;box-shadow:0 0 9px #963141;transition:width .3s}.term-progress-message{margin-top:7px;color:#81737a;font-size:8px}
+.term-console{display:grid;grid-template-columns:132px minmax(0,1fr);gap:0;margin-top:11px;border:1px solid #2a2225;background:#080708}.term-console-label{display:flex;align-items:center;padding:10px 11px;border-right:1px solid #2a2225;color:#bc5664;font-size:8px;letter-spacing:.12em}.term-console-output{min-height:45px;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:8px 11px;color:#877980;font-size:8px;line-height:1.45;overflow-wrap:anywhere}.term-console-output .ok{color:#a7bd91}.term-console-output .warn{color:#c9a273}.term-console-output .error{color:#d86a77}
+.term-bridge-download{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px;margin-top:11px;padding:11px;border:1px solid #2d2327;background:rgba(9,8,9,.96)}
+.term-bridge-title{display:flex;flex-direction:column;justify-content:center;gap:5px;padding-right:12px;border-right:1px solid #2b2226}.term-bridge-title strong{color:#d9cbd0;font-size:9px;font-weight:500;letter-spacing:.1em}.term-bridge-title small{color:#766a70;font-size:7px;line-height:1.5}
+.term-platforms{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.term-platform{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 10px;border:1px solid #453138;background:#0d090b;color:#c9b4bc;font-size:8px;white-space:nowrap;transition:.18s}.term-platform:hover{border-color:#ba4859;background:#190d11;color:#fff}.term-platform b{color:#d95c6b;font-size:8px;font-weight:500}.term-platform.active{border-color:#8e3443;color:#f0d5da}.term-platform-note{grid-column:1/-1;margin-top:2px;color:#73666c;font-size:7px;line-height:1.5}
+.terminal-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 2px 0;color:#65595f;font-size:7px;letter-spacing:.1em}.terminal-footer a{color:#9d747e}.terminal-footer a:hover{color:#edd6dc}
+.term-cursor{display:inline-block;width:6px;height:11px;margin-left:4px;vertical-align:-2px;background:#c94b5b;animation:term-blink 1s steps(2,start) infinite}@keyframes term-blink{to{visibility:hidden}}
+@media(max-width:860px){.terminal-main{width:calc(100% - 28px)}.term-grid{grid-template-columns:1fr}.term-device{min-height:0}.ascii-stage{height:300px}.term-bridge-download{grid-template-columns:1fr}.term-bridge-title{padding:0 0 8px;border-right:0;border-bottom:1px solid #2b2226}.term-bridge-title small{display:none}}
+@media(max-width:540px){.terminal-topbar{padding:0 10px}.term-top-left,.term-top-right{gap:8px}.term-path{display:none}.term-clock{display:none}.terminal-main{width:calc(100% - 18px);padding:14px 0 22px}.term-heading{align-items:flex-start}.term-heading-meta{max-width:112px;white-space:normal;line-height:1.5}.ascii-stage{height:280px}.term-device-state{grid-template-columns:1fr}.device-status-code{display:none}.term-console{grid-template-columns:1fr}.term-console-label{border-right:0;border-bottom:1px solid #2a2225}.term-install{grid-template-columns:minmax(0,1fr) auto}.term-platforms{display:grid;grid-template-columns:1fr 1fr}.term-platform{justify-content:center;padding:0 6px}.terminal-footer{align-items:flex-start;flex-direction:column;line-height:1.6}}
+@media(prefers-reduced-motion:reduce){.term-cursor{animation:none}.scanline{animation:none}}
+
 </style>
 </head>
 <body>
-<a class="skip-link" href="#workspace">Skip intro</a>
 
 <div class="eye-portal" id="eyePortal" aria-label="Crimson Eye portal">
   <div class="eye-core" id="eyeCore"><canvas id="c" aria-hidden="true"></canvas></div>
@@ -180,106 +234,116 @@ a{color:inherit;text-decoration:none}
 
 <div class="desktop" id="workspace">
   <div class="scanline"></div>
-  <header class="topbar">
-    <a class="top-brand" href="#workspace" aria-label="B1O Installer home">
-      <span class="brand-symbol" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none"><path d="M3 12c2.4-4 5.4-6 9-6s6.6 2 9 6c-2.4 4-5.4 6-9 6s-6.6-2-9-6Z" stroke="currentColor" stroke-width="1.35"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="#10080b"/></svg>
-      </span>
-      <span>B1O <em>INSTALLER</em></span>
-    </a>
-    <div class="top-right">
-      <span class="bridge-pill" id="bridgePill"><i></i><span id="bridgeState">BRIDGE OFFLINE</span></span>
-      <span class="top-clock" id="clock">--:--:--</span>
+  <header class="terminal-topbar">
+    <div class="term-top-left">
+      <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="term-title"><b>b1o</b>@installer:~</span>
+      <span class="term-path">/workspace/ios-mods</span>
+    </div>
+    <div class="term-top-right">
+      <span class="term-bridge" id="bridgePill"><i></i><span id="bridgeState">BRIDGE / OFFLINE</span></span>
+      <span class="term-clock" id="clock">--:--:--</span>
     </div>
   </header>
 
-  <main class="installer-main" id="workspaceMain">
-    <div class="intro-row">
-      <div class="intro-copy">
-        <div class="eyebrow">DEVICE INSTALLER</div>
-        <h1>Choose your <span>mod.</span></h1>
-        <p>Connect iPhone. Select a build. Install.</p>
+  <main class="terminal-main" id="workspaceMain">
+    <div class="term-heading">
+      <div class="term-heading-left">
+        <div class="term-overline">B1O SYSTEM / IOS DEPLOYMENT</div>
+        <div class="term-pathline">$ ./installer <span>--device usb</span> --interactive</div>
       </div>
-      <button class="refresh-link" id="checkConnection" type="button">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L4 8m0-4v4h4M4 13a8 8 0 0 0 14 5l2-2m0 4v-4h-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Check connection
-      </button>
+      <div class="term-heading-meta">LOCAL BRIDGE<br>NO ACCOUNT / NO CLOUD</div>
     </div>
 
-    <div class="installer-grid">
-      <section class="panel-card device-card" id="deviceCard" aria-live="polite">
-        <div class="panel-top"><span class="panel-label">Your device</span><span class="panel-meta" id="deviceMeta">USB · WAITING</span></div>
-        <div class="device-visual" aria-hidden="true">
-          <div class="device-orbit"></div>
-          <div class="phone-shell">
-            <div class="phone-screen"><div class="phone-island"></div><div class="phone-eye"></div><div class="phone-lines"><i></i><i></i><i></i></div></div>
+    <div class="term-grid">
+      <section class="term-panel term-device" id="deviceCard" aria-live="polite">
+        <div class="term-panel-head"><span>01 / DEVICE LINK</span><span id="deviceMeta">USB · WAITING</span></div>
+        <div class="ascii-stage" id="phoneStage" aria-label="Interactive three dimensional ASCII iPhone model. Drag to rotate and use the scroll wheel to zoom.">
+          <canvas id="phoneAscii" aria-hidden="true"></canvas>
+          <span class="ascii-hint">DRAG / ROTATE &nbsp;·&nbsp; SCROLL / ZOOM</span>
+        </div>
+        <div class="term-device-state">
+          <div class="device-state-main">
+            <div class="device-state-title" id="deviceTitle">BRIDGE NOT DETECTED</div>
+            <div class="device-state-description" id="deviceDescription">Start B1O Bridge, then allow this page to access the local companion.</div>
+            <div class="device-badges" id="deviceFacts"></div>
           </div>
-          <div class="cable"></div>
+          <div class="device-status-code" id="deviceStatusCode">[ WAIT ]</div>
         </div>
-        <div class="device-state">
-          <h2 id="deviceTitle">B1O Bridge not detected</h2>
-          <p id="deviceDescription">Install B1O Bridge on this computer, then connect your iPhone with a USB cable.</p>
-          <div class="device-facts" id="deviceFacts"></div>
-        </div>
-        <div class="device-actions">
-          <button class="ghost-button" id="deviceRefresh" type="button">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L4 8m0-4v4h4M4 13a8 8 0 0 0 14 5l2-2m0 4v-4h-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Refresh device
-          </button>
-          <span class="panel-meta" id="deviceHint">ONE IPHONE AT A TIME</span>
+        <div class="term-device-actions">
+          <button class="term-action" id="connectBridgeButton" type="button">CONNECT BRIDGE ↗</button>
+          <button class="term-action" id="deviceRefresh" type="button">REFRESH</button>
+          <small id="deviceHint">ONE IPHONE / USB</small>
         </div>
       </section>
 
-      <section class="panel-card apps-card">
-        <div class="panel-top"><span class="panel-label">Select application</span><span class="panel-meta">LATEST RELEASE</span></div>
-        <div class="apps-intro"><h2>Available mods</h2><p>Choose which app to install on your connected iPhone.</p></div>
-        <div class="mod-list" role="group" aria-label="Choose an app">
-          <button class="mod-option selected" type="button" data-app="rubygram" aria-pressed="true">
-            <span class="mod-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12c2.2-3.5 5.2-5.3 9-5.3s6.8 1.8 9 5.3c-2.2 3.5-5.2 5.3-9 5.3S5.2 15.5 3 12Z" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="m8.5 7.4 1-2m6 2-1-2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span>
-            <span class="mod-info"><span class="mod-name">Rubygram <small>12.9.2</small></span><span class="mod-desc">Ghost Mode · Privacy · Media archive</span><span class="mod-build" data-build="rubygram">Checking latest build…</span></span>
-            <span class="select-mark" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" fill="none"><path d="m3.5 8 3 3 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <section class="term-panel term-apps">
+        <div class="term-panel-head"><span>02 / SELECT MOD</span><span>GITHUB RELEASES · LATEST</span></div>
+        <div class="term-apps-intro">
+          <strong>Available packages</strong>
+          <p>Select one IPA. B1O Bridge downloads and installs it on the connected iPhone.</p>
+        </div>
+        <div class="term-mod-list" role="group" aria-label="Choose an application">
+          <button class="term-mod selected" type="button" data-app="rubygram" aria-pressed="true">
+            <span class="term-mod-index">01</span>
+            <span class="term-mod-copy">
+              <span class="term-mod-title">RUBYGRAM <small>12.9.2</small></span>
+              <span class="term-mod-sub">Ghost Mode / Privacy / Media archive</span>
+              <span class="term-mod-build" data-build="rubygram">CHECKING RELEASE…</span>
+            </span>
+            <span class="term-mod-check" aria-hidden="true">✓</span>
           </button>
-          <button class="mod-option" type="button" data-app="biogram" aria-pressed="false">
-            <span class="mod-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="5" stroke="currentColor" stroke-width="1.4"/><path d="M8 15.5c1.1-2.3 2.4-3.5 4-3.5s2.9 1.2 4 3.5M9 9.2h.01M15 9.2h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-            <span class="mod-info"><span class="mod-name">Biogram <small>12.9.2</small></span><span class="mod-desc">Profile customization · Personal identity</span><span class="mod-build" data-build="biogram">Checking latest build…</span></span>
-            <span class="select-mark" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" fill="none"><path d="m3.5 8 3 3 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <button class="term-mod" type="button" data-app="biogram" aria-pressed="false">
+            <span class="term-mod-index">02</span>
+            <span class="term-mod-copy">
+              <span class="term-mod-title">BIOGRAM <small>12.9.2</small></span>
+              <span class="term-mod-sub">Profile customization / Personal identity</span>
+              <span class="term-mod-build" data-build="biogram">CHECKING RELEASE…</span>
+            </span>
+            <span class="term-mod-check" aria-hidden="true">✓</span>
           </button>
         </div>
-        <div class="install-actions">
-          <button class="primary-button" id="installButton" type="button" disabled>
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span id="installButtonText">Connect iPhone to install</span>
+        <div class="term-install">
+          <button class="term-install-button" id="installButton" type="button" disabled>
+            <span>$ ./install --app <b id="installAppName">rubygram</b></span>
+            <span id="installButtonText">WAITING</span>
           </button>
-          <a class="manual-link" id="manualDownload" href="#" hidden>IPA</a>
+          <a class="term-manual" id="manualDownload" href="#" hidden>IPA ↓</a>
         </div>
-        <div class="progress-area" id="progressArea" hidden>
-          <div class="progress-top"><span id="progressLabel">Preparing installation</span><span id="progressPercent">0%</span></div>
-          <div class="progress-track"><span id="progressBar"></span></div>
-          <div class="progress-message" id="progressMessage">Waiting for B1O Bridge…</div>
+        <div class="term-progress" id="progressArea" hidden>
+          <div class="term-progress-top"><span id="progressLabel">Preparing installation</span><span id="progressPercent">0%</span></div>
+          <div class="term-progress-track"><span id="progressBar"></span></div>
+          <div class="term-progress-message" id="progressMessage">Waiting for B1O Bridge…</div>
         </div>
       </section>
     </div>
 
-    <section class="bridge-download" aria-label="Download B1O Bridge">
-      <div class="bridge-copy">
-        <span class="bridge-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 20h8m-4-4v4m-4-8 2.2-2.2L12 12l3.8-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8 8H13v2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <span><h2>B1O Bridge</h2><p>A small desktop companion that links this page to your iPhone over USB.</p></span>
+    <section class="term-console" aria-live="polite">
+      <div class="term-console-label">BRIDGE / OUTPUT</div>
+      <div class="term-console-output" id="consoleOutput">
+        <div><span class="ok">[ OK ]</span> Installer shell initialized.</div>
+        <div><span class="warn">[ WAIT ]</span> Connect B1O Bridge to begin USB device detection.</div>
       </div>
-      <div class="platform-actions" id="platformActions">
-        <a class="platform-download" href="./bridge/install-linux.sh" download="B1O-Bridge-Linux.sh" data-platform="linux"><svg viewBox="0 0 24 24" fill="none"><path d="M5 19h14M7 16V5h10v11M10 8h4m-4 3h4m-4 3h2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Linux · Download</a>
-        <a class="platform-download" href="./bridge/install-macos.command" download="B1O-Bridge-macOS.command" data-platform="mac"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v9m0 0 3-3m-3 3L9 9m-4 6v4h14v-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.2" opacity=".45"/></svg>macOS · Download</a>
-        <span class="platform-download disabled" aria-disabled="true" title="Windows package is being prepared"><svg viewBox="0 0 24 24" fill="none"><path d="M3 5.5 10.5 4v7H3v-5.5Zm9  -1.8L21 2v9h-9V3.7ZM3 13h7.5v7L3 18.5V13Zm9 0h9v9l-9-1.8V13Z" fill="currentColor"/></svg>Windows · Soon</span>
-      </div>
-      <div class="platform-note"><span><strong>Linux:</strong> run the downloaded .sh with Bash. <strong>macOS:</strong> open the .command file. Bridge starts automatically after setup.</span><span>LOCAL USB · NO ACCOUNT REQUIRED</span></div>
     </section>
 
-    <footer class="installer-footer">
-      <span>© B1O · INSTALLER</span>
-      <span><a href="https://github.com/b-1-o/Rubygram" target="_blank" rel="noopener noreferrer">RUBYGRAM</a> &nbsp;·&nbsp; <a href="https://github.com/b-1-o/Biogram" target="_blank" rel="noopener noreferrer">BIOGRAM</a> &nbsp;·&nbsp; <a href="https://github.com/b-1-o/-/tree/main/bridge" target="_blank" rel="noopener noreferrer">BRIDGE SOURCE</a></span>
+    <section class="term-bridge-download" aria-label="Download B1O Bridge desktop app">
+      <div class="term-bridge-title"><strong>03 / B1O BRIDGE</strong><small>LOCAL DESKTOP AGENT<br>REQUIRED FOR USB INSTALL</small></div>
+      <div class="term-platforms" id="platformActions">
+        <a class="term-platform" href="https://github.com/b-1-o/-/releases/download/bridge-v0.2.0/B1O-Bridge-Setup.exe" data-platform="windows"><b>WIN</b> WINDOWS · .EXE ↓</a>
+        <a class="term-platform" href="./bridge/install-linux.sh" download="B1O-Bridge-Linux.sh" data-platform="linux"><b>LIN</b> LINUX · .SH ↓</a>
+        <a class="term-platform" href="./bridge/install-macos.command" download="B1O-Bridge-macOS.command" data-platform="mac"><b>MAC</b> macOS · .COMMAND ↓</a>
+        <div class="term-platform-note"><span><b>WINDOWS:</b> Apple Devices / Apple Mobile Device Support is required for USB pairing. <b>ALL SYSTEMS:</b> first press CONNECT BRIDGE and allow the browser’s Loopback / Apps on device permission. Bridge runs in the background after setup.</span></div>
+      </div>
+    </section>
+
+    <footer class="terminal-footer">
+      <span>© B1O / INSTALLER · <span id="bridgeVersion">BRIDGE 0.2</span></span>
+      <span><a href="https://github.com/b-1-o/Rubygram" target="_blank" rel="noopener noreferrer">RUBYGRAM</a> · <a href="https://github.com/b-1-o/Biogram" target="_blank" rel="noopener noreferrer">BIOGRAM</a> · <a href="https://github.com/b-1-o/-/tree/main/bridge" target="_blank" rel="noopener noreferrer">SOURCE</a></span>
     </footer>
   </main>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 
 <script>
 (() => {
@@ -919,24 +983,19 @@ a{color:inherit;text-decoration:none}
   requestAnimationFrame(frame);
 })();
 </script>
-<script>
-(() => {
-  const $ = (selector) => document.querySelector(selector);
-  const $$ = (selector) => Array.from(document.querySelectorAll(selector));
+<script>(() => {
+  const $ = selector => document.querySelector(selector);
+  const $$ = selector => Array.from(document.querySelectorAll(selector));
   const BRIDGE = 'http://127.0.0.1:38172';
   const PROJECTS = {
     rubygram: { name: 'Rubygram', repo: 'b-1-o/Rubygram', asset: 'Rubygram.ipa' },
     biogram: { name: 'Biogram', repo: 'b-1-o/Biogram', asset: 'Biogram.ipa' }
   };
   const state = {
-    selected: 'rubygram',
-    bridge: null,
-    bridgeOnline: false,
-    releases: { rubygram: null, biogram: null },
-    loadingReleases: true,
-    installPending: false,
-    lastJobId: null,
-    error: null
+    selected: 'rubygram', bridge: null, bridgeOnline: false,
+    releases: { rubygram: null, biogram: null }, installPending: false,
+    lastJobId: null, error: null, loopbackPermission: 'prompt', permissionStatus: null,
+    pollingTimer: null
   };
 
   function toast(message) {
@@ -944,11 +1003,27 @@ a{color:inherit;text-decoration:none}
     el.textContent = message;
     el.classList.add('show');
     clearTimeout(toast.timer);
-    toast.timer = setTimeout(() => el.classList.remove('show'), 3600);
+    toast.timer = setTimeout(() => el.classList.remove('show'), 3800);
   }
-
+  function log(message, kind = 'ok') {
+    const output = $('#consoleOutput');
+    const row = document.createElement('div');
+    const stamp = new Date().toLocaleTimeString(undefined, { hour12: false });
+    const safe = String(message).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    row.innerHTML = `<span class="${kind}">[ ${stamp} ]</span> ${safe}`;
+    output.prepend(row);
+    while (output.children.length > 4) output.lastElementChild.remove();
+  }
   function selectedProject() { return PROJECTS[state.selected]; }
-  function isBusy(job) { return !!job && ['queued', 'running', 'downloading', 'installing'].includes(job.status); }
+  function isBusy(job) { return !!job && ['queued','running','downloading','installing'].includes(job.status); }
+  function esc(value) { return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+  function permissionText() {
+    if (state.loopbackPermission === 'denied') return 'Loopback access is blocked. Open this website’s permissions and allow local network / Apps on device access, then retry.';
+    if (state.loopbackPermission === 'prompt') return 'Click CONNECT BRIDGE and allow the browser permission. This lets the website talk only to B1O Bridge on this computer.';
+    if (state.error) return state.error;
+    return 'Start B1O Bridge on this computer, then connect your iPhone with a USB cable.';
+  }
 
   function renderDevice() {
     const bridge = state.bridge;
@@ -960,54 +1035,63 @@ a{color:inherit;text-decoration:none}
     const title = $('#deviceTitle');
     const description = $('#deviceDescription');
     const facts = $('#deviceFacts');
+    const code = $('#deviceStatusCode');
     const device = bridge?.device;
     const toolsReady = !!(bridge?.tools?.ideviceId && bridge?.tools?.ideviceInstaller);
     const ready = online && toolsReady && device?.connected && device?.trusted && bridge.deviceCount === 1;
 
     pill.classList.toggle('online', online);
-    pillText.textContent = online ? 'BRIDGE CONNECTED' : 'BRIDGE OFFLINE';
+    pillText.textContent = online ? 'BRIDGE / ONLINE' : 'BRIDGE / OFFLINE';
     card.classList.toggle('connected', !!ready);
+    $('#connectBridgeButton').textContent = online ? 'BRIDGE CONNECTED ✓' : 'CONNECT BRIDGE ↗';
     facts.innerHTML = '';
 
     if (!online) {
-      meta.textContent = 'USB · WAITING';
-      title.textContent = 'B1O Bridge not detected';
-      description.textContent = 'Install B1O Bridge on this computer, then connect your iPhone with a USB cable.';
-      facts.innerHTML = '<span class="fact-chip">Desktop companion required</span>';
+      meta.textContent = state.loopbackPermission === 'denied' ? 'LOCAL ACCESS · BLOCKED' : 'USB · WAITING';
+      title.textContent = state.loopbackPermission === 'denied' ? 'ALLOW LOCAL ACCESS' : 'BRIDGE NOT DETECTED';
+      description.textContent = permissionText();
+      facts.innerHTML = `<span class="device-badge">127.0.0.1:38172</span><span class="device-badge">LOOPBACK / ${state.loopbackPermission.toUpperCase()}</span>`;
+      code.textContent = state.loopbackPermission === 'denied' ? '[ DENIED ]' : '[ WAIT ]';
+      code.classList.remove('ready');
     } else if (!toolsReady) {
       meta.textContent = 'BRIDGE · SETUP';
-      title.textContent = 'Finish Bridge setup';
-      description.textContent = 'The local app is running, but the iPhone connection tools are missing. Run the Bridge installer again.';
-      facts.innerHTML = '<span class="fact-chip">Device tools unavailable</span>';
+      title.textContent = 'USB TOOLS MISSING';
+      description.textContent = 'B1O Bridge is running, but the iPhone communication utilities are missing. Repair or reinstall the desktop companion.';
+      facts.innerHTML = '<span class="device-badge">IDEVICE_ID / MISSING</span><span class="device-badge">INSTALLER / MISSING</span>';
+      code.textContent = '[ SETUP ]';
+      code.classList.remove('ready');
     } else if (bridge.multipleDevices) {
       meta.textContent = 'USB · MULTIPLE';
-      title.textContent = 'One iPhone at a time';
+      title.textContent = 'ONE IPHONE AT A TIME';
       description.textContent = 'More than one iPhone is connected. Disconnect the others to choose the install target.';
-      facts.innerHTML = `<span class="fact-chip">${bridge.deviceCount} devices detected</span>`;
+      facts.innerHTML = `<span class="device-badge">${bridge.deviceCount} DEVICES DETECTED</span>`;
+      code.textContent = '[ MULTI ]';
+      code.classList.remove('ready');
     } else if (!device?.connected) {
       meta.textContent = 'USB · WAITING';
-      title.textContent = 'Connect your iPhone';
-      description.textContent = 'Connect the iPhone by USB, unlock it and tap “Trust” when the computer prompt appears.';
-      facts.innerHTML = '<span class="fact-chip">Waiting for USB device</span><span class="fact-chip">Unlock iPhone</span>';
+      title.textContent = 'CONNECT YOUR IPHONE';
+      description.textContent = 'Connect the iPhone by USB, unlock it and accept “Trust This Computer” on the device.';
+      facts.innerHTML = '<span class="device-badge">USB / ACTIVE</span><span class="device-badge">WAITING FOR DEVICE</span>';
+      code.textContent = '[ WAIT ]';
+      code.classList.remove('ready');
     } else if (!device.trusted) {
       meta.textContent = 'USB · TRUST REQUIRED';
-      title.textContent = 'Trust this computer';
-      description.textContent = 'Unlock your iPhone and confirm “Trust This Computer”. The device will appear here automatically.';
-      facts.innerHTML = '<span class="fact-chip">USB device detected</span><span class="fact-chip">Trust required</span>';
+      title.textContent = 'TRUST THIS COMPUTER';
+      description.textContent = 'Unlock your iPhone and confirm “Trust This Computer”. The model will appear here automatically.';
+      facts.innerHTML = '<span class="device-badge">USB DEVICE FOUND</span><span class="device-badge">TRUST REQUIRED</span>';
+      code.textContent = '[ TRUST ]';
+      code.classList.remove('ready');
     } else {
       meta.textContent = 'USB · READY';
-      title.textContent = device.name || 'iPhone connected';
-      description.textContent = 'Your iPhone is connected and ready for installation.';
-      if (device.model) facts.insertAdjacentHTML('beforeend', `<span class="fact-chip">${escapeHTML(device.model)}</span>`);
-      if (device.ios) facts.insertAdjacentHTML('beforeend', `<span class="fact-chip">iOS ${escapeHTML(device.ios)}</span>`);
-      facts.insertAdjacentHTML('beforeend', '<span class="fact-chip">USB · Trusted</span>');
+      title.textContent = (device.name || 'IPHONE CONNECTED').toUpperCase();
+      description.textContent = 'Device connected and trusted. Select a mod and start installation.';
+      if (device.model) facts.insertAdjacentHTML('beforeend', `<span class="device-badge">${esc(device.model)}</span>`);
+      if (device.ios) facts.insertAdjacentHTML('beforeend', `<span class="device-badge">iOS ${esc(device.ios)}</span>`);
+      facts.insertAdjacentHTML('beforeend', '<span class="device-badge">USB / TRUSTED</span>');
+      code.textContent = '[ READY ]';
+      code.classList.add('ready');
     }
-
     updateInstallButton();
-  }
-
-  function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
   }
 
   function renderSelection() {
@@ -1016,6 +1100,7 @@ a{color:inherit;text-decoration:none}
       button.classList.toggle('selected', selected);
       button.setAttribute('aria-pressed', String(selected));
     });
+    $('#installAppName').textContent = state.selected;
     const release = state.releases[state.selected];
     const manual = $('#manualDownload');
     if (release?.asset?.browser_download_url) {
@@ -1039,16 +1124,13 @@ a{color:inherit;text-decoration:none}
     const job = state.bridge?.job;
     if (state.installPending || isBusy(job)) {
       button.disabled = true;
-      text.textContent = 'Installing…';
-    } else if (job?.status === 'complete' && job.app === state.selected) {
-      button.disabled = !ready;
-      text.textContent = ready ? 'Install again' : 'Installed';
+      text.textContent = 'INSTALLING…';
     } else if (!releaseReady) {
       button.disabled = true;
-      text.textContent = 'Release unavailable';
+      text.textContent = 'RELEASE WAIT';
     } else {
       button.disabled = !ready;
-      text.textContent = ready ? `Install ${selectedProject().name}` : 'Connect iPhone to install';
+      text.textContent = ready ? 'EXECUTE ↗' : 'WAITING FOR DEVICE';
     }
   }
 
@@ -1062,43 +1144,121 @@ a{color:inherit;text-decoration:none}
     const progress = Math.max(0, Math.min(100, Number(job.progress) || 0));
     $('#progressBar').style.width = `${progress}%`;
     $('#progressPercent').textContent = `${progress}%`;
-    $('#progressLabel').textContent = job.stage === 'complete' ? 'Installation complete' :
-      job.stage === 'error' ? 'Installation stopped' :
-      job.stage === 'downloading' ? 'Downloading IPA' :
-      job.stage === 'installing' ? 'Installing on iPhone' : 'Preparing installation';
+    $('#progressLabel').textContent = job.stage === 'complete' ? 'INSTALLATION COMPLETE' :
+      job.stage === 'error' ? 'INSTALLATION STOPPED' :
+      job.stage === 'downloading' ? 'DOWNLOADING IPA' :
+      job.stage === 'installing' ? 'INSTALLING ON IPHONE' : 'PREPARING INSTALLATION';
     $('#progressMessage').textContent = job.message || 'Working…';
     updateInstallButton();
   }
 
-  async function pollBridge(showToast = false) {
+  async function queryLoopbackPermission() {
+    if (state.permissionStatus) return state.permissionStatus.state;
     try {
-      const response = await fetch(`${BRIDGE}/v1/status`, {
-        method: 'GET',
-        cache: 'no-store',
-        signal: AbortSignal.timeout(2600)
+      if (!navigator.permissions?.query) return 'prompt';
+      const status = await navigator.permissions.query({ name: 'loopback-network' });
+      state.permissionStatus = status;
+      state.loopbackPermission = status.state;
+      status.addEventListener?.('change', () => {
+        state.loopbackPermission = status.state;
+        renderDevice();
+        if (status.state === 'granted') {
+          startBridgePolling();
+          pollBridge(false, false);
+        }
       });
+      return status.state;
+    } catch {
+      // Unsupported permission names fall back to a first request from the explicit Connect button.
+      state.loopbackPermission = 'prompt';
+      return 'prompt';
+    }
+  }
+
+  function bridgeFetch(path, options = {}) {
+    const init = { cache: 'no-store', ...options, targetAddressSpace: 'loopback' };
+    return fetch(`${BRIDGE}${path}`, init);
+  }
+
+  async function pollBridge(showToast = false, userGesture = false) {
+    // Never query Permissions before the first fetch on a user click: doing so can
+    // consume the transient activation required by Chromium's Loopback prompt.
+    if (!userGesture) {
+      const permission = await queryLoopbackPermission();
+      if (permission === 'denied') {
+        state.bridgeOnline = false;
+        state.bridge = null;
+        state.error = null;
+        renderDevice();
+        if (showToast) toast('Allow loopback access in this website’s browser settings.');
+        return false;
+      }
+      if (permission !== 'granted') {
+        state.bridgeOnline = false;
+        state.bridge = null;
+        renderDevice();
+        return false;
+      }
+    }
+
+    // This fetch is invoked synchronously while the Connect button's user
+    // activation is still available, which lets Chromium show the permission prompt.
+    const request = bridgeFetch('/v1/status', {
+      method: 'GET',
+      mode: 'cors',
+      credentials: 'omit',
+      signal: AbortSignal.timeout(3500)
+    });
+    try {
+      const response = await request;
       if (!response.ok) throw new Error(`Bridge responded ${response.status}`);
       const snapshot = await response.json();
       if (!snapshot.ok || !snapshot.version) throw new Error('Bridge response is invalid.');
       state.bridgeOnline = true;
       state.bridge = snapshot;
       state.error = null;
+      state.loopbackPermission = 'granted';
+      $('#bridgeVersion').textContent = `BRIDGE ${snapshot.version}`;
       renderDevice();
       renderProgress(snapshot.job);
       if (snapshot.job?.status === 'error' && snapshot.job.id !== state.lastJobId) {
         state.lastJobId = snapshot.job.id;
+        log(snapshot.job.message || 'Installation failed.', 'error');
         toast(snapshot.job.message || 'Installation failed.');
       } else if (snapshot.job?.status === 'complete' && snapshot.job.id !== state.lastJobId) {
         state.lastJobId = snapshot.job.id;
+        log(snapshot.job.message || 'Installation complete.', 'ok');
         toast(snapshot.job.message || 'Installation complete.');
       }
-      if (showToast) toast(snapshot.device?.connected ? 'iPhone connection detected.' : 'B1O Bridge is running. Waiting for iPhone.');
+      startBridgePolling();
+      if (showToast) toast(snapshot.device?.connected ? 'iPhone connection detected.' : 'B1O Bridge connected. Waiting for iPhone.');
+      return true;
     } catch (error) {
       state.bridgeOnline = false;
       state.bridge = null;
+      const message = error?.message || 'Local connection failed.';
+      let permission = state.loopbackPermission;
+      if (userGesture) permission = await queryLoopbackPermission();
+      if (permission === 'denied') {
+        state.loopbackPermission = 'denied';
+        state.error = 'Loopback access was denied. Open this website’s permissions and allow local network / Apps on device access, then retry.';
+      } else if (/failed to fetch|networkerror|load failed|fetch/i.test(message)) {
+        state.error = 'B1O Bridge is not responding. Check that the desktop app is running, then press CONNECT BRIDGE again. The browser may also need Loopback / Apps on device permission.';
+      } else {
+        state.error = message;
+      }
       renderDevice();
-      if (showToast) toast('B1O Bridge is not running on this computer.');
+      if (showToast) toast(state.error);
+      log(state.error, 'warn');
+      return false;
     }
+  }
+
+  function startBridgePolling() {
+    if (state.pollingTimer) return;
+    state.pollingTimer = setInterval(() => {
+      if (state.loopbackPermission === 'granted') pollBridge(false, false);
+    }, 1800);
   }
 
   async function loadRelease(key) {
@@ -1106,9 +1266,7 @@ a{color:inherit;text-decoration:none}
     const label = document.querySelector(`[data-build="${key}"]`);
     try {
       const response = await fetch(`https://api.github.com/repos/${project.repo}/releases?per_page=12`, {
-        headers: { Accept: 'application/vnd.github+json' },
-        cache: 'no-store',
-        signal: AbortSignal.timeout(10000)
+        headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store', signal: AbortSignal.timeout(12000)
       });
       if (!response.ok) throw new Error(`GitHub ${response.status}`);
       const releases = await response.json();
@@ -1118,10 +1276,11 @@ a{color:inherit;text-decoration:none}
       state.releases[key] = { release, asset };
       const build = (release.name || release.tag_name || 'Latest build').replace(project.name, '').trim();
       label.textContent = `${build || release.tag_name} · ${formatBytes(asset.size)}`;
-      label.style.color = '#b59aa1';
+      label.style.color = '#bd8490';
     } catch (error) {
-      label.textContent = 'Latest release unavailable';
+      label.textContent = 'LATEST RELEASE UNAVAILABLE';
       label.style.color = '#88656d';
+      log(`${project.name} release lookup failed: ${error.message}`, 'warn');
     }
   }
 
@@ -1135,7 +1294,7 @@ a{color:inherit;text-decoration:none}
     const project = selectedProject();
     const release = state.releases[state.selected];
     if (!state.bridgeOnline || !state.bridge?.device?.trusted || !state.bridge?.tools?.ideviceInstaller) {
-      toast('Connect and trust your iPhone first.');
+      toast('Connect B1O Bridge and trust your iPhone first.');
       return;
     }
     if (!release?.asset) {
@@ -1145,27 +1304,27 @@ a{color:inherit;text-decoration:none}
     state.installPending = true;
     updateInstallButton();
     $('#progressArea').hidden = false;
-    $('#progressLabel').textContent = 'Starting installation';
+    $('#progressLabel').textContent = 'STARTING INSTALLATION';
     $('#progressMessage').textContent = `Preparing ${project.name}…`;
     $('#progressBar').style.width = '2%';
     $('#progressPercent').textContent = '2%';
     try {
-      const response = await fetch(`${BRIDGE}/v1/install`, {
-        method: 'POST',
+      const response = await bridgeFetch('/v1/install', {
+        method: 'POST', mode: 'cors', credentials: 'omit',
         headers: { 'Content-Type': 'application/json', 'X-B1O-Bridge': '1' },
-        body: JSON.stringify({ app: state.selected }),
-        cache: 'no-store',
-        signal: AbortSignal.timeout(10000)
+        body: JSON.stringify({ app: state.selected }), signal: AbortSignal.timeout(12000)
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.ok) throw new Error(result.error || `Bridge responded ${response.status}`);
       state.lastJobId = result.jobId || null;
       $('#progressMessage').textContent = `Downloading ${project.name}.ipa from GitHub…`;
-      await pollBridge(false);
+      log(`Install job started for ${project.name}.`, 'ok');
+      await pollBridge(false, false);
     } catch (error) {
       toast(error.message || 'Could not start installation.');
-      $('#progressLabel').textContent = 'Could not start';
+      $('#progressLabel').textContent = 'COULD NOT START';
       $('#progressMessage').textContent = error.message || 'Check B1O Bridge and try again.';
+      log(error.message || 'Could not start installation.', 'error');
     } finally {
       state.installPending = false;
       updateInstallButton();
@@ -1178,42 +1337,186 @@ a{color:inherit;text-decoration:none}
     if (raw.includes('mac')) return 'mac';
     return 'linux';
   }
-
   function highlightPlatform() {
     const current = detectPlatform();
     const target = document.querySelector(`[data-platform="${current}"]`);
-    if (target && !target.classList.contains('disabled')) {
-      target.style.borderColor = 'rgba(211,91,109,.85)';
-      target.style.boxShadow = '0 0 18px rgba(170,36,55,.12)';
-    }
-    if (current === 'windows') {
-      const note = document.querySelector('.platform-note span:first-child');
-      note.innerHTML = '<strong>Windows build is in preparation.</strong> Linux and macOS installers are available now.';
-    }
+    if (target) target.classList.add('active');
   }
 
-  $$('[data-app]').forEach(button => button.addEventListener('click', () => {
-    state.selected = button.dataset.app;
+  // A shaded point-cloud iPhone rendered entirely as ASCII. Pointer drag rotates it with inertia.
+  const phoneCanvas = $('#phoneAscii');
+  const phoneCtx = phoneCanvas.getContext('2d', { alpha: true });
+  const phoneStage = $('#phoneStage');
+  const PHONE_POINTS = (() => {
+    const points = [];
+    const W = 0.82, H = 1.68, R = 0.12, D = 0.075;
+    const insideRounded = (x, y, w, h, r) => {
+      const ax = Math.abs(x), ay = Math.abs(y);
+      const qx = Math.max(0, ax - (w / 2 - r));
+      const qy = Math.max(0, ay - (h / 2 - r));
+      return qx * qx + qy * qy <= r * r + 1e-8 && ax <= w/2 && ay <= h/2;
+    };
+    // Front and rear aluminium faces.
+    for (const side of [-1, 1]) {
+      for (let yi = 0; yi <= 78; yi++) {
+        const y = -H/2 + yi * H/78;
+        for (let xi = 0; xi <= 38; xi++) {
+          const x = -W/2 + xi * W/38;
+          if (insideRounded(x, y, W, H, R)) points.push({x,y,z:side*D,nx:0,ny:0,nz:side,part:side>0?'front':'back'});
+        }
+      }
+    }
+    // Curved side wall, sampled as a continuous rounded-rectangle perimeter.
+    const cornerDefs = [
+      [ W/2-R, H/2-R, 0, Math.PI/2 ],
+      [-W/2+R, H/2-R, Math.PI/2, Math.PI ],
+      [-W/2+R,-H/2+R, Math.PI, Math.PI*1.5 ],
+      [ W/2-R,-H/2+R, Math.PI*1.5, Math.PI*2 ]
+    ];
+    const perimeter = [];
+    for (const [cx,cy,a0,a1] of cornerDefs) {
+      for (let i=0;i<=20;i++) {
+        const a=a0+(a1-a0)*i/20;
+        perimeter.push({x:cx+Math.cos(a)*R,y:cy+Math.sin(a)*R,nx:Math.cos(a),ny:Math.sin(a)});
+      }
+    }
+    for (const p of perimeter) {
+      for (let z=-D;z<=D+0.001;z+=0.012) points.push({...p,z,nz:0,part:'edge'});
+    }
+    // Glass panel inset into the frame.
+    const SW=0.735, SH=1.565, SR=0.085, SZ=D+0.006;
+    for (let yi=0;yi<=88;yi++) {
+      const y=-SH/2+yi*SH/88;
+      for (let xi=0;xi<=40;xi++) {
+        const x=-SW/2+xi*SW/40;
+        if (!insideRounded(x,y,SW,SH,SR)) continue;
+        let screen='glass';
+        if (y>0.60 && Math.abs(x)<0.145 && y<0.73) screen='island';
+        else if (y>0.74) screen='status';
+        else if (y>0.28 && y<0.50 && [-0.24,-0.08,0.08,0.24].some(v=>Math.abs(x-v)<0.045)) screen='icon';
+        else if (y>-0.16 && y<0.20 && (Math.abs(y-0.12)<0.022||Math.abs(y-0.03)<0.018||Math.abs(y+0.07)<0.02||Math.abs(y+0.13)<0.016) && Math.abs(x)<0.27) screen='text';
+        else if (y<-0.57) screen='dock';
+        points.push({x,y,z:SZ,nx:0,ny:0,nz:1,part:screen});
+      }
+    }
+    // Camera/speaker apertures and physical side buttons.
+    for (let i=0;i<70;i++) {
+      const a=i/70*Math.PI*2;
+      const x=Math.cos(a)*0.026, y=H/2-0.07+Math.sin(a)*0.026;
+      points.push({x,y,z:SZ+0.002,nx:0,ny:0,nz:1,part:'lens'});
+    }
+    for (const y of [0.34,0.16,-0.18,-0.34]) {
+      for (let z=-0.035;z<=0.035;z+=0.007) {
+        for (let s=-1;s<=1;s+=0.1) points.push({x:W/2*s,y,z,nx:1,ny:0,nz:0,part:'button'});
+      }
+    }
+    return points;
+  })();
+  const phoneView = { yaw:0.48,pitch:-0.10,vyaw:0.002,vpitch:0,zoom:1,drag:null,last:0 };
+  let phoneCols=0,phoneRows=0,phoneCellW=7.1,phoneCellH=12.4,lastPhoneFrame=0;
+  function resizePhoneCanvas() {
+    const rect=phoneStage.getBoundingClientRect();
+    const dpr=Math.min(window.devicePixelRatio||1,1.5);
+    const width=Math.max(1,Math.floor(rect.width*dpr));
+    const height=Math.max(1,Math.floor(rect.height*dpr));
+    if(phoneCanvas.width!==width||phoneCanvas.height!==height){phoneCanvas.width=width;phoneCanvas.height=height;}
+    const fontSize=Math.max(9,Math.min(12,rect.width/57));
+    phoneCtx.font=`${fontSize}px "SFMono-Regular",Consolas,"Liberation Mono",monospace`;
+    phoneCellW=fontSize*0.62;phoneCellH=fontSize*1.22;
+    phoneCols=Math.max(30,Math.floor(width/(phoneCellW*dpr)));
+    phoneRows=Math.max(18,Math.floor(height/(phoneCellH*dpr)));
+  }
+  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+  function screenGlyph(point, brightness, t) {
+    const ramp=' .,:;+=xX%#@';
+    if(point.part==='island') return ' '; 
+    if(point.part==='lens') return brightness>0.55?'·':' ';
+    if(point.part==='status') return brightness>0.48?':':'.';
+    if(point.part==='icon') return brightness>0.52?'+':'.';
+    if(point.part==='text') return brightness>0.64?'=':brightness>0.38?'-':'.';
+    if(point.part==='dock') return brightness>0.55?'#':'.';
+    if(point.part==='button') return brightness>0.42?'|':'.';
+    const wave=(Math.sin(t*0.001+point.x*9+point.y*5)+1)*0.04;
+    return ramp[Math.max(0,Math.min(ramp.length-1,Math.round((brightness+wave)*(ramp.length-1))))];
+  }
+  function renderPhone(now) {
+    requestAnimationFrame(renderPhone);
+    if(now-lastPhoneFrame<32)return;
+    lastPhoneFrame=now;
+    if(!phoneCols)resizePhoneCanvas();
+    const cols=phoneCols,rows=phoneRows;
+    const chars=new Array(cols*rows).fill(' '),depth=new Float32Array(cols*rows);depth.fill(-Infinity);
+    const tones=new Array(cols*rows).fill(0);
+    const cy=Math.cos(phoneView.yaw),sy=Math.sin(phoneView.yaw),cp=Math.cos(phoneView.pitch),sp=Math.sin(phoneView.pitch);
+    if(!phoneView.drag){phoneView.yaw+=phoneView.vyaw;phoneView.pitch=clamp(phoneView.pitch+phoneView.vpitch,-1.15,1.15);phoneView.vyaw*=0.94;phoneView.vpitch*=0.92;if(Math.abs(phoneView.vyaw)<0.00015)phoneView.vyaw=0;if(Math.abs(phoneView.vpitch)<0.00015)phoneView.vpitch=0;if(!phoneView.vyaw)phoneView.yaw+=0.00135;}
+    const scale=Math.min(cols/1.72,rows/2.38)*phoneView.zoom;
+    const camera=3.8;
+    const light={x:-0.36,y:0.56,z:0.75};
+    const t=now;
+    for(const point of PHONE_POINTS){
+      const x1=point.x*cy+point.z*sy;
+      const z1=-point.x*sy+point.z*cy;
+      const y2=point.y*cp-z1*sp;
+      const z2=point.y*sp+z1*cp;
+      const nx1=point.nx*cy+point.nz*sy;
+      const nz1=-point.nx*sy+point.nz*cy;
+      const ny2=point.ny*cp-nz1*sp;
+      const nz2=point.ny*sp+nz1*cp;
+      const persp=camera/(camera-z2);
+      const gx=Math.round(cols/2+x1*scale*persp);
+      const gy=Math.round(rows/2-y2*scale*persp);
+      if(gx<0||gx>=cols||gy<0||gy>=rows)continue;
+      const index=gy*cols+gx;
+      if(z2<=depth[index])continue;
+      depth[index]=z2;
+      const diffuse=Math.max(0,nx1*light.x+ny2*light.y+nz2*light.z);
+      const edgeBoost=point.part==='edge'||point.part==='button'?0.24:0;
+      const frontBoost=point.part==='glass'||point.part==='front'?0.10:0;
+      const shimmer=(Math.sin(now*0.0012+point.x*12+point.y*7)+1)*0.035;
+      const brightness=clamp(0.12+diffuse*0.78+edgeBoost+frontBoost+shimmer,0,1);
+      chars[index]=screenGlyph(point,brightness,t);
+      tones[index]=point.part==='edge'||point.part==='button'||point.part==='lens'?2:(point.part==='glass'||point.part==='front'||point.part==='icon'||point.part==='status'||point.part==='dock'?1:0);
+    }
+    phoneCtx.clearRect(0,0,phoneCanvas.width,phoneCanvas.height);
+    const dpr=Math.min(window.devicePixelRatio||1,1.5);
+    const fontSize=phoneCellH/1.22;
+    phoneCtx.font=`${fontSize*dpr}px "SFMono-Regular",Consolas,"Liberation Mono",monospace`;
+    phoneCtx.textBaseline='top';
+    for(let y=0;y<rows;y++){
+      for(let x=0;x<cols;x++){
+        const i=y*cols+x,ch=chars[i];if(ch===' ')continue;
+        phoneCtx.fillStyle=tones[i]===2?'rgba(232,107,124,.95)':tones[i]===1?'rgba(205,132,144,.76)':'rgba(204,194,199,.68)';
+        phoneCtx.fillText(ch,x*phoneCellW*dpr,y*phoneCellH*dpr);
+      }
+    }
+  }
+  phoneStage.addEventListener('pointerdown',event=>{phoneView.drag={x:event.clientX,y:event.clientY};phoneView.vyaw=0;phoneView.vpitch=0;phoneStage.classList.add('dragging');phoneStage.setPointerCapture(event.pointerId)});
+  phoneStage.addEventListener('pointermove',event=>{if(!phoneView.drag)return;const dx=event.clientX-phoneView.drag.x,dy=event.clientY-phoneView.drag.y;phoneView.drag={x:event.clientX,y:event.clientY};phoneView.yaw+=dx*0.009;phoneView.pitch=clamp(phoneView.pitch+dy*0.007,-1.15,1.15);phoneView.vyaw=dx*0.0014;phoneView.vpitch=dy*0.0012});
+  const endDrag=()=>{phoneView.drag=null;phoneStage.classList.remove('dragging')};
+  phoneStage.addEventListener('pointerup',endDrag);phoneStage.addEventListener('pointercancel',endDrag);phoneStage.addEventListener('lostpointercapture',endDrag);
+  phoneStage.addEventListener('wheel',event=>{event.preventDefault();phoneView.zoom=clamp(phoneView.zoom-event.deltaY*0.001,0.68,1.48)},{passive:false});
+  phoneStage.addEventListener('dblclick',()=>{phoneView.yaw=0.48;phoneView.pitch=-0.1;phoneView.zoom=1;phoneView.vyaw=0;phoneView.vpitch=0});
+  if('ResizeObserver' in window)new ResizeObserver(resizePhoneCanvas).observe(phoneStage);else window.addEventListener('resize',resizePhoneCanvas);
+  resizePhoneCanvas();requestAnimationFrame(renderPhone);
+
+  $$('[data-app]').forEach(button=>button.addEventListener('click',()=>{
+    state.selected=button.dataset.app;
     renderSelection();
+    log(`Package selected: ${selectedProject().name}.`,'ok');
   }));
-  $('#installButton').addEventListener('click', installSelected);
-  $('#checkConnection').addEventListener('click', () => pollBridge(true));
-  $('#deviceRefresh').addEventListener('click', () => pollBridge(true));
-
-  function tickClock() {
-    $('#clock').textContent = new Date().toLocaleTimeString(undefined, { hour12: false });
-  }
-  tickClock();
-  setInterval(tickClock, 1000);
-  renderSelection();
-  renderDevice();
-  highlightPlatform();
-  Promise.all([loadRelease('rubygram'), loadRelease('biogram')]).then(() => {
-    state.loadingReleases = false;
-    renderSelection();
+  $('#installButton').addEventListener('click',installSelected);
+  $('#connectBridgeButton').addEventListener('click',()=>pollBridge(true,true));
+  $('#deviceRefresh').addEventListener('click',()=>pollBridge(true,true));
+  function tickClock(){$('#clock').textContent=new Date().toLocaleTimeString(undefined,{hour12:false})}
+  tickClock();setInterval(tickClock,1000);
+  renderSelection();renderDevice();highlightPlatform();
+  Promise.all([loadRelease('rubygram'),loadRelease('biogram')]).then(renderSelection);
+  queryLoopbackPermission().then(permission=>{
+    renderDevice();
+    if(permission==='granted'){startBridgePolling();pollBridge(false,false)}
+    else if(permission==='denied')log('Browser loopback permission is blocked. Allow Apps on device / Loopback for this site.','warn');
+    else log('Waiting for user permission to connect to the local Bridge. Click CONNECT BRIDGE.','warn');
   });
-  pollBridge(false);
-  setInterval(() => pollBridge(false), 2200);
 
 /* Portal zoom: scroll turns the original eye into the entry tunnel. */
 const portal=$("#eyePortal"),core=$("#eyeCore"),bar=$("#eyeProgress");
@@ -1235,7 +1538,7 @@ window.addEventListener("scroll",updatePortal,{passive:true});
 window.addEventListener("resize",updatePortal,{passive:true});
 updatePortal();requestAnimationFrame(animatePortal);
 
-})();
-</script>
+
+})();</script>
 </body>
 </html>
