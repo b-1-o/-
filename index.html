@@ -221,6 +221,137 @@ a{color:inherit;text-decoration:none}
 @media(max-width:540px){.terminal-topbar{padding:0 10px}.term-top-left,.term-top-right{gap:8px}.term-path{display:none}.term-clock{display:none}.terminal-main{width:calc(100% - 18px);padding:14px 0 22px}.term-heading{align-items:flex-start}.term-heading-meta{max-width:112px;white-space:normal;line-height:1.5}.ascii-stage{height:330px}.term-device-state{grid-template-columns:1fr}.device-status-code{display:none}.term-console{grid-template-columns:1fr}.term-console-label{border-right:0;border-bottom:1px solid #2a2225}.term-install{grid-template-columns:minmax(0,1fr) auto}.term-platforms{display:grid;grid-template-columns:1fr 1fr}.term-platform{justify-content:center;padding:0 6px}.terminal-footer{align-items:flex-start;flex-direction:column;line-height:1.6}}
 @media(prefers-reduced-motion:reduce){.term-cursor{animation:none}.scanline{animation:none}}
 
+
+
+/* INK / TERMINAL — quiet monochrome surfaces with the eye's restrained crimson. */
+.desktop{
+  background-color:#050607;
+  background-image:
+    radial-gradient(ellipse at 50% -10%,rgba(115,23,32,.10),transparent 52%),
+    linear-gradient(rgba(183,190,194,.019) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(183,190,194,.019) 1px,transparent 1px);
+  background-size:auto,38px 38px,38px 38px;
+}
+.desktop:before{background:radial-gradient(ellipse at 50% 10%,rgba(185,191,194,.025),transparent 62%)}
+.desktop>.scanline{background:linear-gradient(90deg,transparent,rgba(185,191,194,.10),transparent);box-shadow:0 0 18px rgba(185,191,194,.045)}
+.terminal-topbar{border-bottom-color:#282d30;background:rgba(5,7,8,.96)}
+.window-dots{gap:5px}
+.window-dots i,.window-dots i:nth-child(2),.window-dots i:nth-child(3){background:#30373b;border-color:#4b555a}
+.window-dots i:nth-child(2){background:#252b2f;border-color:#424b50}
+.window-dots i:nth-child(3){background:#394044;border-color:#596267}
+.term-title{color:#dce0e1}.term-title b{color:#a63842}
+.term-path,.term-clock{color:#788187}
+.term-bridge{border-color:#333a3e;background:#090c0e;color:#9aa3a7}
+.term-bridge i{background:#8c333c;box-shadow:0 0 8px rgba(145,37,47,.34)}
+.term-bridge.online{border-color:#465247;color:#c0c9bd}
+.term-bridge.online i{background:#a3b29a;box-shadow:0 0 8px rgba(163,178,154,.35)}
+.terminal-main{padding-top:25px}
+.term-heading{border-color:#282e31}
+.term-overline{color:#a5444b}
+.term-pathline{color:#d9dddf}
+.term-pathline span{color:#a93b44}
+.term-heading-meta{color:#737d82}
+.term-action{border-color:#454d51;background:#0b0e10;color:#b7c0c3}
+.term-action:hover{border-color:#96505a;background:rgba(120,28,38,.16);color:#f0f1ef}
+.term-grid{gap:12px}
+.term-panel{border-color:#2a3033;background:rgba(7,9,10,.97);box-shadow:0 18px 48px rgba(0,0,0,.26);transition:border-color .2s,transform .2s}
+.term-panel:hover{border-color:#3b4448}
+.term-panel-head{border-color:#252c30;background:#0a0d0f;color:#c0c7c9}
+.term-panel-head span:last-child{color:#727d82}
+.ascii-stage{
+  height:505px;min-height:420px;
+  background:radial-gradient(ellipse at 50% 53%,rgba(122,29,38,.075),transparent 66%),#050708;
+}
+.ascii-stage:before{
+  opacity:.13;
+  background-image:linear-gradient(rgba(177,185,190,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(177,185,190,.075) 1px,transparent 1px);
+  background-size:30px 30px;
+}
+.ascii-stage:after{background:linear-gradient(90deg,transparent,rgba(171,178,181,.22),transparent);box-shadow:0 0 22px rgba(176,183,186,.075)}
+.ascii-hint{color:#758087}
+.term-device-state{border-color:#252c30}
+.device-state-title{color:#dce0e1}
+.device-state-description{color:#899398}
+.device-badge{border-color:#333c40;color:#9aa4a8}
+.device-status-code{color:#879196}
+.term-device-actions{border-color:#242b2f}
+.term-device-actions small{color:#79848a}
+.term-apps-intro{border-color:#252c30}
+.term-apps-intro strong{color:#d8dddf}
+.term-apps-intro p{color:#899398}
+.term-mod{border-color:#252b2e;transition:background .2s,box-shadow .2s,padding .2s}
+.term-mod:hover{background:rgba(168,43,52,.055)}
+.term-mod.selected{background:linear-gradient(90deg,rgba(111,29,37,.19),rgba(10,13,14,.18));box-shadow:inset 2px 0 #9f303a}
+.term-mod-index{color:#98616a}
+.term-mod-title{color:#e1e5e6}
+.term-mod-title small{color:#899398}
+.term-mod-sub{color:#929b9f}
+.term-mod-build{color:#9f8589}
+.term-mod-check{border-color:#485156;color:transparent}
+.term-mod.selected .term-mod-check{border-color:#9e3741;background:#70232c;color:#eceeed}
+.term-install{border-color:#282f32;background:#080b0d}
+.term-install-button{border-color:#74313a;background:linear-gradient(90deg,rgba(82,20,27,.48),rgba(20,12,14,.92));color:#e0e3e3}
+.term-install-button:hover:not(:disabled){border-color:#b34851;background:linear-gradient(90deg,rgba(112,27,36,.58),rgba(27,13,16,.96))}
+.term-install-button b{color:#bd5960}
+.term-manual{border-color:#30393d;color:#a9b1b4}
+.term-manual:hover{border-color:#97515a;color:#f0f1ef}
+.term-progress{border-color:#2c3337;background:#080b0d}
+.term-progress-top{color:#b9c0c3}
+.term-progress-top span:last-child{color:#c17a80}
+.term-progress-track{background:#242b2f}
+.term-progress-track span{background:linear-gradient(90deg,#6e2029,#b2464e);box-shadow:0 0 9px rgba(142,47,56,.32)}
+.term-progress-message{color:#8a9498}
+.term-console{border-color:#2a3033;background:#07090a}
+.term-console-label{border-color:#2a3033;color:#a94b53}
+.term-console-output{color:#899398}
+.term-console-output .ok{color:#aab69f}
+.term-console-output .warn{color:#b5a17e}
+.term-console-output .error{color:#bd6269}
+.term-bridge-download{border-color:#2a3033;background:rgba(7,9,10,.97)}
+.term-bridge-title{border-color:#2b3236}
+.term-bridge-title strong{color:#cbd1d2}
+.term-bridge-title small{color:#7e898e}
+.term-platform{border-color:#3b4549;background:#0a0d0f;color:#c0c8ca}
+.term-platform:hover{border-color:#95505a;background:rgba(105,25,33,.13);color:#f1f2ef}
+.term-platform b{color:#b65a61}
+.term-platform.active{border-color:#82424a;color:#e2e5e4}
+.term-platform-note{color:#828d91}
+.terminal-footer{color:#738086}
+.terminal-footer a{color:#a7abad}
+.terminal-footer a:hover{color:#f0f1ef}
+.term-cursor{background:#a63c46}
+.term-mod:focus-visible,.term-action:focus-visible,.term-install-button:focus-visible,.term-platform:focus-visible,.phone-control-rail button:focus-visible{outline:1px solid #a54b53;outline-offset:3px}
+
+/* Tiny React control surface for the live ASCII phone renderer. */
+.phone-control-rail{position:relative;padding:8px 10px;border-top:1px solid #222a2e;border-bottom:1px solid #222a2e;background:linear-gradient(90deg,#080b0d,#0a0d0f 55%,#080b0d)}
+.phone-control-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px}
+.phone-control-left,.phone-control-right{display:flex;align-items:center;gap:8px;min-width:0}
+.phone-control-label{display:flex;align-items:center;gap:6px;color:#758187;font-size:7px;letter-spacing:.12em;white-space:nowrap}
+.phone-control-label i{width:5px;height:5px;border-radius:50%;background:#a63b45;box-shadow:0 0 8px rgba(166,59,69,.4);animation:model-pulse 2.2s ease-in-out infinite}
+.phone-control-label b{color:#bac1c3;font-weight:500}
+.phone-mode-group{display:flex;align-items:center;gap:2px;padding:2px;border:1px solid #252d31;background:#060809}
+.phone-control-button,.phone-tool-button{min-height:25px;padding:0 8px;border:1px solid transparent;background:transparent;color:#899398;font:inherit;font-size:7px;letter-spacing:.08em;white-space:nowrap;cursor:pointer;transition:color .18s,border-color .18s,background .18s,transform .18s}
+.phone-control-button:hover,.phone-tool-button:hover{color:#e3e6e5;border-color:#414b50;background:#111719}
+.phone-control-button[aria-pressed="true"]{border-color:#66353a;background:rgba(118,34,42,.20);color:#e0e3e2}
+.phone-control-right{display:flex;align-items:center;gap:3px}
+.phone-tool-button{min-width:27px;padding:0 7px}
+.phone-tool-button.is-on{color:#c8d0ca}
+.phone-tool-button i{display:inline-block;width:5px;height:5px;margin-right:5px;border-radius:50%;background:#717d81}
+.phone-tool-button.is-on i{background:#a9b59f;box-shadow:0 0 7px rgba(169,181,159,.35)}
+@keyframes model-pulse{0%,100%{opacity:.58;transform:scale(.86)}50%{opacity:1;transform:scale(1.14)}}
+@media(max-width:1100px){.phone-control-inner{flex-wrap:wrap;justify-content:flex-start}.phone-control-right{margin-left:auto}}
+@media(max-width:860px){.ascii-stage{height:445px;min-height:390px}.term-bridge-download{grid-template-columns:1fr}.term-bridge-title{padding:0 0 8px;border-right:0;border-bottom:1px solid #2b3236}.term-bridge-title small{display:block}}
+@media(max-width:540px){
+  .terminal-main{padding:15px 0 24px}
+  .ascii-stage{height:375px;min-height:340px}
+  .phone-control-inner{align-items:flex-start;gap:7px}
+  .phone-control-left{align-items:flex-start;flex-direction:column;gap:5px}
+  .phone-control-right{margin-left:0;flex-wrap:wrap}
+  .phone-control-button,.phone-tool-button{min-height:27px;padding:0 7px;font-size:7px}
+  .term-install{grid-template-columns:minmax(0,1fr) auto}
+}
+@media(prefers-reduced-motion:reduce){.phone-control-label i{animation:none}.term-panel,.term-mod,.phone-control-button,.phone-tool-button{transition:none}}
+
 </style>
 </head>
 <body>
@@ -261,6 +392,25 @@ a{color:inherit;text-decoration:none}
         <div class="ascii-stage" id="phoneStage" aria-label="Interactive three dimensional ASCII iPhone model. Drag to rotate and use the scroll wheel to zoom.">
           <canvas id="phoneAscii" aria-hidden="true"></canvas>
           <span class="ascii-hint">DRAG / ROTATE &nbsp;·&nbsp; SCROLL / ZOOM</span>
+        </div>
+
+        <div class="phone-control-rail" id="phoneControlsRoot" aria-label="3D phone model controls">
+          <div class="phone-control-inner">
+            <div class="phone-control-left">
+              <span class="phone-control-label"><i></i> MODEL / <b>FREE</b></span>
+              <div class="phone-mode-group">
+                <button type="button" class="phone-control-button" data-phone-action="view" data-view="front" aria-pressed="false">FRONT</button>
+                <button type="button" class="phone-control-button" data-phone-action="view" data-view="back" aria-pressed="false">BACK</button>
+                <button type="button" class="phone-control-button" data-phone-action="view" data-view="edge" aria-pressed="false">EDGE</button>
+              </div>
+            </div>
+            <div class="phone-control-right">
+              <button type="button" class="phone-tool-button is-on" data-phone-action="auto" aria-pressed="true"><i></i> AUTO ORBIT</button>
+              <button type="button" class="phone-tool-button" data-phone-action="zoom" data-zoom="-0.12" aria-label="Zoom out">−</button>
+              <button type="button" class="phone-tool-button" data-phone-action="zoom" data-zoom="0.12" aria-label="Zoom in">+</button>
+              <button type="button" class="phone-tool-button" data-phone-action="reset">RESET ↺</button>
+            </div>
+          </div>
         </div>
         <div class="term-device-state">
           <div class="device-state-main">
@@ -983,6 +1133,8 @@ a{color:inherit;text-decoration:none}
   requestAnimationFrame(frame);
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
 <script>(() => {
   const $ = selector => document.querySelector(selector);
   const $$ = selector => Array.from(document.querySelectorAll(selector));
@@ -1403,16 +1555,16 @@ a{color:inherit;text-decoration:none}
     const addCircleRim=(cx,cy,z,r,part,normal=-1)=>{
       for(let ring=0;ring<3;ring++){
         const radius=r*(0.91+ring*0.045);
-        for(let i=0;i<72;i++){
-          const a=i/72*Math.PI*2;
+        for(let i=0;i<96;i++){
+          const a=i/96*Math.PI*2;
           points.push({x:cx+Math.cos(a)*radius,y:cy+Math.sin(a)*radius,z,nx:0,ny:0,nz:normal,part});
         }
       }
     };
 
     // Full-volume aluminium body, sampled at a much denser resolution.
-    addRoundedFace(0,0,W,H,R,D,1,'front',0,0,88,184);
-    addRoundedFace(0,0,W,H,R,-D,-1,'back',0,0,88,184);
+    addRoundedFace(0,0,W,H,R,D,1,'front',0,0,108,224);
+    addRoundedFace(0,0,W,H,R,-D,-1,'back',0,0,108,224);
     addRoundedRim(0,0,W,H,R,-D,D,'edge',48);
 
     // Antenna breaks on the upper and lower rails.
@@ -1425,10 +1577,10 @@ a{color:inherit;text-decoration:none}
 
     // Edge-to-edge front glass, visible bezel, status bar and iOS-style home screen.
     const SW=0.858,SH=1.824,SR=0.115,SZ=D+0.006;
-    for(let yi=0;yi<=188;yi++){
-      const y=-SH/2+yi*SH/188;
-      for(let xi=0;xi<=88;xi++){
-        const x=-SW/2+xi*SW/88;
+    for(let yi=0;yi<=224;yi++){
+      const y=-SH/2+yi*SH/224;
+      for(let xi=0;xi<=108;xi++){
+        const x=-SW/2+xi*SW/108;
         if(!insideRounded(x,y,SW,SH,SR))continue;
         let part='display';
         const ax=Math.abs(x);
@@ -1508,26 +1660,49 @@ a{color:inherit;text-decoration:none}
     }
     return points;
   })();
-  const phoneView = { yaw:0.48,pitch:-0.10,vyaw:0.002,vpitch:0,zoom:1,drag:null,last:0 };
+  const phoneView = { yaw:0.48,pitch:-0.10,vyaw:0.002,vpitch:0,zoom:1,autoRotate:true,viewMode:'free',drag:null,last:0 };
   let phoneCols=0,phoneRows=0,phoneCellW=7.1,phoneCellH=12.4,lastPhoneFrame=0;
   function resizePhoneCanvas() {
     const rect=phoneStage.getBoundingClientRect();
-    const dpr=Math.min(window.devicePixelRatio||1,1.5);
+    const dpr=Math.min(window.devicePixelRatio||1,1.65);
     const width=Math.max(1,Math.floor(rect.width*dpr));
     const height=Math.max(1,Math.floor(rect.height*dpr));
     if(phoneCanvas.width!==width||phoneCanvas.height!==height){phoneCanvas.width=width;phoneCanvas.height=height;}
-    const fontSize=Math.max(7.5,Math.min(10.5,rect.width/78));
+    const fontSize=Math.max(6.7,Math.min(8.7,rect.width/82));
     phoneCtx.font=`${fontSize}px "SFMono-Regular",Consolas,"Liberation Mono",monospace`;
-    phoneCellW=fontSize*0.61;phoneCellH=fontSize*1.14;
+    phoneCellW=fontSize*0.59;phoneCellH=fontSize*1.12;
     phoneCols=Math.max(40,Math.floor(width/(phoneCellW*dpr)));
     phoneRows=Math.max(24,Math.floor(height/(phoneCellH*dpr)));
   }
   const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+  window.B1OPhone = {
+    setView(mode) {
+      const presets = { front:{yaw:0,pitch:0}, back:{yaw:Math.PI,pitch:0}, edge:{yaw:Math.PI/2,pitch:0} };
+      const preset = presets[mode];
+      if (!preset) return;
+      phoneView.yaw=preset.yaw; phoneView.pitch=preset.pitch;
+      phoneView.vyaw=0; phoneView.vpitch=0; phoneView.autoRotate=false; phoneView.viewMode=mode;
+      window.dispatchEvent(new CustomEvent('b1o-phone-mode',{detail:mode}));
+    },
+    setAutoRotate(enabled) {
+      phoneView.autoRotate=!!enabled;
+      if (!phoneView.autoRotate) { phoneView.vyaw=0; phoneView.vpitch=0; phoneView.viewMode='free'; }
+      else if (!phoneView.vyaw && !phoneView.drag) { phoneView.vyaw=0.0009; phoneView.viewMode='orbit'; }
+      window.dispatchEvent(new CustomEvent('b1o-phone-mode',{detail:phoneView.viewMode}));
+    },
+    zoom(delta) { phoneView.zoom=clamp(phoneView.zoom+(Number(delta)||0),0.68,1.52); },
+    reset() {
+      phoneView.yaw=0.48; phoneView.pitch=-0.10;
+      phoneView.vyaw=0; phoneView.vpitch=0; phoneView.zoom=1;
+      phoneView.autoRotate=true; phoneView.viewMode='orbit';
+      window.dispatchEvent(new CustomEvent('b1o-phone-mode',{detail:'orbit'}));
+    }
+  };
   function screenGlyph(point,brightness,now){
     if(point.part==='island')return ' ';
     if(point.part==='islandRim')return brightness>0.4?'-':'.';
     if(point.part==='frontCamera'||point.part==='frontSensor')return brightness>0.58?'@':'o';
-    if(point.part==='earpiece')return '·';
+    if(point.part==='earpiece')return '.';
     if(point.part==='status')return brightness>0.38?':':'.';
     if(point.part==='clock'){
       const digits=[
@@ -1563,7 +1738,7 @@ a{color:inherit;text-decoration:none}
     if(point.part==='edge'||point.part==='bezel'||point.part==='buttonEdge')return brightness>0.52?'#':brightness>0.28?'+':'.';
     if(point.part==='muteSwitch'||point.part==='volumeButton'||point.part==='powerButton'||point.part==='button')return brightness>0.42?'|':'=';
     if(point.part==='chargingPort')return '#';
-    if(point.part==='speakerHole')return '·';
+    if(point.part==='speakerHole')return '.';
     if(point.part==='antenna')return brightness>0.28?'-':'.';
     if(point.part==='display'){
       const wave=(Math.sin(now*0.001+point.x*8+point.y*10)+1)*0.06;
@@ -1591,10 +1766,10 @@ a{color:inherit;text-decoration:none}
       phoneView.vyaw*=0.94;phoneView.vpitch*=0.92;
       if(Math.abs(phoneView.vyaw)<0.00015)phoneView.vyaw=0;
       if(Math.abs(phoneView.vpitch)<0.00015)phoneView.vpitch=0;
-      if(!phoneView.vyaw)phoneView.yaw+=0.0009;
+      if(phoneView.autoRotate && !phoneView.vyaw)phoneView.yaw+=0.0009;
     }
     const xAspect=phoneCellH/phoneCellW;
-    const scale=Math.min(rows/2.02,cols/(0.92*1.9*xAspect*1.22));
+    const scale=Math.min(rows/2.12,cols/(0.92*1.9*xAspect*1.22))*phoneView.zoom;
     const camera=4.1,light={x:-0.43,y:0.54,z:0.72};
     for(const point of PHONE_POINTS){
       const x1=point.x*cy+point.z*sy,z1=-point.x*sy+point.z*cy;
@@ -1616,21 +1791,47 @@ a{color:inherit;text-decoration:none}
         ['cameraPlate','cameraPlateEdge','cameraGlass','cameraCore','frontCamera','frontSensor','flash','lidar','status','clock','appIcon','screenText','dock','islandRim','earpiece','rearEmblem'].includes(point.part)?1:0;
     }
     phoneCtx.clearRect(0,0,phoneCanvas.width,phoneCanvas.height);
-    const dpr=Math.min(window.devicePixelRatio||1,1.5),fontSize=phoneCellH/1.14;
+    const dpr=Math.min(window.devicePixelRatio||1,1.65),fontSize=phoneCellH/1.12;
     phoneCtx.font=`${fontSize*dpr}px "SFMono-Regular",Consolas,"Liberation Mono",monospace`;
     phoneCtx.textBaseline='top';
     for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
       const i=y*cols+x,ch=chars[i];if(ch===' ')continue;
-      phoneCtx.fillStyle=tones[i]===2?'rgba(235,118,134,.98)':tones[i]===1?'rgba(218,163,173,.91)':'rgba(208,200,205,.84)';
+      phoneCtx.fillStyle=tones[i]===2?'rgba(239,242,241,.98)':tones[i]===1?'rgba(174,184,187,.94)':'rgba(112,124,130,.88)';
       phoneCtx.fillText(ch,x*phoneCellW*dpr,y*phoneCellH*dpr);
     }
   }
   phoneStage.addEventListener('pointerdown',event=>{phoneView.drag={x:event.clientX,y:event.clientY};phoneView.vyaw=0;phoneView.vpitch=0;phoneStage.classList.add('dragging');phoneStage.setPointerCapture(event.pointerId)});
-  phoneStage.addEventListener('pointermove',event=>{if(!phoneView.drag)return;const dx=event.clientX-phoneView.drag.x,dy=event.clientY-phoneView.drag.y;phoneView.drag={x:event.clientX,y:event.clientY};phoneView.yaw+=dx*0.009;phoneView.pitch=clamp(phoneView.pitch+dy*0.007,-1.15,1.15);phoneView.vyaw=dx*0.0014;phoneView.vpitch=dy*0.0012});
+  phoneStage.addEventListener('pointermove',event=>{if(!phoneView.drag)return;const dx=event.clientX-phoneView.drag.x,dy=event.clientY-phoneView.drag.y;phoneView.drag={x:event.clientX,y:event.clientY};phoneView.yaw+=dx*0.009;phoneView.pitch=clamp(phoneView.pitch+dy*0.007,-1.15,1.15);phoneView.vyaw=dx*0.0014;phoneView.vpitch=dy*0.0012;if(phoneView.viewMode!=='free'){phoneView.viewMode='free';window.dispatchEvent(new CustomEvent('b1o-phone-mode',{detail:'free'}));}});
   const endDrag=()=>{phoneView.drag=null;phoneStage.classList.remove('dragging')};
   phoneStage.addEventListener('pointerup',endDrag);phoneStage.addEventListener('pointercancel',endDrag);phoneStage.addEventListener('lostpointercapture',endDrag);
   phoneStage.addEventListener('wheel',event=>{event.preventDefault();phoneView.zoom=clamp(phoneView.zoom-event.deltaY*0.001,0.68,1.48)},{passive:false});
-  phoneStage.addEventListener('dblclick',()=>{phoneView.yaw=0.48;phoneView.pitch=-0.1;phoneView.zoom=1;phoneView.vyaw=0;phoneView.vpitch=0});
+  phoneStage.addEventListener('dblclick',()=>window.B1OPhone.reset());
+  const phoneControls = $('#phoneControlsRoot');
+  phoneControls?.addEventListener('click', event => {
+    if (window.B1OReactMounted) return;
+    const button = event.target.closest('[data-phone-action]');
+    if (!button) return;
+    if (button.dataset.phoneAction === 'view') {
+      window.B1OPhone.setView(button.dataset.view);
+      phoneControls.querySelectorAll('[data-view]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    }
+    if (button.dataset.phoneAction === 'auto') {
+      const next=button.getAttribute('aria-pressed')!=='true';
+      button.setAttribute('aria-pressed',String(next));
+      button.classList.toggle('is-on',next);
+      window.B1OPhone.setAutoRotate(next);
+    }
+    if (button.dataset.phoneAction === 'zoom') window.B1OPhone.zoom(button.dataset.zoom);
+    if (button.dataset.phoneAction === 'reset') {
+      window.B1OPhone.reset();
+      phoneControls.querySelectorAll('[data-view]').forEach(item=>item.setAttribute('aria-pressed','false'));
+      const auto=phoneControls.querySelector('[data-phone-action="auto"]');
+      if(auto){auto.setAttribute('aria-pressed','true');auto.classList.add('is-on');}
+      const label=phoneControls.querySelector('.phone-control-label b');
+      if(label)label.textContent='ORBIT';
+    }
+  });
+
   if('ResizeObserver' in window)new ResizeObserver(resizePhoneCanvas).observe(phoneStage);else window.addEventListener('resize',resizePhoneCanvas);
   resizePhoneCanvas();requestAnimationFrame(renderPhone);
 
@@ -1653,16 +1854,29 @@ a{color:inherit;text-decoration:none}
     else log('Waiting for user permission to connect to the local Bridge. Click CONNECT BRIDGE.','warn');
   });
 
-/* Portal zoom: scroll turns the original eye into the entry tunnel. */
-const portal=$("#eyePortal"),core=$("#eyeCore"),bar=$("#eyeProgress");
-let target=0,current=0;
+/* One-way entry: the eye remains the opening scene; after entry the installer becomes the page root. */
+const portal=$("#eyePortal"),core=$("#eyeCore"),bar=$("#eyeProgress"),spacer=document.querySelector(".portal-spacer");
+let target=0,current=0,portalEntered=false;
 const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-function updatePortal(){target=Math.max(0,Math.min(1,window.scrollY/Math.max(1,window.innerHeight*.92)));}
+function enterWorkspace(){
+  if(portalEntered)return;
+  portalEntered=true;target=1;current=1;
+  portal.style.opacity="0";portal.style.visibility="hidden";portal.setAttribute("aria-hidden","true");
+  spacer.style.height="0px";spacer.style.minHeight="0px";spacer.style.display="none";
+  document.body.classList.add("b1o-entered");
+  window.scrollTo(0,0);
+}
+function updatePortal(){
+  if(portalEntered)return;
+  const threshold=Math.max(1,window.innerHeight*.92);
+  target=Math.max(0,Math.min(1,window.scrollY/threshold));
+  if(window.scrollY>=threshold)enterWorkspace();
+}
 function animatePortal(){
+  if(portalEntered)return;
   current+=(target-current)*(reduced?1:.075);
   if(Math.abs(target-current)<.001)current=target;
-  const p=Math.max(0,Math.min(1,current));
-  const eased=p*p*(3-2*p);
+  const p=Math.max(0,Math.min(1,current)),eased=p*p*(3-2*p);
   core.style.transform="scale("+(1+eased*13.5)+")";
   portal.style.opacity=String(1-eased);
   portal.style.visibility=eased>.997?"hidden":"visible";
@@ -1673,7 +1887,52 @@ window.addEventListener("scroll",updatePortal,{passive:true});
 window.addEventListener("resize",updatePortal,{passive:true});
 updatePortal();requestAnimationFrame(animatePortal);
 
-
+})();
+(() => {
+  const root=document.getElementById("phoneControlsRoot");
+  if(!root||!window.React||!window.ReactDOM||!window.B1OPhone)return;
+  const h=window.React.createElement;
+  function PhoneControls(){
+    const [mode,setMode]=window.React.useState("orbit");
+    const [auto,setAuto]=window.React.useState(true);
+    window.React.useEffect(()=>{
+      const onMode=event=>{setMode(event.detail||"free");setAuto(event.detail==="orbit");};
+      window.addEventListener("b1o-phone-mode",onMode);
+      return()=>window.removeEventListener("b1o-phone-mode",onMode);
+    },[]);
+    const choose=next=>{setMode(next);setAuto(false);window.B1OPhone.setView(next);};
+    const toggleAuto=()=>setAuto(value=>{
+      const next=!value;
+      window.B1OPhone.setAutoRotate(next);
+      return next;
+    });
+    const reset=()=>{window.B1OPhone.reset();setMode("orbit");setAuto(true);};
+    const modes=[["front","FRONT"],["back","BACK"],["edge","EDGE"]];
+    return h("div",{className:"phone-control-inner"},
+      h("div",{className:"phone-control-left"},
+        h("span",{className:"phone-control-label"},h("i")," MODEL / ",h("b",null,mode.toUpperCase())),
+        h("div",{className:"phone-mode-group"},
+          ...modes.map(([key,label])=>h("button",{
+            key,className:"phone-control-button",type:"button",
+            "data-phone-action":"view","data-view":key,
+            "aria-pressed":String(mode===key),onClick:()=>choose(key)
+          },label))
+        )
+      ),
+      h("div",{className:"phone-control-right"},
+        h("button",{
+          type:"button",className:"phone-tool-button"+(auto?" is-on":""),
+          "data-phone-action":"auto","aria-pressed":String(auto),onClick:toggleAuto
+        },h("i")," AUTO ORBIT"),
+        h("button",{type:"button",className:"phone-tool-button","data-phone-action":"zoom","data-zoom":"-0.12","aria-label":"Zoom out",onClick:()=>window.B1OPhone.zoom(-0.12)},"−"),
+        h("button",{type:"button",className:"phone-tool-button","data-phone-action":"zoom","data-zoom":"0.12","aria-label":"Zoom in",onClick:()=>window.B1OPhone.zoom(0.12)},"+"),
+        h("button",{type:"button",className:"phone-tool-button","data-phone-action":"reset",onClick:reset},"RESET ↺")
+      )
+    );
+  }
+  window.ReactDOM.createRoot(root).render(h(PhoneControls));
+  window.B1OReactMounted=true;
+})();
 })();</script>
 </body>
 </html>
