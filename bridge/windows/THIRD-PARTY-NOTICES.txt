@@ -1,0 +1,16 @@
+B1O Bridge bundles third-party open-source components for Windows USB communication.
+
+Node.js
+- Project: https://nodejs.org/
+- License: MIT
+- The official Node.js Windows x64 distribution is included unchanged.
+
+libimobiledevice suite
+- Build/release source: https://github.com/chrstph-gg/libimobiledevice-suite
+- Upstream projects include libimobiledevice, ideviceinstaller, libplist,
+  libusbmuxd, libtatsu, libirecovery and their declared dependencies.
+- Their respective source repositories and license notices are distributed
+  by the upstream suite. The bundled command-line files are not modified.
+
+B1O Bridge is an independent project and is not affiliated with Apple Inc.
+Apple, iPhone, iPad, iOS and Apple Devices are trademarks of Apple Inc.
