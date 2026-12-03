@@ -27,7 +27,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Verify B1O Installer and B1O Bridge
+      - name: Verify B1O Installer and Bridge
         run: |
           set -euo pipefail
           test -s index.html
@@ -35,6 +35,11 @@ jobs:
           test -s bridge/install-linux.sh
           test -s bridge/install-macos.command
           test -s bridge/b1o-bridge.svg
+          test -s bridge/windows/B1O-Bridge.iss
+          test -s bridge/windows/start-hidden.vbs
+          test -s bridge/windows/open-installer.cmd
+          test -s bridge/windows/THIRD-PARTY-NOTICES.txt
+          test -s .github/workflows/bridge-windows.yml
           python3 - <<'PY'
           from pathlib import Path
           import re
@@ -47,11 +52,15 @@ jobs:
               'id="eyeCore"',
               'id="bridgePill"',
               'id="deviceCard"',
+              'id="phoneAscii"',
+              'id="connectBridgeButton"',
               'id="installButton"',
               'id="manualDownload"',
+              'data-platform="windows"',
               "./bridge/install-linux.sh",
               "./bridge/install-macos.command",
-              "http://127.0.0.1:38172",
+              "B1O-Bridge-Setup.exe",
+              "targetAddressSpace: 'loopback'",
               "RAMP_RAW",
               "data:image/jpeg;base64,",
               "api.github.com/repos/",
