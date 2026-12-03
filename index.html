@@ -1,723 +1,163 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-<meta name="description" content="b-1-o personal OS — interactive crimson ASCII eye portal into Erik G. frontend / UI engineering world. Biogram, Rubygram, JoBrain and more." />
-<meta name="theme-color" content="#030304" />
-<meta property="og:title" content="b-1-o // personal OS" />
-<meta property="og:description" content="Scroll into the crimson eye. Enter the world." />
-<meta property="og:type" content="website" />
-<title>b-1-o // personal OS</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070607">
+<meta name="description" content="B1O — a personal digital world by Erik G. Projects, experiments, interfaces and systems.">
+<meta property="og:title" content="B1O / Personal OS">
+<meta property="og:description" content="A world built from code, curiosity and ideas.">
+<meta property="og:type" content="website">
+<title>B1O — Personal OS</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070607'/%3E%3Cpath d='M7 32Q32 9 57 32Q32 55 7 32Z' fill='none' stroke='%23bd303f' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23bd303f'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23070607'/%3E%3C/svg%3E">
 <style>
-  :root {
-    --bg: #030304;
-    --crimson: #9e1a1f;
-    --crimson-dim: #5c0f12;
-    --crimson-bright: #c42a32;
-    --text: #c8c4c0;
-    --muted: #6a6560;
-    --panel: rgba(12, 10, 11, 0.82);
-    --border: rgba(158, 26, 31, 0.35);
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body {
-    width: 100%;
-    height: 100%;
-    background: var(--bg);
-    color: var(--text);
-    font-family: "SF Mono", "Cascadia Code", "Consolas", "Courier New", monospace;
-    overflow-x: hidden;
-    cursor: none;
-  }
-
-  /* custom cursor */
-  #cursor {
-    position: fixed;
-    width: 10px; height: 10px;
-    border: 1px solid var(--crimson);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9999;
-    transform: translate(-50%, -50%);
-    transition: width .15s, height .15s, background .15s;
-    mix-blend-mode: difference;
-  }
-  #cursor.hot {
-    width: 22px; height: 22px;
-    background: rgba(158,26,31,.25);
-  }
-
-  /* ========== INTRO / EYE ========== */
-  #intro {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background: #030304;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: opacity .6s ease;
-  }
-  #intro.done { pointer-events: none; opacity: 0; }
-
-  #eye-canvas {
-    display: block;
-    width: 100vw;
-    height: 100vh;
-  }
-
-  .scroll-hint {
-    position: absolute;
-    bottom: 48px;
-    left: 50%;
-    transform: translateX(-50%);
-    color: var(--muted);
-    font-size: 11px;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    opacity: 0.7;
-    animation: pulse 2.4s ease-in-out infinite;
-    pointer-events: none;
-  }
-  @keyframes pulse {
-    0%, 100% { opacity: 0.35; }
-    50% { opacity: 0.85; }
-  }
-
-  /* dark veil during zoom */
-  #veil {
-    position: fixed;
-    inset: 0;
-    background: #000;
-    opacity: 0;
-    z-index: 90;
-    pointer-events: none;
-    transition: opacity 0.15s linear;
-  }
-
-  /* ========== WORLD / OS ========== */
-  #world {
-    position: relative;
-    min-height: 100vh;
-    padding: 0;
-    opacity: 0;
-    transform: scale(0.92);
-    transition: opacity 1.1s ease, transform 1.1s cubic-bezier(.16,1,.3,1);
-    z-index: 10;
-  }
-  #world.visible {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  /* top bar like OS */
-  .os-bar {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    height: 36px;
-    background: rgba(8,6,7,0.92);
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    padding: 0 18px;
-    gap: 16px;
-    backdrop-filter: blur(12px);
-    font-size: 12px;
-  }
-  .os-bar .dot {
-    width: 9px; height: 9px;
-    border-radius: 50%;
-    background: var(--crimson);
-    box-shadow: 0 0 8px var(--crimson);
-  }
-  .os-bar .title { color: var(--crimson-bright); letter-spacing: 0.12em; }
-  .os-bar .spacer { flex: 1; }
-  .os-bar .time { color: var(--muted); }
-
-  .os-content {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 48px 24px 120px;
-  }
-
-  /* hero */
-  .hero {
-    margin-bottom: 64px;
-    border: 1px solid var(--border);
-    background: var(--panel);
-    padding: 40px 36px;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--crimson), transparent);
-  }
-  .hero h1 {
-    font-size: clamp(28px, 5vw, 42px);
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    color: #e8e4e0;
-    margin-bottom: 8px;
-  }
-  .hero .sub {
-    color: var(--crimson-bright);
-    font-size: 13px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    margin-bottom: 24px;
-  }
-  .hero p {
-    max-width: 560px;
-    line-height: 1.7;
-    color: var(--muted);
-    font-size: 14px;
-  }
-  .hero .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 28px;
-  }
-  .tag {
-    font-size: 11px;
-    padding: 5px 10px;
-    border: 1px solid var(--border);
-    color: var(--crimson);
-    letter-spacing: 0.08em;
-  }
-
-  /* section title */
-  .sec-title {
-    font-size: 11px;
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    color: var(--crimson);
-    margin: 56px 0 20px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .sec-title::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, var(--border), transparent);
-  }
-
-  /* project cards grid */
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 20px;
-  }
-
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    padding: 28px 24px;
-    position: relative;
-    transition: border-color .25s, transform .25s, box-shadow .25s;
-  }
-  .card:hover {
-    border-color: var(--crimson);
-    transform: translateY(-3px);
-    box-shadow: 0 12px 40px rgba(158,26,31,0.12);
-  }
-  .card .ver {
-    position: absolute;
-    top: 16px; right: 16px;
-    font-size: 10px;
-    color: var(--muted);
-    letter-spacing: 0.1em;
-  }
-  .card h3 {
-    font-size: 18px;
-    font-weight: 500;
-    color: #e4e0dc;
-    margin-bottom: 6px;
-  }
-  .card .kind {
-    font-size: 11px;
-    color: var(--crimson);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-bottom: 14px;
-  }
-  .card p {
-    font-size: 13px;
-    line-height: 1.65;
-    color: var(--muted);
-    margin-bottom: 18px;
-  }
-  .card ul {
-    list-style: none;
-    font-size: 12px;
-    color: #9a9490;
-    line-height: 1.8;
-  }
-  .card ul li::before {
-    content: "› ";
-    color: var(--crimson);
-  }
-  .card a {
-    display: inline-block;
-    margin-top: 18px;
-    font-size: 12px;
-    color: var(--crimson-bright);
-    text-decoration: none;
-    letter-spacing: 0.08em;
-    border-bottom: 1px solid transparent;
-    transition: border-color .2s;
-  }
-  .card a:hover { border-color: var(--crimson); }
-
-  /* terminal block */
-  .term {
-    background: #080607;
-    border: 1px solid var(--border);
-    padding: 22px 24px;
-    font-size: 13px;
-    line-height: 1.7;
-    color: #a8a49e;
-  }
-  .term .prompt { color: var(--crimson); }
-  .term .cmd { color: #e0dcd6; }
-  .term .out { color: var(--muted); margin-left: 12px; }
-
-  /* footer */
-  .os-footer {
-    margin-top: 80px;
-    padding-top: 28px;
-    border-top: 1px solid var(--border);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px 32px;
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .os-footer a {
-    color: var(--crimson);
-    text-decoration: none;
-  }
-  .os-footer a:hover { color: var(--crimson-bright); }
-
-  /* mobile */
-  @media (max-width: 640px) {
-    .os-content { padding: 32px 16px 80px; }
-    .hero { padding: 28px 20px; }
-    .grid { grid-template-columns: 1fr; }
-  }
+:root{color-scheme:dark;--bg:#070607;--panel:#100d0f;--ink:#f3edef;--muted:#958990;--soft:#c8bdc1;--line:rgba(244,231,236,.11);--strong:rgba(244,231,236,.19);--red:#a52434;--bright:#dc4757;--serif:Iowan Old Style,"Baskerville","Times New Roman",serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--max:1220px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px;background:var(--bg)}body{margin:0;min-width:320px;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;opacity:.14;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.19'/%3E%3C/svg%3E");mix-blend-mode:soft-light}a{color:inherit;text-decoration:none}button,input{font:inherit}button{color:inherit}::selection{background:rgba(165,36,52,.55);color:white}
+.skip{position:fixed;top:12px;left:12px;z-index:100;padding:10px 14px;background:var(--ink);color:var(--bg);transform:translateY(-160%)}.skip:focus{transform:translateY(0)}
+.portal{position:fixed;inset:0;z-index:20;overflow:hidden;background:#050405;will-change:opacity}.portal:before,.portal:after{content:"";position:absolute;inset:0;pointer-events:none}.portal:before{z-index:2;background:radial-gradient(ellipse at 50% 49%,transparent 13%,rgba(5,4,5,.2) 47%,#050405 100%),linear-gradient(180deg,rgba(5,4,5,.12),transparent 22%,transparent 76%,rgba(5,4,5,.56))}.portal:after{z-index:3;opacity:.34;background-image:linear-gradient(rgba(151,30,47,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(151,30,47,.08) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse at center,black,transparent 75%)}#eyeCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}.portal-core{position:absolute;inset:0;transform-origin:50% 49%;will-change:transform}.portal-label{position:absolute;z-index:4;left:clamp(20px,5vw,72px);top:clamp(20px,4vh,42px);display:flex;align-items:center;gap:12px;color:rgba(244,231,236,.8);font:10px/1.4 var(--mono);letter-spacing:.17em;text-transform:uppercase}.seal{width:25px;height:25px;display:grid;place-items:center;border:1px solid rgba(194,47,65,.7);color:var(--bright);border-radius:50%;font:11px var(--mono);box-shadow:0 0 22px rgba(165,36,52,.2)}.portal-state{position:absolute;z-index:4;right:clamp(20px,5vw,72px);top:clamp(26px,4.4vh,46px);color:rgba(219,196,203,.62);font:9px var(--mono);letter-spacing:.14em;text-transform:uppercase}.portal-bottom{position:absolute;z-index:4;bottom:clamp(24px,5vh,54px);left:50%;width:min(480px,calc(100% - 40px));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}.portal-bottom p{margin:0;color:rgba(233,217,223,.6);font:9px var(--mono);letter-spacing:.24em;text-transform:uppercase}.scroll-cue{display:flex;align-items:center;gap:12px;color:var(--ink);font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase}.scroll-cue i{display:block;height:1px;width:34px;background:linear-gradient(90deg,transparent,var(--bright))}.scroll-cue i:last-child{transform:rotate(180deg)}.portal-progress{width:min(250px,70vw);height:1px;background:rgba(245,232,237,.12);overflow:hidden}.portal-progress span{display:block;width:0;height:100%;background:var(--bright);box-shadow:0 0 10px var(--bright)}.skip-intro{position:absolute;z-index:5;right:clamp(20px,5vw,72px);bottom:clamp(25px,5vh,53px);padding:9px 12px;border:1px solid rgba(242,228,233,.16);border-radius:2px;color:rgba(236,220,226,.58);background:rgba(9,6,8,.34);font:9px var(--mono);letter-spacing:.11em;text-transform:uppercase;transition:border-color .2s,color .2s}.skip-intro:hover,.skip-intro:focus-visible{border-color:rgba(220,71,87,.65);color:white}.portal-spacer{height:100svh;min-height:540px}
+.world{position:relative;z-index:1}.shell{position:sticky;top:0;z-index:15;border-bottom:1px solid var(--line);background:rgba(7,6,7,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.topbar{max-width:var(--max);min-height:70px;margin:auto;padding:0 30px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:flex;align-items:center;gap:11px;font:12px var(--mono);letter-spacing:.06em;white-space:nowrap}.brand-mark{width:28px;height:28px;display:grid;place-items:center;border:1px solid rgba(197,47,65,.68);border-radius:50%;color:var(--bright);font:11px var(--mono);box-shadow:inset 0 0 12px rgba(165,36,52,.14),0 0 18px rgba(165,36,52,.09)}.brand-muted{color:var(--muted)}.navlinks{display:flex;align-items:center;gap:clamp(18px,3vw,34px)}.navlinks a,.nav-github{color:var(--muted);font:10px var(--mono);letter-spacing:.11em;text-transform:uppercase;transition:color .2s}.navlinks a:hover,.navlinks a.active,.nav-github:hover{color:var(--ink)}.navlinks a.active:after{content:"";display:block;height:1px;margin-top:7px;background:var(--bright)}.nav-right{display:flex;align-items:center;gap:18px}.connection{display:inline-flex;align-items:center;gap:8px;color:#b6a9ae;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase}.connection i{width:6px;height:6px;border-radius:50%;background:#ba3444;box-shadow:0 0 11px rgba(220,71,87,.65)}.menu-toggle{display:none;width:38px;height:38px;border:1px solid var(--line);border-radius:3px;background:transparent;cursor:pointer}.menu-toggle span{display:block;width:15px;height:1px;margin:5px auto;background:var(--ink)}
+.container{width:min(var(--max),calc(100% - 60px));margin:auto}.section{padding:clamp(88px,11vw,150px) 0}.eyebrow{display:flex;align-items:center;gap:12px;color:var(--bright);font:9px var(--mono);letter-spacing:.2em;text-transform:uppercase}.eyebrow:before{content:"";width:23px;height:1px;background:currentColor}.section-heading{max-width:720px;margin:19px 0 16px;font-size:clamp(39px,6.2vw,76px);line-height:.99;font-weight:520;letter-spacing:-.065em}.section-heading em{color:#bd7b84;font-family:var(--serif);font-weight:400;letter-spacing:-.06em}.section-intro{max-width:540px;margin:0;color:var(--muted);font-size:14px;line-height:1.85}
+.hero{min-height:min(780px,calc(100svh - 70px));padding:clamp(82px,10vw,128px) 0 74px;display:flex;align-items:center;border-bottom:1px solid var(--line);position:relative}.hero:after{content:"B1O / 001";position:absolute;right:0;bottom:28px;color:rgba(204,177,184,.28);font:9px var(--mono);letter-spacing:.18em}.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:clamp(42px,7vw,100px)}.hero h1{max-width:720px;margin:24px 0 25px;font-size:clamp(54px,8.7vw,112px);line-height:.89;font-weight:520;letter-spacing:-.085em}.hero h1 span,.hero h1 em{display:block}.hero h1 em{margin-top:10px;color:#bd7b84;font-family:var(--serif);font-weight:400;letter-spacing:-.075em}.hero-copy>p:not(.eyebrow){max-width:460px;color:var(--muted);font-size:14px;line-height:1.9}.hero-actions{display:flex;align-items:center;gap:22px;margin-top:34px;flex-wrap:wrap}.button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:46px;padding:0 17px;border:1px solid var(--strong);border-radius:2px;color:var(--ink);background:transparent;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;transition:transform .2s,border-color .2s,background .2s}.button:hover{transform:translateY(-2px);border-color:rgba(220,71,87,.72);background:rgba(165,36,52,.08)}.button.primary{background:var(--red);border-color:var(--red);color:#fff4f5}.button.primary:hover{background:#b82c3d}.text-link{color:var(--soft);font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}.text-link:hover{color:var(--bright)}.arrow{font-size:15px;line-height:0}
+.identity-window{position:relative;padding:1px;background:linear-gradient(145deg,rgba(220,71,87,.34),rgba(244,231,236,.08) 45%,rgba(220,71,87,.12));box-shadow:0 28px 100px rgba(0,0,0,.35)}.identity-inner{padding:clamp(23px,3vw,38px);background:#0d090c;min-height:390px}.window-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:19px;border-bottom:1px solid var(--line);color:var(--muted);font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase}.window-dots{display:flex;gap:5px}.window-dots i{width:5px;height:5px;border-radius:50%;background:#55202a}.identity-content{padding:37px 0 25px}.identity-monogram{width:66px;height:66px;display:grid;place-items:center;border:1px solid rgba(220,71,87,.5);border-radius:50%;color:#d84a5b;font:20px var(--serif);box-shadow:inset 0 0 22px rgba(165,36,52,.12),0 0 36px rgba(165,36,52,.08)}.identity-name{margin:23px 0 4px;font-size:29px;font-weight:500;letter-spacing:-.05em}.identity-role{margin:0;color:var(--muted);font:10px var(--mono);letter-spacing:.11em;text-transform:uppercase}.identity-description{max-width:320px;margin:20px 0 0;color:#b6a9ae;font-size:12px;line-height:1.8}.identity-bottom{display:flex;justify-content:space-between;align-items:end;gap:14px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}.identity-bottom strong{display:block;margin-top:7px;color:var(--ink);font-weight:400}.red-mark{width:27px;height:27px;border:1px solid rgba(220,71,87,.5);border-radius:50%;position:relative}.red-mark:before,.red-mark:after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid rgba(220,71,87,.65);border-radius:50%}.red-mark:before{width:14px;height:14px}.red-mark:after{width:4px;height:4px;background:var(--bright)}
+.stat-strip{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}.stat{padding:28px 30px 30px 0}.stat+.stat{padding-left:30px;border-left:1px solid var(--line)}.stat strong{display:block;font-size:27px;font-weight:450;letter-spacing:-.05em}.stat span{display:block;margin-top:7px;color:var(--muted);font:9px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.section-top{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:46px}.section-top .section-heading{margin-bottom:0}.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.project-card{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--panel);transition:border-color .25s,transform .25s}.project-card:hover{border-color:rgba(220,71,87,.43);transform:translateY(-4px)}.project-cover{position:relative;height:clamp(220px,27vw,330px);overflow:hidden;background:#160d11}.project-cover img{width:100%;height:100%;display:block;object-fit:cover;opacity:.72;filter:saturate(.56) brightness(.7);transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .3s}.project-card:hover .project-cover img{transform:scale(1.045);opacity:.88}.project-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,5,7,.04),rgba(8,5,7,.2) 44%,rgba(8,5,7,.93))}.cover-index{position:absolute;z-index:1;top:18px;left:19px;color:rgba(248,232,237,.73);font:9px var(--mono);letter-spacing:.16em;text-transform:uppercase}.cover-title{position:absolute;z-index:1;left:25px;right:25px;bottom:23px;color:white;font-size:clamp(27px,4vw,47px);line-height:.9;letter-spacing:-.065em;font-weight:520}.cover-title em{color:#d48c96;font-family:var(--serif);font-weight:400}.project-body{padding:25px clamp(20px,2.8vw,31px) 28px}.project-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}.version{padding:6px 8px;border:1px solid rgba(220,71,87,.35);color:#d9838d;background:rgba(165,36,52,.08)}.project-body h3{margin:17px 0 10px;font-size:25px;font-weight:500;letter-spacing:-.045em}.project-body>p{max-width:500px;margin:0;color:var(--muted);font-size:12px;line-height:1.85}.feature-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}.feature-list span{padding:7px 9px;border:1px solid var(--line);color:#bdb0b5;font:9px var(--mono);letter-spacing:.04em}.project-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:25px;padding-top:18px;border-top:1px solid var(--line)}.techline{color:#8d8186;font:9px var(--mono);letter-spacing:.06em}.project-links{display:flex;gap:15px}.project-links a{color:#d7cbd0;font:9px var(--mono);text-transform:uppercase;letter-spacing:.1em}.project-links a:hover{color:var(--bright)}
+.modules-section{border-top:1px solid var(--line);background:#0b090b}.module-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:45px}.module{display:flex;flex-direction:column;min-height:238px;padding:23px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.025),transparent 60%);transition:border-color .2s,background .2s,transform .2s}.module:hover{transform:translateY(-3px);border-color:rgba(220,71,87,.4);background:rgba(165,36,52,.045)}.module-head{display:flex;justify-content:space-between;align-items:center}.module-no{color:#7b6d73;font:9px var(--mono);letter-spacing:.13em}.module-icon{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:#cf7a85;font:12px var(--mono)}.module h3{margin:28px 0 8px;font-size:20px;font-weight:480;letter-spacing:-.04em}.module p{margin:0;color:var(--muted);font-size:11px;line-height:1.8}.module-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:23px}.module-bottom span{color:#786b71;font:8px var(--mono);letter-spacing:.11em;text-transform:uppercase}.module-bottom b{color:#c9a1a7;font:9px var(--mono);font-weight:400}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(34px,7vw,90px);align-items:start}.about-copy h2{margin:22px 0 20px;font-size:clamp(40px,5.5vw,66px);line-height:.98;font-weight:500;letter-spacing:-.07em}.about-copy h2 em{color:#bd7b84;font-family:var(--serif);font-weight:400}.about-copy>p{max-width:440px;color:var(--muted);font-size:13px;line-height:1.9}.stack-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:25px}.stack-list span{padding:8px 10px;border:1px solid var(--line);color:#b8aab0;font:9px var(--mono)}.terminal{overflow:hidden;border:1px solid var(--strong);background:#090709;box-shadow:0 20px 80px rgba(0,0,0,.22)}.terminal-bar{display:flex;align-items:center;justify-content:space-between;min-height:45px;padding:0 15px;border-bottom:1px solid var(--line);color:var(--muted);font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase}.terminal-leds{display:flex;gap:5px}.terminal-leds i{width:6px;height:6px;border-radius:50%;background:#752634}.terminal-content{min-height:280px;max-height:330px;overflow:auto;padding:21px 20px;color:#b6aab0;font:11px/1.9 var(--mono)}.terminal-content p{margin:0 0 5px;white-space:pre-wrap;overflow-wrap:anywhere}.term-muted{color:#786d73}.term-red{color:#df6a78}.term-green{color:#b1a18d}.terminal-form{display:flex;align-items:center;gap:9px;margin:0 20px 20px;padding-top:12px;border-top:1px solid var(--line);font:10px var(--mono)}.terminal-form label{color:#d85a69;white-space:nowrap}.terminal-form input{width:100%;min-width:0;border:0;outline:0;color:var(--ink);background:transparent;font:10px var(--mono)}.terminal-form input::placeholder{color:#62565c}
+.contact-band{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.contact-band p{margin:0;color:var(--muted);font:9px var(--mono);letter-spacing:.14em;text-transform:uppercase}.contact-band a{font-size:clamp(19px,3vw,31px);letter-spacing:-.04em}.contact-band a:hover{color:#d98a94}footer{padding:30px 0 40px}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}.footer-inner p{margin:0;color:#70646a;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}.footer-links{display:flex;flex-wrap:wrap;gap:18px}.footer-links a{color:#92848b;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}.footer-links a:hover{color:var(--ink)}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}.reveal.visible{opacity:1;transform:translateY(0)}.delay-1{transition-delay:.08s}.delay-2{transition-delay:.16s}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.identity-window{max-width:570px}.hero{padding-top:80px}.module-grid{grid-template-columns:repeat(2,1fr)}.about-grid{grid-template-columns:1fr}.about-copy{max-width:650px}}
+@media(max-width:680px){html{scroll-padding-top:70px}.topbar{min-height:62px;padding:0 18px}.nav-right{gap:9px}.connection{display:none}.menu-toggle{display:block}.navlinks{display:none;position:absolute;left:0;right:0;top:62px;flex-direction:column;align-items:stretch;gap:0;padding:8px 18px 16px;border-bottom:1px solid var(--line);background:rgba(7,6,7,.97)}.navlinks.open{display:flex}.navlinks a{padding:14px 0;border-bottom:1px solid var(--line)}.navlinks a.active:after{display:none}.container{width:calc(100% - 36px)}.hero{min-height:auto;padding:76px 0 55px}.hero h1{font-size:clamp(55px,15vw,78px)}.hero-grid{gap:48px}.identity-inner{min-height:auto}.stat{padding:22px 10px 23px 0}.stat+.stat{padding-left:13px}.stat strong{font-size:23px}.stat span{font-size:8px;letter-spacing:.07em;line-height:1.6}.section{padding:82px 0}.section-top{align-items:start;flex-direction:column;margin-bottom:31px}.project-grid{grid-template-columns:1fr}.project-cover{height:250px}.module-grid{grid-template-columns:1fr}.module{min-height:205px}.contact-band{align-items:start;flex-direction:column}.footer-inner{align-items:start;flex-direction:column}.portal-state{display:none}.portal-label{left:18px;top:20px}.skip-intro{right:18px;bottom:22px}.portal-bottom{bottom:29px}.portal-bottom p{font-size:8px}.portal-progress{width:155px}.scroll-cue{font-size:9px}}
+@media(max-width:390px){.hero-actions{align-items:flex-start;flex-direction:column;gap:16px}.project-footer{align-items:flex-start;flex-direction:column}.project-links{gap:18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<a class="skip" href="#overview">Skip intro</a>
+<div class="portal" id="portal" aria-label="Crimson eye intro">
+  <div class="portal-core" id="portalCore"><canvas id="eyeCanvas" aria-hidden="true"></canvas></div>
+  <div class="portal-label"><span class="seal">B1</span><span>B1O / Personal system</span></div>
+  <div class="portal-state">Observer online · 001</div>
+  <div class="portal-bottom"><p>A private world of public work</p><div class="scroll-cue"><i></i> Scroll to enter <i></i></div><div class="portal-progress"><span id="portalProgress"></span></div></div>
+  <a class="skip-intro" href="#overview">Skip sequence ↗</a>
+</div>
+<div class="portal-spacer" aria-hidden="true"></div>
 
-<div id="cursor"></div>
-<div id="veil"></div>
-
-<!-- INTRO: Crimson Eye -->
-<section id="intro">
-  <canvas id="eye-canvas"></canvas>
-  <div class="scroll-hint">scroll to enter</div>
-</section>
-
-<!-- WORLD -->
-<main id="world">
-  <div class="os-bar">
-    <div class="dot"></div>
-    <span class="title">b-1-o // personal OS</span>
-    <div class="spacer"></div>
-    <span class="time" id="clock">00:00:00</span>
-  </div>
-
-  <div class="os-content">
-    <header class="hero">
-      <div class="sub">system online · erik g. · frontend &amp; ui</div>
-      <h1>welcome to my world</h1>
-      <p>
-        17 y/o frontend developer. I build immersive interfaces, personal tools
-        and experimental clients. React · TypeScript · Swift · motion · dark aesthetics.
-        Currently shipping production apps and custom Telegram clients.
-      </p>
-      <div class="tags">
-        <span class="tag">React / TS</span>
-        <span class="tag">Swift / iOS</span>
-        <span class="tag">UI Engineering</span>
-        <span class="tag">Freelance</span>
-        <span class="tag">Los Angeles</span>
-      </div>
+<main class="world" id="world">
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#overview" aria-label="B1O home"><span class="brand-mark">B1</span><span>B1O <span class="brand-muted">/ OS</span></span></a>
+      <nav class="navlinks" id="navLinks" aria-label="Main navigation"><a href="#overview" class="active">Overview</a><a href="#projects">Core projects</a><a href="#modules">Modules</a><a href="#about">About</a></nav>
+      <div class="nav-right"><span class="connection"><i></i> System online</span><a class="nav-github" href="https://github.com/b-1-o" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button></div>
     </header>
-
-    <div class="sec-title">core projects</div>
-    <div class="grid">
-
-      <!-- Biogram -->
-      <article class="card">
-        <span class="ver">v12.9.2 · iOS</span>
-        <h3>Biogram</h3>
-        <div class="kind">Telegram client fork · identity layer</div>
-        <p>
-          Community-maintained iOS client built on Telegram-derived codebase.
-          Focus on personal profile identity without turning the app into a feature dump.
-        </p>
-        <ul>
-          <li>Custom profile colors &amp; decorative patterns</li>
-          <li>Profile banners + per-account settings</li>
-          <li>Aliases &amp; virtual number entries (local)</li>
-          <li>Collectibles / gift display</li>
-          <li>Rich-text composer &amp; native editor path</li>
-          <li>Local Premium presentation controls</li>
-        </ul>
-        <a href="https://github.com/b-1-o/Biogram" target="_blank" rel="noopener">github.com/b-1-o/Biogram →</a>
-      </article>
-
-      <!-- Rubygram -->
-      <article class="card">
-        <span class="ver">ghost-mode-dev · iOS</span>
-        <h3>Rubygram</h3>
-        <div class="kind">privacy-first client · Biogram lineage</div>
-        <p>
-          Unofficial Telegram client for iOS based on Telegram-iOS + Biogram.
-          Maximum privacy control inspired by AyuGram / Swiftgram patterns.
-        </p>
-        <ul>
-          <li>Ghost Mode — don't read / type / online / upload</li>
-          <li>Save deleted messages &amp; media</li>
-          <li>Save expiring (TTL) media</li>
-          <li>Global archive of deleted content</li>
-          <li>3D profile cards + Biogram customization</li>
-          <li>CI builds via GitHub Actions → .ipa</li>
-        </ul>
-        <a href="https://github.com/b-1-o/Rubygram" target="_blank" rel="noopener">github.com/b-1-o/Rubygram →</a>
-      </article>
-
-      <!-- other -->
-      <article class="card">
-        <span class="ver">production</span>
-        <h3>JoBrain</h3>
-        <div class="kind">job application tracker</div>
-        <p>
-          Full production React/TypeScript app: workspace pagination,
-          profile media UI, appearance presets, CI/CD with GitHub Actions.
-        </p>
-        <a href="https://github.com/b-1-o/JoBrain" target="_blank" rel="noopener">view repo →</a>
-      </article>
-
-      <article class="card">
-        <span class="ver">live</span>
-        <h3>B1O TV</h3>
-        <div class="kind">Tizen TV experience</div>
-        <p>
-          Custom TV client experiments with glassmorphic themes
-          and focused media playback UX for Tizen.
-        </p>
-        <a href="https://github.com/b-1-o/B1O-TV" target="_blank" rel="noopener">view repo →</a>
-      </article>
-
-      <article class="card">
-        <span class="ver">portfolio</span>
-        <h3>myUI / portfolio</h3>
-        <div class="kind">immersive frontend showcase</div>
-        <p>
-          Motion-focused portfolio with interactive project pipeline,
-          ripple effects, dark cinematic system and GitHub-powered data.
-        </p>
-        <a href="https://github.com/b-1-o/portfolio" target="_blank" rel="noopener">view repo →</a>
-      </article>
-
-      <article class="card">
-        <span class="ver">tools</span>
-        <h3>SelfMusic · Collab · more</h3>
-        <div class="kind">personal production apps</div>
-        <p>
-          Music player with YouTube Data API, collaborative docs UI,
-          Shopline, browser extensions, 3D Three.js scenes.
-        </p>
-        <a href="https://github.com/b-1-o" target="_blank" rel="noopener">all repositories →</a>
-      </article>
-    </div>
-
-    <div class="sec-title">system status</div>
-    <div class="term">
-      <div><span class="prompt">b1o@os</span>:<span class="cmd">~</span>$ whoami</div>
-      <div class="out">Erik G. · frontend developer · UI engineer · 17</div>
-      <div><span class="prompt">b1o@os</span>:<span class="cmd">~</span>$ cat /etc/stack</div>
-      <div class="out">React · TypeScript · Next.js · Swift · UIKit · Vite · Three.js · Bazel</div>
-      <div><span class="prompt">b1o@os</span>:<span class="cmd">~</span>$ status --projects</div>
-      <div class="out">Biogram v12.9.2 · Rubygram (ghost-mode-dev) · JoBrain · B1O-TV · myUI · active</div>
-      <div><span class="prompt">b1o@os</span>:<span class="cmd">~</span>$ open --location</div>
-      <div class="out">Los Angeles · open to freelance &amp; frontend roles</div>
-      <div><span class="prompt">b1o@os</span>:<span class="cmd">~</span>$ _</div>
-    </div>
-
-    <footer class="os-footer">
-      <span>b-1-o personal OS · crimson protocol</span>
-      <a href="https://github.com/b-1-o" target="_blank">github.com/b-1-o</a>
-      <a href="https://github.com/b-1-o/Biogram" target="_blank">Biogram</a>
-      <a href="https://github.com/b-1-o/Rubygram" target="_blank">Rubygram</a>
-      <a href="https://b1o.is-a.dev/" target="_blank">portfolio</a>
-    </footer>
   </div>
+
+  <section class="hero" id="overview">
+    <div class="container hero-grid">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Personal system / 2026</p>
+        <h1><span>A world</span><em>under construction.</em></h1>
+        <p>A personal corner of the internet for things I build, break, rethink and bring to life. Software, interfaces and experiments — connected by curiosity and a quiet obsession with detail.</p>
+        <div class="hero-actions"><a class="button primary" href="#projects">Explore the system <span class="arrow">↘</span></a><a class="text-link" href="https://github.com/b-1-o" target="_blank" rel="noopener noreferrer">Source / GitHub ↗</a></div>
+      </div>
+      <aside class="identity-window reveal delay-1" aria-label="Identity card">
+        <div class="identity-inner">
+          <div class="window-top"><span>root / identity.sys</span><span class="window-dots"><i></i><i></i><i></i></span></div>
+          <div class="identity-content"><div class="identity-monogram">b—1—o</div><h2 class="identity-name">Erik G.</h2><p class="identity-role">Frontend developer / independent builder</p><p class="identity-description">I turn ideas into working interfaces and products. I care about how software feels just as much as how it works.</p></div>
+          <div class="identity-bottom"><div>Current focus<strong>iOS · Web · UI systems</strong></div><div class="red-mark" aria-hidden="true"></div></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="container"><div class="stat-strip reveal"><div class="stat"><strong>02</strong><span>Core iOS projects</span></div><div class="stat"><strong>05</strong><span>Other active worlds</span></div><div class="stat"><strong>∞</strong><span>Ideas in the queue</span></div></div></div>
+
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-top reveal"><div><p class="eyebrow">01 / Core projects</p><h2 class="section-heading">Built to be <em>personal.</em></h2><p class="section-intro">Two iOS projects exploring identity, privacy and a more expressive messaging experience. Both are works in progress.</p></div></div>
+      <div class="project-grid">
+        <article class="project-card reveal">
+          <div class="project-cover"><img src="https://raw.githubusercontent.com/b-1-o/Rubygram/ghost-mode-dev/Telegram/Telegram-iOS/Swiftgram.icon/Assets/rubygram.jpeg" alt="Rubygram project artwork" loading="lazy"><span class="cover-index">01 / iOS client</span><div class="cover-title">RUBY<em>GRAM</em></div></div>
+          <div class="project-body">
+            <div class="project-meta"><span>Development / ghost-mode-dev</span><span class="version">v12.9.2</span></div>
+            <h3>A quieter digital presence.</h3>
+            <p>An unofficial Telegram iOS client built around privacy controls and deeper personalisation. Ghost Mode brings activity controls and a local archive for messages and media that would otherwise disappear.</p>
+            <div class="feature-list"><span>Ghost Mode</span><span>Activity controls</span><span>Deleted-message archive</span><span>Media preservation</span><span>TTL media</span><span>Profile tools</span></div>
+            <div class="project-footer"><span class="techline">Swift · Objective-C · C++ · Bazel</span><div class="project-links"><a href="https://github.com/b-1-o/Rubygram" target="_blank" rel="noopener noreferrer">Repository ↗</a><a href="https://github.com/b-1-o/Rubygram/tree/ghost-mode-dev" target="_blank" rel="noopener noreferrer">Branch ↗</a></div></div>
+          </div>
+        </article>
+        <article class="project-card reveal delay-1">
+          <div class="project-cover"><img src="https://raw.githubusercontent.com/b-1-o/Biogram/main/docs/IMG_0125.jpeg" alt="Biogram project artwork" loading="lazy"><span class="cover-index">02 / iOS client</span><div class="cover-title">BIO<em>GRAM</em></div></div>
+          <div class="project-body">
+            <div class="project-meta"><span>Development / main</span><span class="version">v12.9.2</span></div>
+            <h3>Your profile, your identity.</h3>
+            <p>A Telegram-derived iOS client with a dedicated layer for profile expression: colours, patterns, banners, aliases and collectibles. The codebase also explores native rich-text editing and rendering.</p>
+            <div class="feature-list"><span>Profile colours</span><span>Patterns & banners</span><span>Aliases</span><span>Collectibles</span><span>Rich-text editor</span><span>Native iOS UI</span></div>
+            <div class="project-footer"><span class="techline">Swift · UIKit · Texture · Bazel</span><div class="project-links"><a href="https://github.com/b-1-o/Biogram" target="_blank" rel="noopener noreferrer">Repository ↗</a><a href="https://github.com/b-1-o/Biogram/tree/main/docs" target="_blank" rel="noopener noreferrer">Docs ↗</a></div></div>
+          </div>
+        </article>
+      </div>
+      <p class="term-muted" style="font:9px var(--mono);margin:16px 0 0;line-height:1.7">VERSION DATA: repository versions.json · APP 12.9.2 · BUILD TOOLCHAIN XCODE 26.2 / BAZEL 8.4.2</p>
+    </div>
+  </section>
+
+  <section class="section modules-section" id="modules">
+    <div class="container">
+      <div class="section-top reveal"><div><p class="eyebrow">02 / Connected modules</p><h2 class="section-heading">Other parts of <em>the system.</em></h2><p class="section-intro">Different ideas, different tools. Each project solves a problem I wanted to understand or a product I wanted to exist.</p></div></div>
+      <div class="module-grid">
+        <a class="module reveal" href="https://github.com/b-1-o/JoBrain" target="_blank" rel="noopener noreferrer"><div class="module-head"><span class="module-no">MODULE / 01</span><span class="module-icon">J</span></div><h3>JoBrain</h3><p>A job-search command center: multi-source discovery, smart filters, application tracking and a visual hiring pipeline.</p><div class="module-bottom"><span>Next.js · React · TypeScript</span><b>Open ↗</b></div></a>
+        <a class="module reveal delay-1" href="https://github.com/b-1-o/selfmusic" target="_blank" rel="noopener noreferrer"><div class="module-head"><span class="module-no">MODULE / 02</span><span class="module-icon">♫</span></div><h3>SelfMusic</h3><p>A self-hosted music server and player. A personal library, streaming, playlists and listening history — kept on your own machine.</p><div class="module-bottom"><span>React · Express · SQLite</span><b>Open ↗</b></div></a>
+        <a class="module reveal delay-2" href="https://github.com/b-1-o/cloud-project" target="_blank" rel="noopener noreferrer"><div class="module-head"><span class="module-no">MODULE / 03</span><span class="module-icon">V</span></div><h3>Vixiny</h3><p>A real-time document workspace with collaborative editing, offline changes, review tools and a Cloudflare-first architecture.</p><div class="module-bottom"><span>Cloudflare · Tiptap · Yjs</span><b>Open ↗</b></div></a>
+        <a class="module reveal" href="https://github.com/b-1-o/B1O-TV" target="_blank" rel="noopener noreferrer"><div class="module-head"><span class="module-no">MODULE / 04</span><span class="module-icon">TV</span></div><h3>B1O TV</h3><p>A remote-first media dashboard for Samsung Tizen: Jellyfin, SelfMusic, a calm home screen and TV-friendly navigation.</p><div class="module-bottom"><span>Tizen · JavaScript · CSS</span><b>Open ↗</b></div></a>
+        <a class="module reveal delay-1" href="https://github.com/b-1-o/myUI" target="_blank" rel="noopener noreferrer"><div class="module-head"><span class="module-no">MODULE / 05</span><span class="module-icon">UI</span></div><h3>myUI</h3><p>A frontend workbench for typography, layouts, motion studies and micro-interactions. A place for ideas before they become products.</p><div class="module-bottom"><span>React · Vite · CSS</span><b>Open ↗</b></div></a>
+        <a class="module reveal delay-2" href="https://github.com/b-1-o" target="_blank" rel="noopener noreferrer"><div class="module-head"><span class="module-no">MODULE / 06</span><span class="module-icon">⌘</span></div><h3>More in the source</h3><p>Small experiments, prototypes and unfinished directions live alongside the main projects. The repository list is the full map.</p><div class="module-bottom"><span>GitHub / b-1-o</span><b>Browse ↗</b></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container about-grid">
+      <div class="about-copy reveal"><p class="eyebrow">03 / Operator notes</p><h2>Curiosity is the <em>operating system.</em></h2><p>I'm a frontend developer and independent builder interested in the space between engineering and experience: useful products, intentional interfaces, smooth interactions and systems that stay understandable as they grow.</p><p>This page is the index to that work — not a finished collection, but a living map of what I'm making and learning.</p><div class="stack-list"><span>React</span><span>TypeScript</span><span>Next.js</span><span>JavaScript</span><span>CSS</span><span>Swift</span><span>Git</span><span>Vercel</span><span>Cloudflare</span></div></div>
+      <div class="terminal reveal delay-1" aria-label="Interactive terminal">
+        <div class="terminal-bar"><span>terminal / b1o-shell</span><span class="terminal-leds"><i></i><i></i><i></i></span></div>
+        <div class="terminal-content" id="terminalOutput" aria-live="polite"><p class="term-muted">B1O shell [read-only] — type <span class="term-red">help</span> to see commands.</p><p><span class="term-red">b1o@world</span>:~$ whoami</p><p class="term-green">frontend developer / independent builder</p><p><span class="term-red">b1o@world</span>:~$ <span class="term-muted">_</span></p></div>
+        <form class="terminal-form" id="terminalForm"><label for="terminalInput">b1o@world:~$</label><input id="terminalInput" type="text" name="command" autocomplete="off" spellcheck="false" placeholder="type a command and press enter"></form>
+      </div>
+    </div>
+  </section>
+
+  <div class="container"><div class="contact-band reveal"><p>End of current session / More beyond the edge</p><a href="https://github.com/b-1-o" target="_blank" rel="noopener noreferrer">Explore the source ↗</a></div></div>
+  <footer><div class="container footer-inner"><p>© <span id="year"></span> B1O / Personal OS</p><div class="footer-links"><a href="https://github.com/b-1-o" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/b1o" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://b-1-o.github.io/myUI/" target="_blank" rel="noopener noreferrer">myUI</a><a href="#overview">Back to top ↑</a></div></div></footer>
 </main>
 
 <script>
-(() => {
-  // ========== CURSOR ==========
-  const cur = document.getElementById("cursor");
-  let mx = innerWidth/2, my = innerHeight/2;
-  window.addEventListener("mousemove", e => {
-    mx = e.clientX; my = e.clientY;
-    cur.style.left = mx + "px";
-    cur.style.top = my + "px";
-  });
-  document.querySelectorAll("a, .card").forEach(el => {
-    el.addEventListener("mouseenter", () => cur.classList.add("hot"));
-    el.addEventListener("mouseleave", () => cur.classList.remove("hot"));
-  });
-
-  // ========== CLOCK ==========
-  const clock = document.getElementById("clock");
-  setInterval(() => {
-    const d = new Date();
-    clock.textContent = d.toTimeString().slice(0,8);
-  }, 1000);
-
-  // ========== EYE ENGINE ==========
-  const canvas = document.getElementById("eye-canvas");
-  const ctx = canvas.getContext("2d", { alpha: false });
-  const RAMP = " .'`^\",:;Il!i><~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
-  const ACCENT = [0.62, 0.08, 0.10]; // deep oxblood
-
-  let W, H, COLS, ROWS, CELL_W, CELL_H;
-  let lookX = 0, lookY = 0;       // smoothed gaze
-  let targetLookX = 0, targetLookY = 0;
-  let pupilScale = 1;
-  let lidOpen = 1;
-  let blinkT = 0;
-  let nextBlink = 4 + Math.random() * 5;
-  let time = 0;
-  let scrollProgress = 0;         // 0 → 1 during intro zoom
-
-  function resize() {
-    W = canvas.width = innerWidth * devicePixelRatio;
-    H = canvas.height = innerHeight * devicePixelRatio;
-    canvas.style.width = innerWidth + "px";
-    canvas.style.height = innerHeight + "px";
-    // density: ~280–340 cols on desktop
-    const targetCols = Math.min(340, Math.max(160, Math.floor(innerWidth / 5.2)));
-    CELL_W = W / targetCols;
-    CELL_H = CELL_W * 1.55;
-    COLS = Math.ceil(W / CELL_W);
-    ROWS = Math.ceil(H / CELL_H);
-  }
-  resize();
-  window.addEventListener("resize", resize);
-
-  // mouse → target gaze
-  window.addEventListener("mousemove", e => {
-    const nx = (e.clientX / innerWidth) * 2 - 1;
-    const ny = (e.clientY / innerHeight) * 2 - 1;
-    targetLookX = nx * 0.55;
-    targetLookY = ny * 0.38;
-  });
-
-  function smoothstep(a, b, x) {
-    const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
-    return t * t * (3 - 2 * t);
-  }
-
-  function hash(x, y) {
-    return ((Math.sin(x * 127.1 + y * 311.7) * 43758.5453) % 1 + 1) % 1;
-  }
-
-  function draw() {
-    time += 0.016;
-    // spring gaze
-    lookX += (targetLookX - lookX) * 0.09;
-    lookY += (targetLookY - lookY) * 0.09;
-
-    // blink
-    nextBlink -= 0.016;
-    if (nextBlink <= 0) {
-      blinkT = 0;
-      nextBlink = 5 + Math.random() * 7;
-    }
-    if (blinkT < 0.55) {
-      blinkT += 0.016 * 2.8;
-      const phase = blinkT / 0.55;
-      lidOpen = phase < 0.5
-        ? 1 - smoothstep(0, 0.5, phase) * 0.97
-        : smoothstep(0.5, 1, phase) * 0.97 + 0.03;
-    } else {
-      lidOpen = 1;
-    }
-
-    // pupil reacts slightly to scroll
-    pupilScale = 1 - scrollProgress * 0.35;
-
-    // zoom scale for the whole eye field during scroll
-    const zoom = 1 + scrollProgress * 18;
-    const zoomOriginX = 0.5 + lookX * 0.08;
-    const zoomOriginY = 0.5 + lookY * 0.05;
-
-    ctx.fillStyle = "#030304";
-    ctx.fillRect(0, 0, W, H);
-
-    const cx = COLS * 0.5;
-    const cy = ROWS * 0.5;
-    const eyeRx = COLS * 0.34;
-    const eyeRy = ROWS * 0.28;
-
-    // during heavy zoom we darken edges
-    const edgeDark = scrollProgress * 0.85;
-
-    for (let r = 0; r < ROWS; r++) {
-      for (let c = 0; c < COLS; c++) {
-        // apply zoom around pupil
-        let u = (c + 0.5) / COLS;
-        let v = (r + 0.5) / ROWS;
-        u = zoomOriginX + (u - zoomOriginX) / zoom;
-        v = zoomOriginY + (v - zoomOriginY) / zoom;
-
-        const nx = (u - 0.5) * 2; // -1..1
-        const ny = (v - 0.5) * 2;
-
-        // almond eye mask
-        const ax = nx / 0.78;
-        const ay = ny / 0.58;
-        const lidShape = Math.pow(Math.abs(ax), 1.85) + Math.pow(Math.abs(ay), 2.15);
-        const inside = lidShape < 1.0 && lidOpen > 0.04;
-
-        let dens = 0;
-        let rC = 0.03, gC = 0.03, bC = 0.035;
-
-        if (inside) {
-          // local iris coords with gaze offset
-          const ix = ax - lookX * 0.42;
-          const iy = ay - lookY * 0.32;
-          const rad = Math.hypot(ix, iy);
-          const ang = Math.atan2(iy, ix);
-
-          const irisOuter = 0.62;
-          const pupilR = 0.19 * pupilScale;
-
-          if (rad < pupilR) {
-            dens = 0.02;
-            rC = gC = bC = 0.02;
-          } else if (rad < irisOuter) {
-            // iris texture
-            const spokes =
-              Math.pow(Math.abs(Math.sin(ang * 9 + 0.3)), 5.5) * 0.7 +
-              Math.pow(Math.abs(Math.cos(ang * 17 - 0.5)), 7) * 0.45 +
-              Math.pow(Math.abs(Math.sin(ang * 31 + rad * 18)), 4) * 0.3;
-            const veins = Math.pow(Math.abs(Math.sin(ang * 14 + Math.sin(rad * 22) * 2.1)), 8);
-            const collarette = Math.exp(-Math.pow(rad - (pupilR + 0.07), 2) / 0.004) * 0.55;
-            const rim = Math.exp(-Math.pow(rad - (irisOuter - 0.04), 2) / 0.006) * 0.5;
-
-            dens = 0.28 + 0.42 * (1 - (rad - pupilR) / (irisOuter - pupilR))
-                 + spokes * 0.55 + veins * 0.25 + collarette * 0.4 + rim * 0.35;
-            dens = Math.min(1, dens);
-
-            // crimson palette
-            const k = 0.18 + dens * 0.82;
-            rC = Math.min(1, ACCENT[0] * k * 1.15);
-            gC = Math.min(1, ACCENT[1] * k * 1.05);
-            bC = Math.min(1, ACCENT[2] * k * 1.1);
-            // bright highlights on spokes
-            if (spokes > 0.55) {
-              rC = Math.min(1, rC + 0.25);
-              gC = Math.min(1, gC + 0.08);
-            }
-          } else {
-            // sclera
-            const edge = smoothstep(irisOuter + 0.25, irisOuter, rad);
-            const micro = Math.pow(Math.abs(Math.sin(ax * 22 + ay * 17)), 9) * 0.3;
-            dens = 0.12 + edge * 0.55 + micro;
-            const k = 0.22 + dens * 0.55;
-            rC = k * 0.92; gC = k * 0.93; bC = k * 0.96;
-          }
-
-          // lid shadow
-          const upper = Math.max(0, (0.55 - ay) / 0.9);
-          dens *= 0.55 + 0.45 * lidOpen;
-          dens *= 0.75 + 0.25 * (1 - upper * (1 - lidOpen));
-        } else {
-          // sparse code noise outside
-          const n = hash(c * 0.17 + time * 0.3, r * 0.13);
-          if (n > 0.965) dens = 0.15 + n * 0.25;
-          else dens = 0;
-          rC = dens * ACCENT[0] * 0.6;
-          gC = dens * ACCENT[1] * 0.5;
-          bC = dens * ACCENT[2] * 0.5;
-        }
-
-        // global edge darkening on zoom
-        dens *= 1 - edgeDark * (0.4 + 0.6 * Math.hypot(nx, ny));
-
-        if (dens < 0.04) continue;
-
-        const idx = Math.min(RAMP.length - 1, Math.floor(dens * (RAMP.length - 1)));
-        const ch = RAMP[idx];
-        const px = c * CELL_W;
-        const py = r * CELL_H;
-
-        ctx.fillStyle = `rgb(${(rC*255)|0},${(gC*255)|0},${(bC*255)|0})`;
-        ctx.font = `${(CELL_H * 0.92)|0}px "Consolas","Courier New",monospace`;
-        ctx.textBaseline = "top";
-        ctx.fillText(ch, px, py);
-      }
-    }
-
-    // during deep zoom push pure black in center
-    if (scrollProgress > 0.55) {
-      const a = smoothstep(0.55, 0.95, scrollProgress);
-      ctx.fillStyle = `rgba(0,0,0,${a})`;
-      ctx.fillRect(0, 0, W, H);
-    }
-
-    requestAnimationFrame(draw);
-  }
-  requestAnimationFrame(draw);
-
-  // ========== SCROLL TRANSITION ==========
-  const intro = document.getElementById("intro");
-  const world = document.getElementById("world");
-  const veil = document.getElementById("veil");
-  let entered = false;
-  const THRESH = 420; // px of scroll needed to fully enter
-
-  // create scroll space
-  const spacer = document.createElement("div");
-  spacer.style.height = (THRESH + innerHeight) + "px";
-  spacer.style.pointerEvents = "none";
-  document.body.insertBefore(spacer, world);
-
-  window.addEventListener("scroll", () => {
-    const y = window.scrollY;
-    scrollProgress = Math.min(1, y / THRESH);
-    veil.style.opacity = Math.min(1, scrollProgress * 1.15);
-
-    if (scrollProgress >= 0.92 && !entered) {
-      entered = true;
-      intro.classList.add("done");
-      world.classList.add("visible");
-      // remove spacer so world sits at top after transition
-      setTimeout(() => {
-        spacer.style.height = "0px";
-        window.scrollTo(0, 0);
-        document.body.style.cursor = "auto";
-        cur.style.display = "none";
-      }, 700);
-    }
-  }, { passive: true });
-
-  // wheel / touch also work via normal scroll
+(function(){
+"use strict";
+const portal=document.getElementById("portal"),core=document.getElementById("portalCore"),bar=document.getElementById("portalProgress"),canvas=document.getElementById("eyeCanvas"),ctx=canvas.getContext("2d",{alpha:false}),reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let vw=0,vh=0,cw=7,ch=10,cols=0,rows=0,mx=0,my=0,sx=0,sy=0,target=0,current=0,nextBlink=performance.now()+2600;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function resize(){const dpr=Math.min(window.devicePixelRatio||1,1.7);vw=innerWidth;vh=innerHeight;const fs=clamp(vw/112,6,11);cw=fs*.64;ch=fs*1.24;cols=Math.ceil(vw/cw);rows=Math.ceil(vh/ch);canvas.width=Math.floor(vw*dpr);canvas.height=Math.floor(vh*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.font=fs+"px 'Courier New',monospace";ctx.textBaseline="top"}
+function rand(x,y){const n=Math.sin(x*127.1+y*311.7)*43758.5453123;return n-Math.floor(n)}
+function draw(now){ctx.fillStyle="#050405";ctx.fillRect(0,0,vw,vh);sx+=(mx-sx)*(reduce?1:.075);sy+=(my-sy)*(reduce?1:.075);if(now>nextBlink+180)nextBlink=now+3400+Math.random()*3300;const blink=clamp(1-Math.abs(now-nextBlink)/180,0,1),cx=cols*.5,cy=rows*.485,ew=cols*.405,eh=rows*.325,ix=cx+sx*ew*.13,iy=cy+sy*eh*.105,open=Math.max(.075,1-blink*.94);
+for(let y=0;y<rows;y++){for(let x=0;x<cols;x++){const nx=(x-cx)/ew,ny=((y-cy)/eh)/open,form=Math.pow(Math.abs(nx),1.72)+Math.pow(Math.abs(ny),2.12);let glyph=" ",shade=0;
+if(form<1.04){const dx=(x-ix)/(ew*.62),dy=(y-iy)/(eh*.78),r=Math.sqrt(dx*dx+dy*dy),a=Math.atan2(dy,dx),edge=clamp(1-Math.abs(form-.88)/.25,0,1),spoke=Math.pow(Math.abs(Math.sin(a*26+r*9)),5),thread=Math.pow(Math.abs(Math.sin(a*39-r*31)),7),grain=rand(x,y);
+if(r<.135){glyph=r<.075?"@":(grain>.5?"#":"%");shade=3}
+else if(r<.405){const density=clamp(.32+spoke*.43+thread*.32+(1-r)*.18,0,1),ramp=".,:;!+*x%#@";glyph=ramp[Math.floor(density*(ramp.length-1))];shade=2+density}
+else{const vein=Math.pow(Math.abs(Math.sin(x*.17+y*.12+a*2)),8),density=clamp(.12+edge*.42+vein*.38,0,.92),ramp=" .,:;-=+*#";glyph=ramp[Math.floor(density*(ramp.length-1))];shade=.4+density}
+if(Math.abs(form-1)<.085&&rand(x+4,y+9)>.35){glyph=rand(x+9,y+3)>.5?"/":"\\";shade=2.7}
+}else{const n=rand(x,y),dist=Math.abs(x-cx)/ew;if(n>.992&&dist<1.55&&Math.abs(y-cy)<eh*1.3){const chars=".,:;'/\\|";glyph=chars[Math.floor(n*chars.length)%chars.length];shade=n>.998?1.8:.9}else if(Math.abs(ny)<1.1&&dist<1.13&&Math.abs(form-1.12)<.06&&n>.62){glyph=n>.83?"-":".";shade=1.5}}
+if(glyph!==" "){if(shade>2.7)ctx.fillStyle="rgba(230,76,91,.93)";else if(shade>2)ctx.fillStyle="rgba(184,43,60,"+(.63+shade*.08)+")";else if(shade>1.1)ctx.fillStyle="rgba(133,30,45,"+(.42+shade*.1)+")";else ctx.fillStyle="rgba(105,27,40,"+(.18+shade*.11)+")";ctx.fillText(glyph,x*cw,y*ch)}
+}}
+const glow=ctx.createRadialGradient(vw*.5,vh*.48,4,vw*.5,vh*.48,Math.max(vw,vh)*.48);glow.addColorStop(0,"rgba(104,13,30,.08)");glow.addColorStop(.48,"rgba(55,7,17,.025)");glow.addColorStop(1,"rgba(0,0,0,0)");ctx.fillStyle=glow;ctx.fillRect(0,0,vw,vh)}
+function animate(now){requestAnimationFrame(animate);draw(now);current+=(target-current)*(reduce?1:.085);if(Math.abs(target-current)<.001)current=target;const p=clamp(current,0,1),e=p*p*(3-2*p);core.style.transform="scale("+(1+e*8.5)+")";portal.style.opacity=String(1-e);portal.style.visibility=e>.995?"hidden":"visible";bar.style.width=(p*100)+"%"}
+function scroll(){target=clamp(scrollY/Math.max(1,innerHeight*.92),0,1)}
+addEventListener("resize",resize,{passive:true});addEventListener("scroll",scroll,{passive:true});addEventListener("pointermove",e=>{mx=clamp((e.clientX/Math.max(1,vw)-.5)*2,-1,1);my=clamp((e.clientY/Math.max(1,vh)-.5)*2,-1,1)},{passive:true});addEventListener("pointerleave",()=>{mx=0;my=0});resize();scroll();requestAnimationFrame(animate);
+const items=document.querySelectorAll(".reveal");if("IntersectionObserver"in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.12,rootMargin:"0px 0px -30px 0px"});items.forEach(item=>observer.observe(item))}else items.forEach(item=>item.classList.add("visible"));
+const toggle=document.getElementById("menuToggle"),nav=document.getElementById("navLinks");toggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Close navigation":"Open navigation")});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");toggle.setAttribute("aria-expanded","false")}));
+const sections=document.querySelectorAll("#overview,#projects,#modules,#about");if("IntersectionObserver"in window){const spy=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)nav.querySelectorAll("a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+entry.target.id))}),{rootMargin:"-35% 0px -55% 0px"});sections.forEach(section=>spy.observe(section))}
+const form=document.getElementById("terminalForm"),input=document.getElementById("terminalInput"),output=document.getElementById("terminalOutput");
+function line(text,cls){const p=document.createElement("p");if(cls)p.className=cls;p.textContent=text;output.appendChild(p);output.scrollTop=output.scrollHeight}
+form.addEventListener("submit",e=>{e.preventDefault();const cmd=input.value.trim().toLowerCase();if(!cmd)return;line("b1o@world:~$ "+cmd,"term-red");input.value="";if(cmd==="help")line("Available: help · whoami · projects · stack · clear","term-green");else if(cmd==="whoami")line("Erik G. — frontend developer / independent builder","term-green");else if(cmd==="projects"){line("Rubygram · Biogram · JoBrain · SelfMusic · Vixiny · B1O TV · myUI","term-green");line("Scroll up to Core projects or Connected modules for source links.","term-muted")}else if(cmd==="stack")line("React · TypeScript · Next.js · JavaScript · CSS · Swift · Cloudflare · Vercel","term-green");else if(cmd==="clear")output.textContent="";else line("Command not found. Type 'help' to list available commands.","term-muted")});
+document.getElementById("year").textContent=new Date().getFullYear();
 })();
 </script>
 </body>
