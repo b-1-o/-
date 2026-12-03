@@ -1,29 +1,32 @@
-# B1O // Development Environment
+# B1O Installer
 
-An interactive Linux-style workspace for the development of Rubygram and Biogram.
+A minimal installer for the Rubygram and Biogram iOS builds, wrapped in the original Crimson Eye intro.
 
 ## Live site
 
 https://b-1-o.github.io/-/
 
-## Workspace
+## Install a mod
 
-- **Crimson Eye portal:** the original high-density 3D spherical ASCII renderer, including the supplied reference texture, spring-damped cursor tracking, micro-saccades, pupil response and natural blinking.
-- **Overview:** current project branch, repository HEAD, toolchain, last published IPA and CI state.
-- **Development log:** recent commits from the selected branch with direct links to GitHub diffs.
-- **IPA artifacts:** published GitHub pre-releases with direct IPA and dSYM asset links.
-- **CI / build logs:** real Actions run states and job-step summaries; full runner output remains on GitHub.
-- **Branches:** actual remote branch heads.
-- **Terminal:** local read-only commands: `help`, `status`, `projects`, `log`, `builds`, `branches`, `open rubygram`, `open biogram`, `refresh`, `clear`.
+1. Download and install **B1O Bridge** for Linux or macOS from the website.
+2. Connect one iPhone by USB, unlock it, and tap **Trust This Computer** on the phone.
+3. Open the website. It detects the local Bridge and shows the connected iPhone.
+4. Select **Rubygram** or **Biogram**, then press **Install**.
+5. The Bridge downloads the latest matching IPA from the project's public GitHub Releases, verifies the file size and SHA-256 digest when present, and installs it over USB.
 
-The tracked development branch and the branch used for the latest published IPA are shown separately because they may differ.
+A direct IPA download remains available as a fallback.
 
-## Data sources
+## B1O Bridge
 
-Public GitHub REST API endpoints for repository branches, commits, Actions runs and releases. A checked-in public snapshot is used as a fallback if the API is temporarily unavailable or rate-limited. The latest IPA links point to the release assets in the original Rubygram and Biogram repositories.
+The desktop companion listens only on `127.0.0.1:38172`. It accepts browser requests only from the B1O Pages origin and exposes a narrow API for device status and installing the two allow-listed apps. It does not provide a terminal, arbitrary command execution, or filesystem access to the website.
 
-## Publish
+- `bridge/bridge.mjs` — local device detector and installer service.
+- `bridge/install-linux.sh` — Linux installer (including CachyOS / Arch).
+- `bridge/install-macos.command` — macOS installer (Homebrew required).
+- `bridge/README.md` — setup details and API notes.
 
-GitHub Pages deploys from `main` through `.github/workflows/pages.yml`. The workflow validates the complete HTML, the original eye renderer, embedded reference texture, favicon and inline JavaScript syntax before deployment.
+Windows packaging is not included in this first release.
 
-Repository setting: **Settings → Pages → Build and deployment → Source → GitHub Actions**.
+## Crimson Eye
+
+The original spherical ASCII eye renderer and its animation code are kept intact. Only the visible text overlays and the old development workspace were removed/replaced by the installer interface.
