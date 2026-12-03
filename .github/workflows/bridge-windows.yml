@@ -31,9 +31,11 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $base = 'https://nodejs.org/dist/latest-v24.x/'
-          $index = Invoke-RestMethod -Uri ($base + 'index.json')
-          $version = $index[0].version
+          $index = Invoke-RestMethod -Uri 'https://nodejs.org/dist/index.json'
+          $entry = $index | Where-Object { $_.version -match '^v24\.' } | Select-Object -First 1
+          if (-not $entry) { throw 'Could not find a published Node.js 24.x release.' }
+          $version = $entry.version
+          $base = "https://nodejs.org/dist/$version/"
           $archive = "node-$version-win-x64.zip"
           $shaFile = Invoke-WebRequest -Uri ($base + 'SHASUMS256.txt')
           $line = ($shaFile.Content -split "`n" | Where-Object { $_ -match "\s+$([regex]::Escape($archive))$" } | Select-Object -First 1)
