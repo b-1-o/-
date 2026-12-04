@@ -985,6 +985,61 @@ a{color:inherit;text-decoration:none}
   .desktop .eye-return-armed{font-size:6px}
 }
 
+
+/* Final layout pass: use the available width, sharpen the phone, and keep Bridge setup out of the way. */
+.desktop .terminal-main{width:min(1440px,calc(100% - 56px));}
+.desktop .term-grid{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:17px;}
+.desktop .ascii-stage{height:470px;min-height:360px;}
+.desktop .term-bridge-download{
+  grid-template-columns:minmax(190px,.72fr) minmax(0,1.7fr);
+  align-items:center;gap:11px 22px;margin-top:12px;padding:13px 16px;
+  border:1px solid rgba(116,61,74,.36);border-radius:8px;
+  background:linear-gradient(105deg,rgba(18,8,12,.96),rgba(8,6,7,.98));
+}
+.desktop .term-bridge-title{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:0;border:0;}
+.desktop .term-bridge-title strong{color:#eadde1;font-size:9px;font-weight:500;letter-spacing:.12em;}
+.desktop .term-bridge-title small{color:#a58e97;font-size:8px;line-height:1.4;letter-spacing:.02em;}
+.desktop .term-platforms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.desktop .term-platform{
+  width:100%;min-height:40px;display:flex;align-items:center;justify-content:space-between;
+  gap:8px;padding:0 11px;border-color:rgba(134,75,87,.42);border-radius:5px;
+  background:rgba(10,6,8,.76);color:#d7c2c9;font-size:8px;letter-spacing:.055em;
+}
+.desktop .term-platform b{color:#e16a79;font-size:8px;font-weight:500;}
+.desktop .term-platform>span:nth-child(2){color:#d2c1c7;}
+.desktop .term-platform>span:last-child{color:#aa8c95;}
+.desktop .term-platform-help{grid-column:1/-1;margin:0;padding-top:8px;border-top:1px solid rgba(116,61,74,.25);}
+.desktop .term-platform-help summary{
+  display:inline-flex;align-items:center;gap:8px;list-style:none;color:#9b858d;
+  font-size:7px;letter-spacing:.11em;text-transform:uppercase;cursor:pointer;
+}
+.desktop .term-platform-help summary::-webkit-details-marker{display:none;}
+.desktop .term-platform-help summary:after{content:"+";color:#c56a75;font-size:10px;}
+.desktop .term-platform-help[open] summary:after{content:"−";}
+.desktop .term-platform-help div{padding:8px 0 1px;color:#a18c94;font-family:var(--sans);font-size:8px;line-height:1.55;}
+.desktop .term-platform-help strong{color:#d1aeb6;font-weight:600;}
+.desktop .terminal-footer{padding-top:9px;}
+@media(max-width:860px){
+  .desktop .terminal-main{width:calc(100% - 32px);}
+  .desktop .term-bridge-download{grid-template-columns:1fr;gap:9px;}
+  .desktop .term-bridge-title{flex-direction:row;align-items:baseline;gap:12px;}
+  .desktop .term-platform-help{grid-column:auto;}
+  .desktop .ascii-stage{height:395px;min-height:330px;}
+}
+@media(max-width:540px){
+  .desktop .terminal-main{width:calc(100% - 24px);}
+  .desktop .term-grid{gap:12px;}
+  .desktop .ascii-stage{height:360px;min-height:310px;}
+  .desktop .term-bridge-download{padding:11px;}
+  .desktop .term-platforms{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}
+  .desktop .term-platform{min-height:36px;padding:0 8px;font-size:7px;}
+  .desktop .term-bridge-title{align-items:flex-start;flex-direction:column;gap:4px;}
+}
+@media(max-width:380px){
+  .desktop .term-platforms{grid-template-columns:1fr 1fr;}
+  .desktop .term-platform{gap:5px;padding:0 6px;font-size:6px;}
+}
+
 </style>
 </head>
 <body>
@@ -1005,7 +1060,7 @@ a{color:inherit;text-decoration:none}
       <span class="term-path">/workspace/ios-mods</span>
     </div>
     <div class="term-top-right">
-      <button class="eye-return-button" id="eyeReturnButton" type="button" hidden aria-pressed="false" aria-label="Arm the return-to-eye scroll lock"><span class="eye-return-default">EYE ↑</span><span class="eye-return-armed">CANCEL RETURN</span></button>
+      <button class="eye-return-button" id="eyeReturnButton" type="button" hidden aria-pressed="false" aria-label="Unlock scrolling back to the Crimson Eye"><span class="eye-return-default">EYE LOCKED ↑</span><span class="eye-return-armed">CANCEL RETURN</span></button>
       <span class="term-bridge" id="bridgePill"><i></i><span id="bridgeState">BRIDGE / OFFLINE</span></span>
       <span class="term-clock" id="clock">--:--:--</span>
     </div>
@@ -1103,28 +1158,20 @@ a{color:inherit;text-decoration:none}
     </div>
 
     <section class="term-bridge-download" aria-label="Download B1O Bridge desktop app">
-      <div class="term-bridge-title"><strong>03 / B1O BRIDGE</strong><small>Desktop companion · required for USB installation</small></div>
+      <div class="term-bridge-title"><strong>B1O BRIDGE</strong><small>Desktop helper · USB installs</small></div>
       <div class="term-platforms" id="platformActions">
-        <a class="term-platform" href="https://github.com/b-1-o/-/releases/download/bridge-v0.2.0/B1O-Bridge-Setup.exe" data-platform="windows"><b>WIN</b><span>WINDOWS</span><span>.EXE ↓</span></a>
-        <a class="term-platform" href="./bridge/install-linux.sh" download="B1O-Bridge-Linux.sh" data-platform="linux"><b>LIN</b><span>LINUX</span><span>.SH ↓</span></a>
-        <a class="term-platform" href="./bridge/install-macos.command" download="B1O-Bridge-macOS.command" data-platform="mac"><b>MAC</b><span>macOS</span><span>.COMMAND ↓</span></a>
-        <div class="term-platform-note">
-          <span><b>WINDOWS</b> Apple Devices or Apple Mobile Device Support is needed for USB pairing.</span>
-          <span><b>FIRST CONNECT</b> Press CONNECT BRIDGE and allow Loopback / Apps on device. Bridge stays in the background after setup.</span>
-        </div>
+        <a class="term-platform" href="https://github.com/b-1-o/-/releases/download/bridge-v0.2.0/B1O-Bridge-Setup.exe" data-platform="windows"><b>WIN</b><span>Windows</span><span>↓</span></a>
+        <a class="term-platform" href="./bridge/install-linux.sh" download="B1O-Bridge-Linux.sh" data-platform="linux"><b>LIN</b><span>Linux</span><span>↓</span></a>
+        <a class="term-platform" href="./bridge/install-macos.command" download="B1O-Bridge-macOS.command" data-platform="mac"><b>MAC</b><span>macOS</span><span>↓</span></a>
       </div>
+      <details class="term-platform-help">
+        <summary>SETUP NOTES</summary>
+        <div><strong>Windows:</strong> Apple Devices or Apple Mobile Device Support is required for USB pairing. <strong>All systems:</strong> press CONNECT BRIDGE and allow this site to access Loopback / Apps on device.</div>
+      </details>
     </section>
 
-    <details class="term-console" aria-label="Bridge output log">
-      <summary class="term-console-label"><span>BRIDGE / OUTPUT</span><span class="console-disclosure" aria-hidden="true"></span></summary>
-      <div class="term-console-output" id="consoleOutput" aria-live="polite">
-        <div><span class="ok">[ OK ]</span> Installer shell initialized.</div>
-        <div><span class="warn">[ WAIT ]</span> Connect B1O Bridge to begin USB device detection.</div>
-      </div>
-    </details>
-
     <footer class="terminal-footer">
-      <span>© B1O / INSTALLER · <span id="bridgeVersion">BRIDGE 0.2</span></span>
+      <span>B1O / INSTALLER · <span id="bridgeVersion">BRIDGE 0.2</span></span>
       <span><a href="https://github.com/b-1-o/Rubygram" target="_blank" rel="noopener noreferrer">RUBYGRAM</a> · <a href="https://github.com/b-1-o/Biogram" target="_blank" rel="noopener noreferrer">BIOGRAM</a> · <a href="https://github.com/b-1-o/-/tree/main/bridge" target="_blank" rel="noopener noreferrer">SOURCE</a></span>
     </footer>
   </main>
@@ -2138,7 +2185,7 @@ a{color:inherit;text-decoration:none}
   const phoneStage = $('#phoneStage');
   const PHONE_POINTS = (() => {
     const points = [];
-    const W = 0.90, H = 1.90, R = 0.135, D = 0.048;
+    const W = 0.90, H = 1.90, R = 0.135, D = 0.044;
     const insideRounded = (x, y, w, h, r) => {
       const ax=Math.abs(x), ay=Math.abs(y);
       const qx=Math.max(0,ax-(w/2-r)), qy=Math.max(0,ay-(h/2-r));
@@ -2274,11 +2321,11 @@ a{color:inherit;text-decoration:none}
       for(let yi=0;yi<=Math.round(length*180);yi++){
         const yy=y-length/2+yi*length/Math.round(length*180);
         for(let zi=0;zi<=8;zi++){
-          const z=-0.048+zi*0.096/8;
-          points.push({x:x+side*0.012,y:yy,z,nx:side,ny:0,nz:0,part});
+          const z=-0.042+zi*0.084/8;
+          points.push({x:x+side*0.009,y:yy,z,nx:side,ny:0,nz:0,part});
         }
       }
-      for(const edge of [-1,1])for(let z=-0.05;z<=0.05;z+=0.008)
+      for(const edge of [-1,1])for(let z=-0.044;z<=0.044;z+=0.007)
         points.push({x:x+side*0.013,y:y+edge*length/2,z,nx:side,ny:edge,nz:0,part:'buttonEdge'});
     };
     addSideButton(-W/2,0.63,0.105,-1,'muteSwitch');
@@ -2297,7 +2344,7 @@ a{color:inherit;text-decoration:none}
     }
     return points;
   })();
-  const phoneView = { yaw:0.48,pitch:-0.10,vyaw:0.002,vpitch:0,zoom:1,autoRotate:true,viewMode:'free',drag:null,last:0 };
+  const phoneView = { yaw:0.40,pitch:-0.07,vyaw:0.0014,vpitch:0,zoom:1.04,autoRotate:true,viewMode:'free',drag:null,last:0 };
   let phoneCols=0,phoneRows=0,phoneCellW=7.1,phoneCellH=12.4,lastPhoneFrame=0;
   function resizePhoneCanvas() {
     const rect=phoneStage.getBoundingClientRect();
@@ -2305,9 +2352,9 @@ a{color:inherit;text-decoration:none}
     const width=Math.max(1,Math.floor(rect.width*dpr));
     const height=Math.max(1,Math.floor(rect.height*dpr));
     if(phoneCanvas.width!==width||phoneCanvas.height!==height){phoneCanvas.width=width;phoneCanvas.height=height;}
-    const fontSize=Math.max(6.7,Math.min(8.7,rect.width/82));
+    const fontSize=Math.max(6.1,Math.min(8.1,rect.width/94));
     phoneCtx.font=`${fontSize}px "SFMono-Regular",Consolas,"Liberation Mono",monospace`;
-    phoneCellW=fontSize*0.59;phoneCellH=fontSize*1.12;
+    phoneCellW=fontSize*0.58;phoneCellH=fontSize*1.08;
     phoneCols=Math.max(40,Math.floor(width/(phoneCellW*dpr)));
     phoneRows=Math.max(24,Math.floor(height/(phoneCellH*dpr)));
   }
@@ -2329,8 +2376,8 @@ a{color:inherit;text-decoration:none}
     },
     zoom(delta) { phoneView.zoom=clamp(phoneView.zoom+(Number(delta)||0),0.68,1.52); },
     reset() {
-      phoneView.yaw=0.48; phoneView.pitch=-0.10;
-      phoneView.vyaw=0; phoneView.vpitch=0; phoneView.zoom=1;
+      phoneView.yaw=0.40; phoneView.pitch=-0.07;
+      phoneView.vyaw=0; phoneView.vpitch=0; phoneView.zoom=1.04;
       phoneView.autoRotate=true; phoneView.viewMode='orbit';
       window.dispatchEvent(new CustomEvent('b1o-phone-mode',{detail:'orbit'}));
     }
@@ -2372,19 +2419,19 @@ a{color:inherit;text-decoration:none}
     if(point.part==='flash'||point.part==='lidar')return brightness>0.45?'*':'o';
     if(point.part==='flashRim'||point.part==='lidarRim')return 'o';
     if(point.part==='rearEmblem')return brightness>0.62?'O':'.';
-    if(point.part==='edge'||point.part==='bezel'||point.part==='buttonEdge')return brightness>0.52?'#':brightness>0.28?'+':'.';
+    if(point.part==='edge'||point.part==='bezel'||point.part==='buttonEdge')return brightness>0.68?'#':brightness>0.38?'+':'.';
     if(point.part==='muteSwitch'||point.part==='volumeButton'||point.part==='powerButton'||point.part==='button')return brightness>0.42?'|':'=';
     if(point.part==='chargingPort')return '#';
     if(point.part==='speakerHole')return '.';
     if(point.part==='antenna')return brightness>0.28?'-':'.';
     if(point.part==='display'){
       const wave=(Math.sin(now*0.001+point.x*8+point.y*10)+1)*0.06;
-      const ramp=' .,:;irsXA253hMHGS#9B&@';
+      const ramp=' .,:-~=+*#%@';
       return ramp[Math.max(0,Math.min(ramp.length-1,Math.round((brightness*0.48+wave)*(ramp.length-1))))];
     }
     if(point.part==='front')return brightness>0.58?'#':'+';
     if(point.part==='back')return brightness>0.48?'%':'.';
-    const ramp=' .,:;+=xX%#@';
+    const ramp=' .,:-+=xX#%@';
     return ramp[Math.max(0,Math.min(ramp.length-1,Math.round(brightness*(ramp.length-1))))];
   }
   function renderPhone(now){
@@ -2406,7 +2453,7 @@ a{color:inherit;text-decoration:none}
       if(phoneView.autoRotate && !phoneView.vyaw)phoneView.yaw+=0.0009;
     }
     const xAspect=phoneCellH/phoneCellW;
-    const scale=Math.min(rows/2.02,cols/(0.90*1.90*xAspect*1.18))*phoneView.zoom;
+    const scale=Math.min(rows/1.98,cols/(0.90*1.90*xAspect*1.16))*phoneView.zoom;
     const camera=4.1,light={x:-0.43,y:0.54,z:0.72};
     for(const point of PHONE_POINTS){
       const x1=point.x*cy+point.z*sy,z1=-point.x*sy+point.z*cy;
@@ -2509,7 +2556,7 @@ function enterWorkspace(){
   portalEntered=true;returnArmed=false;target=1;current=1;
   portal.style.opacity="0";portal.style.visibility="hidden";portal.setAttribute("aria-hidden","true");
   document.body.classList.add("b1o-entered");
-  window.scrollTo(0,portalThreshold());
+  window.scrollTo({top:portalThreshold(),left:0,behavior:"instant"});
   updateReturnButton();
 }
 function restorePortal(){
@@ -2526,7 +2573,7 @@ function toggleReturnMode(){
     returnArmed=false;target=0;current=0;
     portal.style.opacity="0";portal.style.visibility="hidden";portal.setAttribute("aria-hidden","true");
     core.style.transform="scale(1)";bar.style.width="0%";
-    if(window.scrollY<portalThreshold())window.scrollTo(0,portalThreshold());
+    if(window.scrollY<portalThreshold())window.scrollTo({top:portalThreshold(),left:0,behavior:"instant"});
   }else{
     returnArmed=true;target=0;current=0;
     portal.style.visibility="visible";portal.style.opacity="0";portal.setAttribute("aria-hidden","false");
@@ -2548,7 +2595,7 @@ function updatePortal(){
     return;
   }
   target=0;
-  if(window.scrollY<threshold)window.scrollTo(0,threshold);
+  if(window.scrollY<threshold)window.scrollTo({top:threshold,left:0,behavior:"instant"});
 }
 function blockUnarmedReturn(event){
   if(portalEntered&&!returnArmed&&window.scrollY<=portalThreshold()+1){
@@ -2577,9 +2624,10 @@ function animatePortal(){
     current+=(target-current)*(reduced?1:.075);
     if(Math.abs(target-current)<.001)current=target;
     const p=Math.max(0,Math.min(1,current)),eased=p*p*(3-2*p);
-    core.style.transform="scale("+(1+eased*13.5)+")";
-    portal.style.opacity=String(portalEntered?eased:1-eased);
-    portal.style.visibility=portalEntered?"visible":(eased>.997?"hidden":"visible");
+    const returning=portalEntered&&returnArmed;
+    core.style.transform="scale("+(1+(returning?1-eased:eased)*13.5)+")";
+    portal.style.opacity=String(returning?eased:(portalEntered?0:1-eased));
+    portal.style.visibility=returning?"visible":(portalEntered?"hidden":(eased>.997?"hidden":"visible"));
     bar.style.width=(p*100)+"%";
   }
   requestAnimationFrame(animatePortal);
