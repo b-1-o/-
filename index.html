@@ -825,6 +825,166 @@ a{color:inherit;text-decoration:none}
   .desktop .term-mod,.desktop .term-action,.desktop .term-install-button,.desktop .term-platform,
   .desktop .phone-control-button,.desktop .phone-tool-button{transition:none;transform:none}
 }
+
+/* Crimson Eye palette and tighter workspace composition. The splash renderer/styles above remain untouched. */
+.desktop{
+  background-color:#050405;
+  background-image:
+    radial-gradient(ellipse at 50% -8%,rgba(133,24,42,.16),transparent 54%),
+    linear-gradient(rgba(164,47,63,.022) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(164,47,63,.022) 1px,transparent 1px);
+  background-size:auto,38px 38px,38px 38px;
+}
+.desktop:before{background:radial-gradient(ellipse at 50% 10%,rgba(147,27,45,.055),transparent 62%)}
+.desktop .terminal-main{width:min(1360px,calc(100% - 56px))}
+.desktop .terminal-topbar{border-bottom-color:#332329;background:rgba(7,5,6,.96)}
+.desktop .term-title b{color:#d95464}
+.desktop .term-path,.desktop .term-clock{color:#88777e}
+.desktop .term-bridge{border-color:#493039;background:#0b080a;color:#b19ca3}
+.desktop .term-bridge i{background:#a83b4c;box-shadow:0 0 8px rgba(190,54,73,.38)}
+.desktop .term-bridge.online{border-color:#536044;color:#c5d0b7}
+.desktop .term-heading{border-color:#34252b}
+.desktop .term-overline{color:#c15a69}
+.desktop .term-pathline span{color:#e06a78}
+.desktop .term-heading-meta{color:#8f7c84}
+.desktop .term-panel{border-color:#35272d;background:rgba(8,6,7,.97)}
+.desktop .term-panel-head{border-color:#302329;background:#0c080a;color:#d0bdc3}
+.desktop .term-panel-head span:last-child{color:#927e86}
+.desktop .ascii-stage{
+  height:478px;min-height:370px;
+  background:radial-gradient(ellipse at 50% 52%,rgba(143,27,46,.15),transparent 64%),#050405;
+}
+.desktop .ascii-stage:before{
+  opacity:.13;
+  background-image:linear-gradient(rgba(177,50,67,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(177,50,67,.09) 1px,transparent 1px);
+  background-size:30px 30px;
+}
+.desktop .ascii-stage:after{background:linear-gradient(90deg,transparent,rgba(193,63,81,.34),transparent);box-shadow:0 0 22px rgba(176,42,60,.12)}
+.desktop .ascii-hint{color:#917780}
+.desktop .phone-control-rail{border-color:#33242a;background:linear-gradient(90deg,#090607,#10090c 55%,#090607)}
+.desktop .phone-control-label{color:#9c858d}
+.desktop .phone-control-label i{background:#bd4759;box-shadow:0 0 8px rgba(189,71,89,.48)}
+.desktop .phone-control-label b{color:#e0d0d5}
+.desktop .phone-mode-group{border-color:#3a292f;background:#080607}
+.desktop .phone-control-button,.desktop .phone-tool-button{color:#a9929a}
+.desktop .phone-control-button:hover,.desktop .phone-tool-button:hover{border-color:#70404a;background:#1a0d12;color:#f5e8eb}
+.desktop .phone-control-button[aria-pressed="true"]{border-color:#8a3b4a;background:rgba(130,29,46,.28);color:#f0dfe3}
+.desktop .phone-tool-button.is-on{color:#e1c6cc}
+.desktop .phone-tool-button i{background:#82636b}
+.desktop .phone-tool-button.is-on i{background:#d45d6d;box-shadow:0 0 7px rgba(212,93,109,.38)}
+.desktop .term-device-state{border-color:#302329}
+.desktop .device-state-title{color:#eadde1}
+.desktop .device-state-description{color:#a18d95}
+.desktop .device-badge{border-color:#49343c;color:#b49ca4;background:rgba(24,10,14,.3)}
+.desktop .device-status-code{color:#a48c95}
+.desktop .term-device-actions{border-color:#302329}
+.desktop .term-device-actions small{color:#927d85}
+.desktop .term-apps-intro{border-color:#302329}
+.desktop .term-apps-intro strong{color:#eadde1}
+.desktop .term-apps-intro p{color:#a18d95}
+.desktop .term-mod{border-color:#302329}
+.desktop .term-mod:hover{background:rgba(153,35,54,.09)}
+.desktop .term-mod.selected{background:linear-gradient(90deg,rgba(124,24,42,.24),rgba(14,8,10,.2));box-shadow:inset 2px 0 #c04a5c}
+.desktop .term-mod-index{color:#ba5a69}
+.desktop .term-mod-title{color:#f0e4e7}
+.desktop .term-mod-title small{color:#a78f97}
+.desktop .term-mod-sub{color:#a38e96}
+.desktop .term-mod-build{color:#c27b86}
+.desktop .term-mod-check{border-color:#65434b}
+.desktop .term-mod.selected .term-mod-check{border-color:#c14c5d;background:#852638;color:#fff0f2}
+.desktop .term-install{border-color:#34252b;background:#090607}
+.desktop .term-install-button{border-color:#98404f;background:linear-gradient(100deg,rgba(124,24,42,.48),rgba(35,9,14,.92));color:#f1e3e6}
+.desktop .term-install-button:hover:not(:disabled){border-color:#dc6473;background:linear-gradient(100deg,rgba(157,31,51,.62),rgba(48,9,17,.96))}
+.desktop .term-install-button b{color:#ff8792}
+.desktop .term-manual{border-color:#493139;background:rgba(13,7,9,.65);color:#c8aab2}
+.desktop .term-manual:hover{border-color:#b94a5c;color:#fff0f2}
+.desktop .term-progress{border-color:rgba(142,64,79,.38);background:rgba(8,5,7,.88)}
+.desktop .term-progress-top{color:#d0bdc3}
+.desktop .term-progress-top span:last-child{color:#e07a87}
+.desktop .term-progress-track{background:#351b23}
+.desktop .term-progress-track span{background:linear-gradient(90deg,#812235,#df596a);box-shadow:0 0 9px rgba(201,57,77,.42)}
+.desktop .term-progress-message{color:#a99199}
+.desktop .eye-return-button{
+  display:inline-flex;align-items:center;justify-content:center;min-height:27px;padding:0 10px;
+  border:1px solid rgba(164,67,82,.56);border-radius:4px;background:rgba(47,12,19,.3);
+  color:#cfaab2;font:inherit;font-size:7px;letter-spacing:.1em;white-space:nowrap;cursor:pointer;
+  transition:background .18s,border-color .18s,color .18s;
+}
+.desktop .eye-return-button[hidden]{display:none!important}
+.desktop .eye-return-button:hover{border-color:#d45a6a;background:rgba(119,26,43,.22);color:#fff0f2}
+.desktop .eye-return-armed{display:none}
+.desktop .eye-return-button.is-armed{border-color:#cf5365;background:rgba(130,26,45,.32);color:#ffe6ea}
+.desktop .eye-return-button.is-armed .eye-return-default{display:none}
+.desktop .eye-return-button.is-armed .eye-return-armed{display:inline}
+.desktop .term-console{
+  display:block;margin-top:11px;overflow:hidden;border:1px solid rgba(116,61,74,.34);border-radius:6px;
+  background:rgba(8,5,7,.92);box-shadow:0 9px 24px rgba(0,0,0,.12);
+}
+.desktop .term-console-label{
+  min-height:34px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:0 12px;border:0;background:rgba(35,10,16,.3);color:#c66a77;font-size:8px;letter-spacing:.12em;
+  cursor:pointer;list-style:none;
+}
+.desktop .term-console-label::-webkit-details-marker{display:none}
+.desktop .term-console[open] .term-console-label{border-bottom:1px solid rgba(116,61,74,.28)}
+.desktop .console-disclosure:after{content:"SHOW +";color:#9a7d85;font-size:7px;letter-spacing:.1em}
+.desktop .term-console[open] .console-disclosure:after{content:"HIDE −"}
+.desktop .term-console-output{min-height:0;max-height:116px;overflow:auto;gap:4px;padding:9px 12px;color:#b29da5;font-size:8px;line-height:1.5}
+.desktop .term-console-output .ok{color:#b7c59e}
+.desktop .term-console-output .warn{color:#d6ad7c}
+.desktop .term-console-output .error{color:#e07883}
+.desktop .term-bridge-download{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:12px;padding:13px 15px;
+  border:1px solid rgba(116,61,74,.36);border-radius:7px;
+  background:linear-gradient(105deg,rgba(18,8,12,.96),rgba(8,6,7,.98));box-shadow:0 10px 28px rgba(0,0,0,.13);
+}
+.desktop .term-bridge-title{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:13px;padding:0;border:0}
+.desktop .term-bridge-title strong{color:#eadde1;font-size:9px;font-weight:500;letter-spacing:.11em}
+.desktop .term-bridge-title small{color:#a58e97;font-size:8px;line-height:1.4;letter-spacing:.02em}
+.desktop .term-platforms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.desktop .term-platform{
+  width:100%;min-height:38px;justify-content:space-between;padding:0 12px;
+  border-color:rgba(134,75,87,.42);border-radius:5px;background:rgba(10,6,8,.76);
+  color:#d7c2c9;font-size:8px;letter-spacing:.06em;
+}
+.desktop .term-platform b{color:#e16a79;font-size:8px}
+.desktop .term-platform>span:last-child{color:#aa8c95}
+.desktop .term-platform.active{border-color:#a54858;color:#f6e8eb}
+.desktop .term-platform-note{
+  display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:14px;grid-column:1/-1;
+  margin:0;padding-top:9px;border-top:1px solid rgba(116,61,74,.25);
+  color:#a18c94;font-family:var(--sans);font-size:8px;line-height:1.5;
+}
+.desktop .term-platform-note span{display:block;min-width:0}
+.desktop .term-platform-note b{color:#d1aeb6;font-weight:600;letter-spacing:.04em}
+.desktop .terminal-footer{padding:12px 2px 0;border-top:1px solid rgba(87,55,64,.24);color:#86727a;font-size:7px}
+.desktop .terminal-footer a{color:#c28e99}
+@media(max-width:860px){
+  .desktop .terminal-main{width:min(760px,calc(100% - 32px))}
+  .desktop .term-grid{grid-template-columns:1fr;gap:13px}
+  .desktop .ascii-stage{height:385px;min-height:320px}
+  .desktop .term-platform-note{grid-template-columns:1fr;gap:6px}
+}
+@media(max-width:540px){
+  .desktop .terminal-main{width:calc(100% - 24px);padding:17px 0 24px}
+  .desktop .term-top-right{gap:6px}
+  .desktop .eye-return-button{min-height:26px;padding:0 7px;font-size:6px;letter-spacing:.06em}
+  .desktop .term-bridge{padding:5px 7px;font-size:6px}
+  .desktop .ascii-stage{height:350px;min-height:300px}
+  .desktop .phone-control-rail{padding:9px 8px}
+  .desktop .term-bridge-download{padding:11px}
+  .desktop .term-bridge-title{align-items:flex-start;flex-direction:column;gap:4px}
+  .desktop .term-platforms{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .desktop .term-platform{min-height:36px;padding:0 8px;font-size:7px}
+  .desktop .term-platform-note{font-size:8px}
+  .desktop .terminal-footer{align-items:flex-start;flex-direction:column;gap:6px}
+}
+@media(max-width:380px){
+  .desktop .eye-return-button{font-size:0;padding:0 7px}
+  .desktop .eye-return-default{font-size:6px}
+  .desktop .eye-return-armed{font-size:6px}
+}
+
 </style>
 </head>
 <body>
@@ -845,6 +1005,7 @@ a{color:inherit;text-decoration:none}
       <span class="term-path">/workspace/ios-mods</span>
     </div>
     <div class="term-top-right">
+      <button class="eye-return-button" id="eyeReturnButton" type="button" hidden aria-pressed="false" aria-label="Arm the return-to-eye scroll lock"><span class="eye-return-default">EYE ↑</span><span class="eye-return-armed">CANCEL RETURN</span></button>
       <span class="term-bridge" id="bridgePill"><i></i><span id="bridgeState">BRIDGE / OFFLINE</span></span>
       <span class="term-clock" id="clock">--:--:--</span>
     </div>
@@ -941,23 +1102,26 @@ a{color:inherit;text-decoration:none}
       </section>
     </div>
 
-    <section class="term-console" aria-live="polite">
-      <div class="term-console-label">BRIDGE / OUTPUT</div>
-      <div class="term-console-output" id="consoleOutput">
-        <div><span class="ok">[ OK ]</span> Installer shell initialized.</div>
-        <div><span class="warn">[ WAIT ]</span> Connect B1O Bridge to begin USB device detection.</div>
+    <section class="term-bridge-download" aria-label="Download B1O Bridge desktop app">
+      <div class="term-bridge-title"><strong>03 / B1O BRIDGE</strong><small>Desktop companion · required for USB installation</small></div>
+      <div class="term-platforms" id="platformActions">
+        <a class="term-platform" href="https://github.com/b-1-o/-/releases/download/bridge-v0.2.0/B1O-Bridge-Setup.exe" data-platform="windows"><b>WIN</b><span>WINDOWS</span><span>.EXE ↓</span></a>
+        <a class="term-platform" href="./bridge/install-linux.sh" download="B1O-Bridge-Linux.sh" data-platform="linux"><b>LIN</b><span>LINUX</span><span>.SH ↓</span></a>
+        <a class="term-platform" href="./bridge/install-macos.command" download="B1O-Bridge-macOS.command" data-platform="mac"><b>MAC</b><span>macOS</span><span>.COMMAND ↓</span></a>
+        <div class="term-platform-note">
+          <span><b>WINDOWS</b> Apple Devices or Apple Mobile Device Support is needed for USB pairing.</span>
+          <span><b>FIRST CONNECT</b> Press CONNECT BRIDGE and allow Loopback / Apps on device. Bridge stays in the background after setup.</span>
+        </div>
       </div>
     </section>
 
-    <section class="term-bridge-download" aria-label="Download B1O Bridge desktop app">
-      <div class="term-bridge-title"><strong>03 / B1O BRIDGE</strong><small>LOCAL DESKTOP AGENT<br>REQUIRED FOR USB INSTALL</small></div>
-      <div class="term-platforms" id="platformActions">
-        <a class="term-platform" href="https://github.com/b-1-o/-/releases/download/bridge-v0.2.0/B1O-Bridge-Setup.exe" data-platform="windows"><b>WIN</b> WINDOWS · .EXE ↓</a>
-        <a class="term-platform" href="./bridge/install-linux.sh" download="B1O-Bridge-Linux.sh" data-platform="linux"><b>LIN</b> LINUX · .SH ↓</a>
-        <a class="term-platform" href="./bridge/install-macos.command" download="B1O-Bridge-macOS.command" data-platform="mac"><b>MAC</b> macOS · .COMMAND ↓</a>
-        <div class="term-platform-note"><span><b>WINDOWS:</b> Apple Devices / Apple Mobile Device Support is required for USB pairing. <b>ALL SYSTEMS:</b> first press CONNECT BRIDGE and allow the browser’s Loopback / Apps on device permission. Bridge runs in the background after setup.</span></div>
+    <details class="term-console" aria-label="Bridge output log">
+      <summary class="term-console-label"><span>BRIDGE / OUTPUT</span><span class="console-disclosure" aria-hidden="true"></span></summary>
+      <div class="term-console-output" id="consoleOutput" aria-live="polite">
+        <div><span class="ok">[ OK ]</span> Installer shell initialized.</div>
+        <div><span class="warn">[ WAIT ]</span> Connect B1O Bridge to begin USB device detection.</div>
       </div>
-    </section>
+    </details>
 
     <footer class="terminal-footer">
       <span>© B1O / INSTALLER · <span id="bridgeVersion">BRIDGE 0.2</span></span>
@@ -1974,7 +2138,7 @@ a{color:inherit;text-decoration:none}
   const phoneStage = $('#phoneStage');
   const PHONE_POINTS = (() => {
     const points = [];
-    const W = 0.92, H = 1.90, R = 0.145, D = 0.078;
+    const W = 0.90, H = 1.90, R = 0.135, D = 0.048;
     const insideRounded = (x, y, w, h, r) => {
       const ax=Math.abs(x), ay=Math.abs(y);
       const qx=Math.max(0,ax-(w/2-r)), qy=Math.max(0,ay-(h/2-r));
@@ -2242,7 +2406,7 @@ a{color:inherit;text-decoration:none}
       if(phoneView.autoRotate && !phoneView.vyaw)phoneView.yaw+=0.0009;
     }
     const xAspect=phoneCellH/phoneCellW;
-    const scale=Math.min(rows/2.12,cols/(0.92*1.9*xAspect*1.22))*phoneView.zoom;
+    const scale=Math.min(rows/2.02,cols/(0.90*1.90*xAspect*1.18))*phoneView.zoom;
     const camera=4.1,light={x:-0.43,y:0.54,z:0.72};
     for(const point of PHONE_POINTS){
       const x1=point.x*cy+point.z*sy,z1=-point.x*sy+point.z*cy;
@@ -2269,7 +2433,7 @@ a{color:inherit;text-decoration:none}
     phoneCtx.textBaseline='top';
     for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
       const i=y*cols+x,ch=chars[i];if(ch===' ')continue;
-      phoneCtx.fillStyle=tones[i]===2?'rgba(239,242,241,.98)':tones[i]===1?'rgba(174,184,187,.94)':'rgba(112,124,130,.88)';
+      phoneCtx.fillStyle=tones[i]===2?'rgba(242,225,228,.97)':tones[i]===1?'rgba(194,119,132,.95)':'rgba(130,91,101,.91)';
       phoneCtx.fillText(ch,x*phoneCellW*dpr,y*phoneCellH*dpr);
     }
   }
@@ -2327,38 +2491,102 @@ a{color:inherit;text-decoration:none}
     else log('Waiting for user permission to connect to the local Bridge. Click CONNECT BRIDGE.','warn');
   });
 
-/* One-way entry: the eye remains the opening scene; after entry the installer becomes the page root. */
+/* Scroll lock keeps accidental upward gestures inside the installer.
+   The EYE control deliberately arms the reverse journey. */
 const portal=$("#eyePortal"),core=$("#eyeCore"),bar=$("#eyeProgress"),spacer=document.querySelector(".portal-spacer");
-let target=0,current=0,portalEntered=false;
+const returnButton=$("#eyeReturnButton");
+let target=0,current=0,portalEntered=false,returnArmed=false,touchStartY=0;
 const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const portalThreshold=()=>Math.max(1,spacer.offsetHeight||window.innerHeight);
+function updateReturnButton(){
+  if(!returnButton)return;
+  returnButton.hidden=!portalEntered;
+  returnButton.setAttribute("aria-pressed",String(returnArmed));
+  returnButton.classList.toggle("is-armed",returnArmed);
+}
 function enterWorkspace(){
   if(portalEntered)return;
-  portalEntered=true;target=1;current=1;
+  portalEntered=true;returnArmed=false;target=1;current=1;
   portal.style.opacity="0";portal.style.visibility="hidden";portal.setAttribute("aria-hidden","true");
-  spacer.style.height="0px";spacer.style.minHeight="0px";spacer.style.display="none";
   document.body.classList.add("b1o-entered");
+  window.scrollTo(0,portalThreshold());
+  updateReturnButton();
+}
+function restorePortal(){
+  portalEntered=false;returnArmed=false;target=0;current=0;
+  portal.style.visibility="visible";portal.style.opacity="1";portal.setAttribute("aria-hidden","false");
+  core.style.transform="scale(1)";bar.style.width="0%";
+  document.body.classList.remove("b1o-entered");
+  updateReturnButton();
   window.scrollTo(0,0);
 }
-function updatePortal(){
-  if(portalEntered)return;
-  const threshold=Math.max(1,window.innerHeight*.92);
-  target=Math.max(0,Math.min(1,window.scrollY/threshold));
-  if(window.scrollY>=threshold)enterWorkspace();
+function toggleReturnMode(){
+  if(!portalEntered)return;
+  if(returnArmed){
+    returnArmed=false;target=0;current=0;
+    portal.style.opacity="0";portal.style.visibility="hidden";portal.setAttribute("aria-hidden","true");
+    core.style.transform="scale(1)";bar.style.width="0%";
+    if(window.scrollY<portalThreshold())window.scrollTo(0,portalThreshold());
+  }else{
+    returnArmed=true;target=0;current=0;
+    portal.style.visibility="visible";portal.style.opacity="0";portal.setAttribute("aria-hidden","false");
+    core.style.transform="scale(1)";bar.style.width="0%";
+    if(window.scrollY>portalThreshold())window.scrollTo({top:portalThreshold(),behavior:reduced?"auto":"smooth"});
+  }
+  updateReturnButton();
 }
+function updatePortal(){
+  const threshold=portalThreshold();
+  if(!portalEntered){
+    target=Math.max(0,Math.min(1,window.scrollY/threshold));
+    if(window.scrollY>=threshold)enterWorkspace();
+    return;
+  }
+  if(returnArmed){
+    target=Math.max(0,Math.min(1,(threshold-window.scrollY)/threshold));
+    if(window.scrollY<=0)restorePortal();
+    return;
+  }
+  target=0;
+  if(window.scrollY<threshold)window.scrollTo(0,threshold);
+}
+function blockUnarmedReturn(event){
+  if(portalEntered&&!returnArmed&&window.scrollY<=portalThreshold()+1){
+    event.preventDefault();
+  }
+}
+window.addEventListener("wheel",event=>{
+  if(event.deltaY<0)blockUnarmedReturn(event);
+},{passive:false});
+window.addEventListener("touchstart",event=>{
+  touchStartY=event.touches[0]?.clientY||0;
+},{passive:true});
+window.addEventListener("touchmove",event=>{
+  const nextY=event.touches[0]?.clientY;
+  if(nextY!==undefined&&nextY>touchStartY)blockUnarmedReturn(event);
+  touchStartY=nextY??touchStartY;
+},{passive:false});
+window.addEventListener("keydown",event=>{
+  if(portalEntered&&!returnArmed&&window.scrollY<=portalThreshold()+1&&["ArrowUp","PageUp","Home"].includes(event.key)){
+    event.preventDefault();
+  }
+});
+returnButton?.addEventListener("click",toggleReturnMode);
 function animatePortal(){
-  if(portalEntered)return;
-  current+=(target-current)*(reduced?1:.075);
-  if(Math.abs(target-current)<.001)current=target;
-  const p=Math.max(0,Math.min(1,current)),eased=p*p*(3-2*p);
-  core.style.transform="scale("+(1+eased*13.5)+")";
-  portal.style.opacity=String(1-eased);
-  portal.style.visibility=eased>.997?"hidden":"visible";
-  bar.style.width=(p*100)+"%";
+  if(!portalEntered||returnArmed){
+    current+=(target-current)*(reduced?1:.075);
+    if(Math.abs(target-current)<.001)current=target;
+    const p=Math.max(0,Math.min(1,current)),eased=p*p*(3-2*p);
+    core.style.transform="scale("+(1+eased*13.5)+")";
+    portal.style.opacity=String(portalEntered?eased:1-eased);
+    portal.style.visibility=portalEntered?"visible":(eased>.997?"hidden":"visible");
+    bar.style.width=(p*100)+"%";
+  }
   requestAnimationFrame(animatePortal);
 }
 window.addEventListener("scroll",updatePortal,{passive:true});
 window.addEventListener("resize",updatePortal,{passive:true});
-updatePortal();requestAnimationFrame(animatePortal);
+updateReturnButton();updatePortal();requestAnimationFrame(animatePortal);
 
 })();
 (() => {
