@@ -1511,8 +1511,11 @@ a{color:inherit;text-decoration:none}
     const displayCopy = overrideActive ? (assistant.dataset.overrideText || copy) : copy;
     if (message.textContent !== displayCopy) message.textContent = displayCopy;
     if (changed && !overrideActive) {
-      assistant.dataset.bubbleUntil = String(Date.now() + 7600);
-      assistant.classList.add('bubble-visible');
+      if (window.B1OBuddySay) window.B1OBuddySay(copy, mood, 7600);
+      else {
+        assistant.dataset.bubbleUntil = String(Date.now() + 7600);
+        assistant.classList.add('bubble-visible');
+      }
     }
     assistant.classList.toggle('mood-alert', mood === 'alert');
     assistant.classList.toggle('mood-ready', mood === 'ready');
@@ -2241,6 +2244,7 @@ function enterWorkspace(){
   roamingBuddy?.classList.add("is-visible");
   roamingBuddy?.setAttribute("aria-hidden","false");
   if(roamingBuddy)roamingBuddy.querySelector("#buddyButton")?.removeAttribute("tabindex");
+  window.B1OBuddyActivate?.();
   if(!roamingBuddy?.dataset.firstGreeting){
     roamingBuddy.dataset.firstGreeting="1";
     window.B1OBuddySay?.('Hey. I’ll keep an eye on this install while you work.', 'idle', 6500);
@@ -2512,6 +2516,11 @@ updatePortal();requestAnimationFrame(animatePortal);
     if(moodLabel&&mood!=='idle')moodLabel.textContent=mood==='annoyed'?'B1O / HEY!':'B1O / GUIDE';
   }
   window.B1OBuddySay=showBubble;
+  window.B1OBuddyActivate=()=>{
+    movement='idle';
+    target={x,y};
+    nextRoamAt=now()+random(32000,48000);
+  };
 
   function chaseCursor(duration=2600) {
     if(!cursor.known)return;
@@ -2529,9 +2538,6 @@ updatePortal();requestAnimationFrame(animatePortal);
   function pointerMove(event) {
     cursor.x=event.clientX;cursor.y=event.clientY;
     cursor.known=true;hasSeenPointer=true;lastPointerAt=now();
-    const irisX=clamp((cursor.x-x)/170,-1,1)*7;
-    const irisY=clamp((cursor.y-y)/145,-1,1)*5;
-    irisArt.style.transform='translate(calc(-50% + '+irisX.toFixed(1)+'px),calc(-50% + '+irisY.toFixed(1)+'px))';
     if(movement==='chase'&&now()<chaseUntil){
       const b=bounds(),side=cursor.x>window.innerWidth*.5?-1:1;
       target={x:clamp(cursor.x+side*104,b.minX,b.maxX),y:clamp(cursor.y-60,b.minY,b.maxY)};
@@ -2579,6 +2585,11 @@ updatePortal();requestAnimationFrame(animatePortal);
     lastFrame=timestamp;
 
     if(timestamp>nextBlinkAt)blink();
+    if(cursor.known){
+      const irisX=clamp((cursor.x-x)/170,-1,1)*7;
+      const irisY=clamp((cursor.y-y)/145,-1,1)*5;
+      irisArt.style.transform='translate(calc(-50% + '+irisX.toFixed(1)+'px),calc(-50% + '+irisY.toFixed(1)+'px))';
+    }
     if(root.classList.contains('bubble-visible')&&timestamp>bubbleUntil){
       root.classList.remove('bubble-visible');
     }
