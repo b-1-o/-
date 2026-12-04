@@ -2242,7 +2242,7 @@ a{color:inherit;text-decoration:none}
     const mood = $('#buddyMood');
     if (message) message.textContent = 'Checking B1O Bridge on this computer…';
     if (mood) mood.textContent = 'LOCAL LINK / CHECKING';
-    $('#eyeBuddy')?.classList.add('is-working');
+    $('#roamingBuddy')?.classList.add('is-running');
     pollBridge(true,true);
   });
   $('#deviceRefresh').addEventListener('click',()=>pollBridge(true,true));
