@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
-  <title>B1O Installer</title>
+  <title>B1O // INSTALLER</title>
   <style>
     :root{
       color-scheme:light;
@@ -290,6 +290,13 @@
     }
     @media(prefers-reduced-motion:reduce){
       *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+    }
+
+    .bridge-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+    .bridge-actions .button{white-space:nowrap}
+    @media(max-width:520px){
+      .bridge-actions{display:grid;grid-template-columns:1fr}
+      .bridge-actions .button{width:100%}
     }
   </style>
 </head>
