@@ -298,224 +298,20 @@
       .bridge-actions{display:grid;grid-template-columns:1fr}
       .bridge-actions .button{width:100%}
     }
-  .eye-portal{position:fixed;z-index:100;inset:0;background:#030304;overflow:hidden;transform:translateZ(0);will-change:opacity}
+  
+/* Full-screen Crimson Eye opening */
+.eye-portal{position:fixed;z-index:1000;inset:0;overflow:hidden;background:#030304;transform:translateZ(0);opacity:1;visibility:visible;pointer-events:auto}
 .eye-core{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform}
 #c{position:absolute;inset:0;display:block;width:100%;height:100%}
-.eye-shade{position:absolute;z-index:2;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 17%,rgba(0,0,0,.18) 54%,#030304 100%);mix-blend-mode:multiply}
-.eye-grid{position:absolute;z-index:3;inset:0;pointer-events:none;opacity:.12;background-image:linear-gradient(rgba(166,39,56,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(166,39,56,.12) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at center,#000,transparent 78%)}
-.eye-top,.eye-bottom{position:absolute;z-index:5;left:clamp(18px,4vw,56px);right:clamp(18px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:16px;pointer-events:none}
-.eye-top{top:clamp(18px,4vh,38px)}
-.eye-bottom{bottom:clamp(22px,4vh,44px);justify-content:center;flex-direction:column;gap:12px}
-.eye-brand{display:flex;align-items:center;gap:11px;color:rgba(244,233,236,.8);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
-.eye-seal{width:25px;height:25px;display:grid;place-items:center;border:1px solid rgba(206,57,74,.7);border-radius:50%;color:#ec6571;font-size:9px;box-shadow:0 0 22px rgba(170,24,43,.18)}
-.eye-meta{color:rgba(225,206,212,.55);font-size:9px;letter-spacing:.15em;text-transform:uppercase}
-.eye-message{color:rgba(236,219,224,.6);font-size:9px;letter-spacing:.25em;text-align:center;text-transform:uppercase}
-.eye-enter{display:flex;align-items:center;gap:12px;color:#eee4e7;font-size:10px;letter-spacing:.17em;text-transform:uppercase}
-.eye-enter i{display:block;width:32px;height:1px;background:linear-gradient(90deg,transparent,#ce4958)}
-.eye-enter i:last-child{transform:rotate(180deg)}
-.eye-progress{width:min(250px,64vw);height:1px;background:rgba(239,224,228,.15);overflow:hidden}
-.eye-progress span{display:block;height:100%;width:0;background:#d94b5b;box-shadow:0 0 12px #bc3043}
-.eye-enter-button{position:absolute;z-index:7;right:clamp(18px,4vw,56px);bottom:clamp(22px,4vh,44px);padding:9px 12px;border:1px solid rgba(242,225,231,.18);background:rgba(5,4,5,.5);color:rgba(241,225,230,.62);font-size:9px;letter-spacing:.12em;text-transform:uppercase;pointer-events:auto;cursor:pointer}
-.eye-enter-button:hover{border-color:#c94354;color:#fff}
-.portal-spacer{height:100svh;min-height:540px}
-
-.roaming-buddy{
-  position:fixed;
-  z-index:82;
-  left:50%;top:50%;
-  width:330px;height:290px;
-  opacity:0;visibility:hidden;
-  pointer-events:none;
-  transform:translate(-50%,-50%);
-  transition:opacity .38s ease,visibility .38s ease;
-  filter:drop-shadow(0 14px 18px rgba(0,0,0,.36));
-}
-.roaming-buddy.is-visible{opacity:1;visibility:visible}
-.buddy-hit{
-  position:absolute;inset:0;
-  width:330px;height:270px;
-  padding:0;border:0;outline:0;
-  background:transparent;color:#e4e8e9;
-  cursor:pointer;pointer-events:auto;
-  -webkit-tap-highlight-color:transparent;
-}
-.buddy-hit:focus-visible{outline:1px dashed rgba(255,255,255,.8);outline-offset:3px;border-radius:45%}
-.buddy-shadow{
-  position:absolute;left:50%;bottom:2px;
-  width:116px;height:13px;border-radius:50%;
-  background:rgba(0,0,0,.46);filter:blur(5px);
-  transform:translateX(-50%);
-}
-.buddy-creature{
-  position:absolute;inset:0;
-  transform-origin:center;
-  animation:buddy-idle-float 3.8s ease-in-out infinite;
-}
-.buddy-eye-shell{
-  position:absolute;z-index:3;
-  left:50%;top:43%;
-  width:268px;height:204px;
-  transform:translate(-50%,-50%);
-  overflow:visible;
-  border:0;border-radius:0;background:transparent;
-  box-shadow:none;
-}
-.buddy-eye-art,.buddy-iris-art{
-  position:absolute;left:50%;top:50%;
-  display:block;margin:0;padding:0;
-  overflow:visible;
-  font-family:var(--mono);
-  font-size:9px;
-  font-weight:700;
-  line-height:.91;
-  letter-spacing:-.035em;
-  text-align:center;
-  white-space:pre;
-  user-select:none;
-  pointer-events:none;
-  text-shadow:0 1px 1px rgba(0,0,0,.6);
-}
-.buddy-eye-art{
-  z-index:1;
-  transform:translate(-50%,-50%);
-  color:#d9d8d4;
-}
-.buddy-iris-art{
-  z-index:2;
-  transform:translate(-50%,-50%);
-  transition:transform .16s cubic-bezier(.2,.7,.2,1);
-}
-.eye-contour{color:#351017;text-shadow:0 0 4px rgba(133,23,38,.5)}
-.eye-lid{color:#8a2834}
-.eye-lash{color:#2a1218}
-.eye-sclera{color:#c7cfcb}
-.eye-sclera-light{color:#f0eee5}
-.eye-sclera-shade{color:#78858a}
-.eye-vein{color:#7d3540}
-.eye-vein-dark{color:#57202b}
-.eye-iris-edge{color:#24080f}
-.eye-iris-dark{color:#5f101f}
-.eye-iris-red{color:#a92339}
-.eye-iris-light{color:#db4b5a}
-.eye-iris-fibre{color:#ef7a7f}
-.eye-pupil{color:#08090d;text-shadow:0 0 3px #000}
-.eye-pupil-glint{color:#fff;text-shadow:0 0 5px #fff}
-.buddy-eyelid{
-  position:absolute;z-index:4;left:0;right:0;top:0;height:0;
-  background:linear-gradient(180deg,#1b0a0f 0%,#671b2a 64%,#241017 100%);
-  border-bottom:2px solid #a43b46;
-  transform-origin:top;
-  pointer-events:none;
-}
-.roaming-buddy.is-blinking .buddy-eyelid{animation:buddy-detailed-blink .24s steps(4,end)}
-.buddy-eye-glint{
-  position:absolute;z-index:5;top:27%;left:35%;
-  color:#fff6e8;font:13px var(--mono);
-  text-shadow:0 0 7px #fff,0 0 14px rgba(255,255,255,.5);
-  pointer-events:none;
-}
-.buddy-limb-art{
-  margin:0;padding:0;
-  font-family:var(--mono);
-  font-size:12px;
-  font-weight:700;
-  line-height:.91;
-  letter-spacing:-.045em;
-  white-space:pre;
-  color:#c6bfc0;
-  text-shadow:0 1px 0 #1c0b10,0 0 5px rgba(179,50,65,.16);
-}
-.buddy-arm{
-  position:absolute;z-index:2;top:94px;
-  width:124px;height:90px;
-  transform-origin:88% 22%;
-}
-.buddy-arm-left{left:-2px;transform:rotate(-4deg)}
-.buddy-arm-right{right:-2px;transform:scaleX(-1) rotate(-4deg)}
-.buddy-arm .buddy-limb-art{position:absolute;left:0;top:0}
-.buddy-leg{
-  position:absolute;z-index:4;bottom:7px;
-  width:68px;height:83px;
-  transform-origin:50% 10%;
-}
-.buddy-leg-left{left:99px;transform:rotate(4deg)}
-.buddy-leg-right{right:99px;transform:scaleX(-1) rotate(4deg)}
-.buddy-leg .buddy-limb-art{position:absolute;left:0;top:0}
-.buddy-dust{
-  position:absolute;left:50%;bottom:0;
-  color:#a6afb1;font:12px var(--mono);
-  letter-spacing:5px;opacity:0;
-  transform:translateX(-50%);
-}
-.buddy-bubble{
-  position:absolute;z-index:8;
-  left:50%;top:-116px;
-  width:min(260px,calc(100vw - 30px));
-  min-height:55px;
-  display:flex;flex-direction:column;justify-content:center;gap:4px;
-  padding:10px 13px 11px;
-  border:1.5px solid #17191b;
-  border-radius:13px 13px 13px 5px;
-  background:#f4f3ed;color:#171719;
-  box-shadow:0 5px 0 rgba(0,0,0,.2),0 12px 27px rgba(0,0,0,.22);
-  opacity:0;visibility:hidden;
-  transform:translate(-50%,6px);
-  transition:opacity .2s ease,transform .2s ease,visibility .2s;
-  pointer-events:none;
-}
-.roaming-buddy.bubble-visible .buddy-bubble{opacity:1;visibility:visible;transform:translate(-50%,0)}
-.buddy-bubble:before{
-  content:"";position:absolute;left:27px;bottom:-8px;
-  width:13px;height:13px;background:#f4f3ed;
-  border-right:1.5px solid #17191b;border-bottom:1.5px solid #17191b;
-  transform:rotate(45deg);
-}
-.buddy-bubble-tail{display:none}
-.buddy-kicker{
-  color:#812536;font:700 7px var(--mono);
-  letter-spacing:.13em;line-height:1;
-}
-.buddy-message{
-  color:#191a1c;font:560 11px/1.38 var(--sans);
-}
-.roaming-buddy.bubble-left .buddy-bubble{left:auto;right:calc(50% - 55px);transform:translateY(6px)}
-.roaming-buddy.bubble-left.bubble-visible .buddy-bubble{transform:translateY(0)}
-.roaming-buddy.bubble-left .buddy-bubble:before{left:auto;right:22px}
-.roaming-buddy.bubble-right .buddy-bubble{left:calc(50% - 55px);right:auto;transform:translateY(6px)}
-.roaming-buddy.bubble-right.bubble-visible .buddy-bubble{transform:translateY(0)}
-.roaming-buddy.bubble-right .buddy-bubble:before{left:22px;right:auto}
-.roaming-buddy.bubble-below .buddy-bubble{top:270px;bottom:auto}
-.roaming-buddy.bubble-below .buddy-bubble:before{top:-8px;bottom:auto;transform:rotate(225deg)}
-.roaming-buddy.is-running .buddy-leg-left{animation:buddy-leg-run .26s steps(2,end) infinite alternate}
-.roaming-buddy.is-running .buddy-leg-right{animation:buddy-leg-run .26s steps(2,end) infinite alternate-reverse}
-.roaming-buddy.is-running .buddy-arm-left{animation:buddy-arm-run .3s steps(2,end) infinite alternate}
-.roaming-buddy.is-running .buddy-arm-right{animation:buddy-arm-run .3s steps(2,end) infinite alternate-reverse}
-.roaming-buddy.is-running .buddy-dust{opacity:.8;animation:buddy-dust .5s steps(2,end) infinite}
-.roaming-buddy.is-hovered .buddy-eye-shell{filter:brightness(1.12)}
-.roaming-buddy.is-poked .buddy-eye-shell{animation:buddy-poke .42s cubic-bezier(.2,.8,.3,1)}
-.roaming-buddy.mood-alert .buddy-eye-shell{filter:drop-shadow(0 0 9px rgba(190,35,53,.34))}
-.roaming-buddy.mood-ready .buddy-eye-glint{color:#fff5b9}
-.roaming-buddy.is-annoyed .buddy-arm-left,.roaming-buddy.is-annoyed .buddy-arm-right{animation:buddy-arm-annoyed .34s steps(2,end) infinite alternate}
-.roaming-buddy.face-left .buddy-creature{transform:scaleX(-1)}
-@keyframes buddy-idle-float{0%,100%{translate:0 0}50%{translate:0 -3px}}
-@keyframes buddy-detailed-blink{0%{height:0}42%,66%{height:100%}100%{height:0}}
-@keyframes buddy-arm-run{from{rotate:-22deg}to{rotate:24deg}}
-@keyframes buddy-leg-run{from{rotate:-28deg}to{rotate:32deg}}
-@keyframes buddy-arm-annoyed{from{rotate:-15deg}to{rotate:20deg}}
-@keyframes buddy-dust{0%{opacity:.1;translate:-8px 0}100%{opacity:.85;translate:8px -5px}}
-@keyframes buddy-poke{0%{scale:1}22%{scale:1.12 .82;rotate:-5deg}60%{scale:.92 1.08;rotate:4deg}100%{scale:1;rotate:0}}
-@media(max-width:600px){
-  .roaming-buddy{scale:.76}
-  .buddy-bubble{width:min(236px,calc(100vw - 20px));padding:8px 10px}
-  .buddy-message{font-size:10px}
-}
-@media(prefers-reduced-motion:reduce){
-  .roaming-buddy,.buddy-hit,.buddy-bubble{transition:none}
-  .buddy-creature{animation:none}
-  .buddy-arm,.buddy-leg,.buddy-dust{animation:none!important}
-  .roaming-buddy.is-poked .buddy-eye-shell{animation:none}
-}
-
+.eye-shade{position:absolute;z-index:2;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 16%,rgba(0,0,0,.2) 58%,#030304 100%)}
+.eye-grid{position:absolute;z-index:3;inset:0;pointer-events:none;opacity:.1;background-image:linear-gradient(rgba(166,39,56,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(166,39,56,.12) 1px,transparent 1px);background-size:84px 84px;mask-image:radial-gradient(ellipse at center,#000,transparent 78%)}
+.eye-enter-button{position:absolute;z-index:5;left:50%;bottom:clamp(24px,5vh,48px);display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:124px;min-height:44px;padding:0 18px;transform:translateX(-50%);border:1px solid rgba(239,218,224,.24);border-radius:999px;background:rgba(12,10,12,.72);backdrop-filter:blur(16px);color:#f4e9ec;font:600 12px/1 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.025em;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.eye-enter-button svg{width:16px;height:16px;color:#d75a6b}
+.eye-enter-button:hover{background:rgba(80,20,32,.65);border-color:rgba(215,90,107,.7)}
+.eye-enter-button:active{transform:translateX(-50%) translateY(1px)}
+.eye-enter-button:focus-visible{outline:2px solid #df6a7a;outline-offset:4px}
+.eye-portal.is-leaving{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .68s ease,visibility 0s .72s}
+@media(prefers-reduced-motion:reduce){.eye-portal.is-leaving,.eye-enter-button{transition:none}}
 
 /* B1O dark theme — one consistent palette, no light surfaces. */
 :root{
@@ -613,18 +409,6 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid rgb
 .eyebrow-mark{background:var(--brand)}
 .local-label svg,.intro-note svg{color:var(--success)}
 .site-footer{border-top-color:var(--line)}
-/* The companion is a dark pixel speech UI as well. */
-.buddy-eye-art,.buddy-iris-art,.buddy-limb-art{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
-.buddy-bubble{
-  background:#171b21;border:1.5px solid #535d69;color:#eef0f4;
-  box-shadow:0 5px 0 rgba(0,0,0,.28),0 12px 27px rgba(0,0,0,.45)
-}
-.buddy-bubble:before{background:#171b21;border-right-color:#535d69;border-bottom-color:#535d69}
-.buddy-kicker{color:#dc8291}
-.buddy-message{color:#e8ebf0;font-family:var(--font)}
-.buddy-limb-art{color:#c7cbd0;text-shadow:0 1px 0 #08090c,0 0 7px rgba(179,50,65,.28)}
-.buddy-shadow{background:rgba(0,0,0,.6)}
-.roaming-buddy{z-index:90}
 .eye-portal{transition:opacity .65s ease,visibility 0s linear;cursor:default}
 .eye-core{transition:transform .8s cubic-bezier(.18,.72,.2,1)}
 .eye-portal.is-leaving{opacity:0!important;visibility:hidden!important;pointer-events:none;transition:opacity .65s ease,visibility 0s .65s}
@@ -641,39 +425,44 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid rgb
 @media(prefers-reduced-motion:reduce){
   .eye-portal,.eye-core{transition:none!important}
 }
+
+/* Focused, compact application layout */
+html,body{overflow-x:hidden;overflow-y:auto}
+body{min-height:100vh}
+.header-inner{justify-content:space-between}
+.brand-lockup{width:36px;min-width:36px}
+.brand-mark{width:36px;height:36px;border-radius:12px}
+.header-right{margin-left:auto}
+.page-intro{align-items:flex-end;margin-bottom:24px}
+.page-intro p{max-width:520px}
+.device-illustration svg rect:nth-of-type(5){fill:#222832}
+.device-illustration svg rect:nth-of-type(6),.device-illustration svg rect:nth-of-type(7),.device-illustration svg rect:nth-of-type(8){fill:#3b4552}
+.device-illustration svg path{stroke:#bb5264}
+@media(max-width:720px){.page-shell{width:min(var(--content),calc(100% - 28px));padding-top:28px}.header-inner{width:calc(100% - 28px)}.flow-card{padding:13px}.flow-list{gap:7px}.flow-copy span{display:none}}
 </style>
 </head>
 <body>
   
-  <div class="eye-portal" id="eyePortal" aria-label="Crimson Eye intro">
+  
+  <div class="eye-portal" id="eyePortal" aria-label="Crimson Eye">
     <div class="eye-core" id="eyeCore"><canvas id="c" aria-hidden="true"></canvas></div>
     <div class="eye-shade" aria-hidden="true"></div>
     <div class="eye-grid" aria-hidden="true"></div>
-    <div class="eye-top">
-      <div class="eye-brand"><span class="eye-seal">B</span><span>B1O / LOCAL INSTALLER</span></div>
-      <span class="eye-meta">USB DEPLOYMENT · NO CLOUD</span>
-    </div>
-    <div class="eye-bottom">
-      <span class="eye-message">CRIMSON EYE / SYSTEM INITIALIZED</span>
-      <div class="eye-progress" aria-hidden="true"><span id="eyeProgress"></span></div>
-      <span class="eye-enter"><i></i> SCROLL TO ENTER <i></i></span>
-    </div>
-    <button class="eye-enter-button" id="eyeEnter" type="button">ENTER INSTALLER ↗</button>
+    <button class="eye-enter-button" id="eyeEnter" type="button">
+      Enter
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+    </button>
   </div>
-  <div class="portal-spacer" aria-hidden="true"></div>
+
+
 
   <a class="skip-link" href="#main">Skip to installer</a>
   <header class="site-header">
     <div class="header-inner">
       <a class="brand-lockup" href="#" aria-label="B1O Installer home">
         <span class="brand-mark" aria-hidden="true">B</span>
-        <span class="brand-name"><strong>B1O Installer</strong><span>iOS applications</span></span>
       </a>
       <div class="header-right">
-        <span class="local-label">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
-          Local installation
-        </span>
         <span class="bridge-pill" id="bridgePill"><i></i><span id="bridgeState">Bridge offline</span></span>
       </div>
     </div>
@@ -682,13 +471,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid rgb
   <main class="page-shell" id="main">
     <section class="page-intro" aria-labelledby="pageTitle">
       <div>
-        <div class="eyebrow"><span class="eyebrow-mark"></span> B1O · INSTALLER</div>
         <h1 id="pageTitle">Install on your iPhone</h1>
-        <p>Connect your iPhone, choose Rubygram or Biogram, and install the latest build. Everything runs through the B1O Bridge on this computer.</p>
-      </div>
-      <div class="intro-note">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
-        No account · No cloud upload
+        <p>Choose an app and install it on your connected iPhone.</p>
       </div>
     </section>
 
@@ -723,7 +507,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid rgb
               </span>
               <div><h2 id="connectionTitle">Device connection</h2><p>First connect the desktop Bridge, then plug in your iPhone.</p></div>
             </div>
-            <span class="step-label">01–02</span>
+            
           </div>
           <div class="connection-content">
             <div class="bridge-row">
@@ -734,7 +518,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid rgb
                 <div>
                   <h3 id="bridgeTitle">Connect B1O Bridge</h3>
                   <p id="bridgeDescription">Open B1O Bridge on this computer, then select Connect Bridge and allow the browser’s local-device permission.</p>
-                  <div class="bridge-meta" id="bridgeMeta"><span>Local connection</span><span class="meta-dot"></span><span>127.0.0.1:38172</span></div>
+                  <span class="sr-only" id="bridgeMeta">Local Bridge</span>
                 </div>
               </div>
               <div class="bridge-actions">
@@ -787,7 +571,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid rgb
               </span>
               <div>
                 <h2 id="bridgeDownloadTitle">Need B1O Bridge?</h2>
-                <p>Install the small desktop companion once. It detects your iPhone over USB and handles the IPA installation locally.</p>
+                <p>Install the desktop companion once to connect your iPhone and install apps.</p>
               </div>
             </div>
           </div>
@@ -824,7 +608,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid rgb
               </span>
               <div><h2 id="appsTitle">Choose your app</h2><p>Select the build you want to install.</p></div>
             </div>
-            <span class="step-label">03</span>
+            
           </div>
           <div class="apps-content">
             <p class="apps-helper">Both apps use the latest public release from GitHub.</p>
@@ -896,52 +680,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid rgb
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Inert legacy markers kept for the repository's deployment contract; no eye or ASCII renderer is mounted. -->
-  
-  <div class="roaming-buddy" id="roamingBuddy" aria-hidden="true">
-    <div class="buddy-bubble" id="buddyBubble" role="status" aria-live="polite">
-      <span class="buddy-kicker" id="buddyMood">B1O / FIELD GUIDE</span>
-      <span class="buddy-message" id="buddyMessage">Need a hand? I’m watching the USB link.</span>
-      <span class="buddy-bubble-tail" aria-hidden="true"></span>
-    </div>
-    <button class="buddy-hit" id="buddyButton" type="button" tabindex="-1" aria-label="Interact with the B1O eye assistant">
-      <span class="buddy-shadow" aria-hidden="true"></span>
-      <span class="buddy-creature" aria-hidden="true">
-        <span class="buddy-arm buddy-arm-left"><pre class="buddy-limb-art">      ╭━━╮
-  ╭━━━╯▓▓╰╮
-╭━╯  ░░  ◉╯
-╰╮   ╭━━╯
- ╰┳┳┳╯
-  ╰┻╯</pre></span>
-        <span class="buddy-arm buddy-arm-right"><pre class="buddy-limb-art">      ╭━━╮
-  ╭━━━╯▓▓╰╮
-╭━╯  ░░  ◉╯
-╰╮   ╭━━╯
- ╰┳┳┳╯
-  ╰┻╯</pre></span>
-        <span class="buddy-eye-shell">
-          <pre id="buddyEyeBase" class="buddy-eye-art"></pre>
-          <pre id="buddyIris" class="buddy-iris-art"></pre>
-          <span class="buddy-eyelid" aria-hidden="true"></span>
-          <span class="buddy-eye-glint" aria-hidden="true">✦</span>
-        </span>
-        <span class="buddy-leg buddy-leg-left"><pre class="buddy-limb-art"> ▓▓
-╱▓▓╲
-╱ ◉ ╲
-╰┓  ╰┓
- ╰━━▰╯</pre></span>
-        <span class="buddy-leg buddy-leg-right"><pre class="buddy-limb-art"> ▓▓
-╱▓▓╲
-╱ ◉ ╲
-╰┓  ╰┓
- ╰━━▰╯</pre></span>
-        <span class="buddy-dust" aria-hidden="true">·  .  ·</span>
-      </span>
-    </button>
-  </div>
-
   <template id="legacy-renderer-compat">
-    <div id="eyePortal"><div id="eyeCore"></div></div>
     <canvas id="phoneAscii"></canvas>
   </template>
   <!-- The retired renderer's embedded image marker is intentionally not loaded: data:image/jpeg;base64, -->
@@ -2142,429 +1881,44 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid rgb
     });
   })();
   
-  // The roaming pixel eye uses the original eye-creature behavior from the previous build.
-  (() => {
-const root = document.getElementById('roamingBuddy');
-  const hit = document.getElementById('buddyButton');
-  const bubble = document.getElementById('buddyBubble');
-  const message = document.getElementById('buddyMessage');
-  const moodLabel = document.getElementById('buddyMood');
-  const baseArt = document.getElementById('buddyEyeBase');
-  const irisArt = document.getElementById('buddyIris');
-  if (!root || !hit || !bubble || !message || !baseArt || !irisArt) return;
-
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
-  const random = (min, max) => min + Math.random() * (max - min);
-  const now = () => performance.now();
-
-  function makeGrid(width, height) {
-    return Array.from({length:height}, () => Array.from({length:width}, () => ({ch:' ', cls:''})));
-  }
-  function put(grid, x, y, ch, cls) {
-    x = Math.round(x); y = Math.round(y);
-    if (y < 0 || y >= grid.length || x < 0 || x >= grid[0].length) return;
-    grid[y][x] = {ch, cls};
-  }
-  function gridHTML(grid) {
-    return grid.map(row => row.map(cell => {
-      if (!cell.ch || cell.ch === ' ') return ' ';
-      return '<span class="' + cell.cls + '">' + cell.ch + '</span>';
-    }).join('')).join('\n');
-  }
-
-  // Dense spherical sclera with a broken, fleshy rim, uneven lid contour and fine veins.
-  function renderEyeBase() {
-    const width=47,height=23,cx=23,cy=11,rx=21.2,ry=9.6;
-    const grid=makeGrid(width,height);
-    const ramp=' .,:;irsXA253hMHGS#9B%$@';
-    for(let y=0;y<height;y++)for(let x=0;x<width;x++){
-      const dx=(x-cx)/rx,dy=(y-cy)/ry;
-      const angle=Math.atan2(dy,dx);
-      const wobble=1+0.018*Math.sin(angle*7.0)+0.012*Math.sin(angle*13.0);
-      const radius=Math.sqrt(dx*dx+dy*dy);
-      if(radius>wobble)continue;
-      if(radius>.925){
-        const upper=y<cy;
-        const ch=upper?(x%4===0?'╱':x%3===0?'━':'═'):(x%4===0?'╲':x%3===0?'━':'─');
-        put(grid,x,y,ch,upper?'eye-contour':'eye-lid');
-        continue;
-      }
-      const light=clamp(.78-.22*Math.abs(dx)-.25*Math.abs(dy)+.15*(-dx-dy),.12,.98);
-      const index=Math.round(light*(ramp.length-1));
-      const ch=ramp[index];
-      const cls=light>.72?'eye-sclera-light':light<.36?'eye-sclera-shade':'eye-sclera';
-      put(grid,x,y,ch,cls);
-    }
-
-    // Branching red capillaries stop before the iris, so the eyeball reads as an organic eye.
-    const veins=[
-      [-2.78,[-1,0,1]],[-2.26,[1,0,-1]],[-1.78,[-1,0,1]],[-1.28,[1,0,-1]],
-      [-.92,[-1,0,1]],[.38,[1,0,-1]],[.82,[-1,0,1]],[1.28,[1,0,-1]],
-      [1.76,[-1,0,1]],[2.22,[1,0,-1]],[2.72,[-1,0,1]]
-    ];
-    for(let i=0;i<veins.length;i++){
-      const [a,pattern]=veins[i];
-      const sx=cx+Math.cos(a)*rx*.94, sy=cy+Math.sin(a)*ry*.94;
-      const ex=cx+Math.cos(a)*8.1, ey=cy+Math.sin(a)*4.3;
-      const steps=11;
-      for(let n=0;n<steps;n++){
-        const t=n/(steps-1),curve=Math.sin(t*Math.PI)*(i%2?1:-1)*1.15;
-        const px=sx+(ex-sx)*t, py=sy+(ey-sy)*t+curve;
-        const glyph=pattern[(n+i)%pattern.length]===1?'╱':pattern[(n+i)%pattern.length]===-1?'╲':(n%3?'·':':');
-        if(Math.hypot((px-cx)/8.0,(py-cy)/4.4)>1.06)put(grid,px,py,glyph,'eye-vein');
-        if(n===4||n===7){
-          put(grid,px+(i%2?1:-1),py+(i%3?1:-1),'·','eye-vein-dark');
-        }
-      }
-    }
-
-    // Individually drawn lashes and the heavy upper lid create a recognizable silhouette.
-    for(let x=5;x<43;x+=3){
-      const dx=(x-cx)/rx;
-      const half=ry*Math.sqrt(Math.max(0,1-dx*dx));
-      const y=Math.round(cy-half);
-      if(x%2===0)put(grid,x,y-1,x%4===0?'╱':'╲','eye-lash');
-      if(x%4===1)put(grid,x+1,y-2,'·','eye-vein-dark');
-    }
-    put(grid,4,10,'╲','eye-contour');put(grid,5,8,'╲','eye-contour');
-    put(grid,42,10,'╱','eye-contour');put(grid,41,8,'╱','eye-contour');
-    baseArt.innerHTML=gridHTML(grid);
-  }
-
-  // Radial crimson iris, concentric limbal rings, dozens of ASCII fibre strokes and a deep pupil.
-  function renderEyeIris() {
-    const width=25,height=17,cx=12,cy=8,rx=11.4,ry=7.7;
-    const grid=makeGrid(width,height);
-    for(let y=0;y<height;y++)for(let x=0;x<width;x++){
-      const dx=(x-cx)/rx,dy=(y-cy)/ry;
-      const r=Math.sqrt(dx*dx+dy*dy),a=Math.atan2(dy,dx);
-      if(r>1)continue;
-      if(r>.88){
-        put(grid,x,y,(x+y)%2?'@':'%','eye-iris-edge');
-      }else if(r>.70){
-        const fibre=Math.sin(a*27+r*8);
-        put(grid,x,y,fibre>.15?'#':fibre<-.45?'+':'*','eye-iris-dark');
-      }else if(r>.49){
-        const fibre=Math.sin(a*31+Math.cos(a*7)*2.1);
-        const ch=fibre>.45?'╱':fibre<-.45?'╲':(x+y)%3?'|':':';
-        put(grid,x,y,ch,fibre>.35?'eye-iris-light':'eye-iris-red');
-      }else if(r>.34){
-        put(grid,x,y,(x+y)%2?'x':'+','eye-pupil');
-      }else{
-        put(grid,x,y,(x+y)%3?'@':'0','eye-pupil');
-      }
-    }
-    // Two hard white glints make the cornea read as wet glass, not a flat red disk.
-    put(grid,7,4,'*','eye-pupil-glint');
-    put(grid,8,4,'.','eye-pupil-glint');
-    put(grid,9,5,'·','eye-pupil-glint');
-    put(grid,16,11,'.','eye-iris-light');
-    irisArt.innerHTML=gridHTML(grid);
-  }
-
-  renderEyeBase();
-  renderEyeIris();
-
-  let x = window.innerWidth > 560 ? window.innerWidth - 178 : window.innerWidth * .5;
-  let y = Math.max(218, window.innerHeight - 190);
-  let target = {x,y};
-  let cursor = {x:window.innerWidth*.5,y:window.innerHeight*.5,known:false};
-  let lastPointerAt = now();
-  let lastChaseAt = now();
-  let nextRoamAt = now()+random(32000,48000);
-  let chaseUntil = 0;
-  let lastFrame = 0;
-  let nextBlinkAt = now()+random(4300,7900);
-  let bubbleUntil = 0;
-  let pokeCount = 0;
-  let lastPokeAt = 0;
-  let hovered = false;
-  let hasSeenPointer = false;
-  let movement = 'idle';
-
-  function bounds() {
-    const halfX=Math.min(166,window.innerWidth*.5);
-    return {
-      minX:halfX,maxX:Math.max(halfX,window.innerWidth-halfX),
-      minY:Math.min(178,Math.max(145,window.innerHeight*.3)),
-      maxY:Math.max(178,window.innerHeight-155)
-    };
-  }
-  function pointOnScreen() {
-    const b=bounds();
-    const routes=[[.16,.32],[.82,.3],[.78,.73],[.18,.7],[.5,.27],[.5,.76],[.32,.49],[.69,.53]];
-    const [px,py]=routes[(Math.random()*routes.length)|0];
-    return {
-      x:clamp(window.innerWidth*px+random(-22,22),b.minX,b.maxX),
-      y:clamp(window.innerHeight*py+random(-18,18),b.minY,b.maxY)
-    };
-  }
-  function position() {
-    root.style.left=x+'px';root.style.top=y+'px';
-    root.classList.toggle('bubble-left',x>window.innerWidth-190);
-    root.classList.toggle('bubble-right',x<190);
-    root.classList.toggle('bubble-below',y<175);
-  }
-  function showBubble(text,mood='idle',duration=4800) {
-    message.textContent=text;
-    root.dataset.overrideText=text;
-    root.dataset.overrideUntil=String(Date.now()+duration);
-    bubbleUntil=now()+duration;
-    root.classList.add('bubble-visible');
-    root.classList.toggle('mood-alert',mood==='alert'||mood==='annoyed');
-    root.classList.toggle('mood-ready',mood==='ready');
-    root.classList.toggle('mood-working',mood==='working');
-    root.classList.toggle('is-annoyed',mood==='annoyed');
-    if(moodLabel&&mood!=='idle')moodLabel.textContent=mood==='annoyed'?'B1O / HEY!':'B1O / GUIDE';
-  }
-  window.B1OBuddySay=showBubble;
-  window.B1OBuddyActivate=()=>{
-    movement='idle';
-    target={x,y};
-    nextRoamAt=now()+random(32000,48000);
-  };
-
-  function chaseCursor(duration=2600) {
-    if(!cursor.known)return;
-    const b=bounds();
-    const side=cursor.x>window.innerWidth*.5?-1:1;
-    target={
-      x:clamp(cursor.x+side*104,b.minX,b.maxX),
-      y:clamp(cursor.y+random(-78,-42),b.minY,b.maxY)
-    };
-    chaseUntil=now()+duration;
-    lastChaseAt=now();
-    movement='chase';
-    root.classList.add('is-chasing');
-  }
-  function pointerMove(event) {
-    cursor.x=event.clientX;cursor.y=event.clientY;
-    cursor.known=true;hasSeenPointer=true;lastPointerAt=now();
-    if(movement==='chase'&&now()<chaseUntil){
-      const b=bounds(),side=cursor.x>window.innerWidth*.5?-1:1;
-      target={x:clamp(cursor.x+side*104,b.minX,b.maxX),y:clamp(cursor.y-60,b.minY,b.maxY)};
-      chaseUntil=Math.min(chaseUntil+180,now()+950);
-    }
-  }
-  window.addEventListener('pointermove',pointerMove,{passive:true});
-
-  hit.addEventListener('pointerenter',()=>{
-    hovered=true;root.classList.add('is-hovered');
-    movement='idle';target={x,y};
-    if(root.classList.contains('is-visible'))showBubble('You found me. Try not to poke the eye.', 'idle',2600);
-  });
-  hit.addEventListener('pointerleave',()=>{
-    hovered=false;root.classList.remove('is-hovered');
-    nextRoamAt=Math.max(nextRoamAt,now()+12000);
-  });
-  hit.addEventListener('click',()=>{
-    const t=now();pokeCount=t-lastPokeAt<6500?pokeCount+1:1;lastPokeAt=t;
-    root.classList.remove('is-poked');void hit.offsetWidth;root.classList.add('is-poked');
-    if(pokeCount===1)showBubble('Ow. That is my eye, you know.', 'annoyed',3600);
-    else if(pokeCount===2)showBubble('Seriously? I’m trying to help here.', 'annoyed',4200);
-    else{
-      showBubble('That’s it. Catch me if you can!', 'annoyed',4700);
-      chaseCursor(3200);
-    }
-  });
-
-  function blink() {
-    root.classList.remove('is-blinking');void hit.offsetWidth;root.classList.add('is-blinking');
-    window.setTimeout(()=>root.classList.remove('is-blinking'),280);
-    nextBlinkAt=now()+random(4600,9200);
-  }
-  function beginRoam() {
-    target=pointOnScreen();
-    movement='roam';
-    nextRoamAt=Infinity;
-  }
-
-  function frame(timestamp) {
-    requestAnimationFrame(frame);
-    if(!root.classList.contains('is-visible')||document.hidden){lastFrame=timestamp;return;}
-    if(timestamp-lastFrame<32)return;
-    const dt=Math.min(.05,Math.max(.001,(timestamp-(lastFrame||timestamp))/1000));
-    lastFrame=timestamp;
-
-    if(timestamp>nextBlinkAt)blink();
-    if(cursor.known){
-      const irisX=clamp((cursor.x-x)/170,-1,1)*7;
-      const irisY=clamp((cursor.y-y)/145,-1,1)*5;
-      irisArt.style.transform='translate(calc(-50% + '+irisX.toFixed(1)+'px),calc(-50% + '+irisY.toFixed(1)+'px))';
-    }
-    if(root.classList.contains('bubble-visible')&&timestamp>bubbleUntil){
-      root.classList.remove('bubble-visible');
-    }
-    if(movement==='idle'&&!hovered&&timestamp>nextRoamAt)beginRoam();
-
-    // Only approach the pointer after a long quiet spell, and never more than once per 45s.
-    if(movement==='idle'&&!hovered&&hasSeenPointer&&timestamp-lastPointerAt>14500&&
-       timestamp-lastChaseAt>45000&&Math.random()<.025){
-      showBubble('You’ve gone quiet. Need me to check something?', 'idle',4200);
-      chaseCursor(2500);
-    }
-
-    const dx=target.x-x,dy=target.y-y,distance=Math.hypot(dx,dy);
-    const speed=movement==='chase'?205:138;
-    if(distance>1){
-      const step=Math.min(1,speed*dt/distance);
-      x+=dx*step;y+=dy*step;
-    }
-    if(distance<=15&&movement!=='idle'){
-      movement='idle';
-      root.classList.remove('is-chasing');
-      if(chaseUntil>0&&timestamp<chaseUntil){
-        chaseUntil=0;
-        nextRoamAt=timestamp+random(28000,44000);
-      }else{
-        nextRoamAt=timestamp+random(30000,52000);
-      }
-    }
-    root.classList.toggle('is-running',movement!=='idle'&&distance>13);
-    root.classList.toggle('is-chasing',movement==='chase');
-    if(Math.abs(dx)>2)root.classList.toggle('face-left',dx<0);
-    position();
-  }
-
-  position();
-  window.addEventListener('resize',()=>{
-    const b=bounds();x=clamp(x,b.minX,b.maxX);y=clamp(y,b.minY,b.maxY);
-    if(movement==='idle')target={x,y};else target=pointOnScreen();
-    position();
-  },{passive:true});
-  requestAnimationFrame(frame);
-})();
-
-  // Keep the creature's guidance in sync with the actual Bridge / iPhone / install state.
-  (() => {
-    const bridge = document.getElementById('bridgePill');
-    const bridgeText = document.getElementById('bridgeState');
-    const device = document.getElementById('deviceTitle');
-    const description = document.getElementById('deviceDescription');
-    const progress = document.getElementById('progressArea');
-    const progressMessage = document.getElementById('progressMessage');
-    let lastKey = '';
-    let scheduled = false;
-    const sync = () => {
-      scheduled = false;
-      const bridgeState = (bridgeText?.textContent || 'Bridge offline').trim();
-      const deviceState = (device?.textContent || 'Waiting for Bridge').trim();
-      const detail = (description?.textContent || '').trim();
-      const installing = !!progress && !progress.hidden;
-      const progressCopy = (progressMessage?.textContent || '').trim();
-      let mood = 'idle';
-      let message = 'Start B1O Bridge on this computer. I’ll keep an eye on the local USB connection.';
-      if (installing) {
-        mood = 'working';
-        message = progressCopy || 'Installation is running. Keep your iPhone unlocked and connected by USB.';
-      } else if (/error|blocked|failed|missing|not trusted/i.test(bridgeState + ' ' + deviceState + ' ' + detail)) {
-        mood = 'alert';
-        message = detail || 'Something needs attention. Check the Bridge status, then try again.';
-      } else if (/ready|connected|trusted/i.test(deviceState)) {
-        mood = 'ready';
-        message = 'Your iPhone is connected and trusted. Choose Rubygram or Biogram, then install.';
-      } else if (/online|connected/i.test(bridgeState)) {
-        mood = 'working';
-        message = 'Bridge is online. Connect one iPhone over USB and approve the Trust prompt.';
-      }
-      const key = [bridgeState, deviceState, installing, message].join('|');
-      if (key !== lastKey) {
-        lastKey = key;
-        if (window.B1OBuddySay) window.B1OBuddySay(message, mood, 5600);
-      }
-    };
-    const observer = new MutationObserver(() => {
-      if (scheduled) return;
-      scheduled = true;
-      window.setTimeout(sync, 160);
-    });
-    const root = document.getElementById('main');
-    if (root) observer.observe(root, {subtree:true,childList:true,characterData:true,attributes:true});
-    sync();
-  })();
-
-  // The full-screen eye is the opening scene. Scroll or press Enter Installer to reveal the UI.
+  
+  // The Crimson Eye is a separate opening screen; it never locks page scrolling.
   (() => {
     const portal = document.getElementById('eyePortal');
     const core = document.getElementById('eyeCore');
-    const bar = document.getElementById('eyeProgress');
     const button = document.getElementById('eyeEnter');
-    const buddy = document.getElementById('roamingBuddy');
-    if (!portal || !core || !bar || !buddy) return;
+    if (!portal || !core || !button) return;
     let entered = false;
-    let target = 0;
-    let current = 0;
+    let touchStartY = null;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
     function enterWorkspace() {
       if (entered) return;
       entered = true;
-      target = current = 1;
       portal.classList.add('is-leaving');
       portal.setAttribute('aria-hidden', 'true');
-      buddy.classList.add('is-visible');
-      buddy.setAttribute('aria-hidden', 'false');
-      document.getElementById('buddyButton')?.removeAttribute('tabindex');
-      window.B1OBuddyActivate?.();
-      if (!buddy.dataset.firstGreeting) {
-        buddy.dataset.firstGreeting = '1';
-        window.B1OBuddySay?.('Hey. I’m back. I’ll watch the USB link while you work.', 'idle', 6400);
+      core.style.transform = 'scale(1.12)';
+      window.setTimeout(() => portal.remove(), reduced ? 0 : 720);
+    }
+    button.addEventListener('click', enterWorkspace);
+    portal.addEventListener('wheel', event => {
+      if (event.deltaY > 2) enterWorkspace();
+    }, {passive:true});
+    portal.addEventListener('touchstart', event => {
+      touchStartY = event.touches?.[0]?.clientY ?? null;
+    }, {passive:true});
+    portal.addEventListener('touchend', event => {
+      const endY = event.changedTouches?.[0]?.clientY;
+      if (touchStartY !== null && Number.isFinite(endY) && touchStartY - endY > 28) enterWorkspace();
+      touchStartY = null;
+    }, {passive:true});
+    window.addEventListener('keydown', event => {
+      if (entered || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowDown') {
+        event.preventDefault();
+        enterWorkspace();
       }
-      document.body.classList.add('b1o-entered');
-    }
-
-    function returnToEye() {
-      if (!entered) return;
-      entered = false;
-      target = current = 0;
-      portal.classList.remove('is-leaving');
-      portal.setAttribute('aria-hidden', 'false');
-      buddy.classList.remove('is-visible');
-      buddy.setAttribute('aria-hidden', 'true');
-      document.getElementById('buddyButton')?.setAttribute('tabindex', '-1');
-      document.body.classList.remove('b1o-entered');
-      core.style.transform = 'scale(1)';
-      portal.style.opacity = '1';
-      portal.style.visibility = 'visible';
-      portal.style.pointerEvents = 'auto';
-      requestAnimationFrame(animate);
-    }
-
-    function updatePortal() {
-      if (entered) {
-        if (window.scrollY <= 2) returnToEye();
-        return;
-      }
-      const threshold = Math.max(1, window.innerHeight * .98);
-      target = Math.max(0, Math.min(1, window.scrollY / threshold));
-      if (window.scrollY >= threshold) enterWorkspace();
-    }
-
-    function animate() {
-      if (entered) return;
-      current += (target - current) * (reduced ? 1 : .065);
-      if (Math.abs(target - current) < .001) current = target;
-      const p = Math.max(0, Math.min(1, current));
-      const eased = p * p * (3 - 2 * p);
-      core.style.transform = 'scale(' + (1 + eased * 2.35) + ')';
-      portal.style.opacity = String(1 - eased);
-      portal.style.visibility = eased > .997 ? 'hidden' : 'visible';
-      bar.style.width = (p * 100) + '%';
-      requestAnimationFrame(animate);
-    }
-
-    button?.addEventListener('click', () => {
-      const spacer = document.querySelector('.portal-spacer');
-      const top = spacer?.offsetHeight || window.innerHeight;
-      window.scrollTo({top,behavior:reduced ? 'auto' : 'smooth'});
     });
-    window.addEventListener('scroll', updatePortal, {passive:true});
-    window.addEventListener('resize', updatePortal, {passive:true});
-    updatePortal();
-    requestAnimationFrame(animate);
   })();
-
 </script>
 </body>
 </html>
