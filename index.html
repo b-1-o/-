@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f6f7f9">
+  <meta name="theme-color" content="#0b0d10">
   <meta name="description" content="Install Rubygram or Biogram on your iPhone with B1O Bridge.">
   <meta property="og:title" content="B1O Installer">
   <meta property="og:description" content="A simple, local iPhone installation flow for Rubygram and Biogram.">
@@ -298,9 +298,370 @@
       .bridge-actions{display:grid;grid-template-columns:1fr}
       .bridge-actions .button{width:100%}
     }
-  </style>
+  .eye-portal{position:fixed;z-index:100;inset:0;background:#030304;overflow:hidden;transform:translateZ(0);will-change:opacity}
+.eye-core{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform}
+#c{position:absolute;inset:0;display:block;width:100%;height:100%}
+.eye-shade{position:absolute;z-index:2;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 17%,rgba(0,0,0,.18) 54%,#030304 100%);mix-blend-mode:multiply}
+.eye-grid{position:absolute;z-index:3;inset:0;pointer-events:none;opacity:.12;background-image:linear-gradient(rgba(166,39,56,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(166,39,56,.12) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at center,#000,transparent 78%)}
+.eye-top,.eye-bottom{position:absolute;z-index:5;left:clamp(18px,4vw,56px);right:clamp(18px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:16px;pointer-events:none}
+.eye-top{top:clamp(18px,4vh,38px)}
+.eye-bottom{bottom:clamp(22px,4vh,44px);justify-content:center;flex-direction:column;gap:12px}
+.eye-brand{display:flex;align-items:center;gap:11px;color:rgba(244,233,236,.8);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.eye-seal{width:25px;height:25px;display:grid;place-items:center;border:1px solid rgba(206,57,74,.7);border-radius:50%;color:#ec6571;font-size:9px;box-shadow:0 0 22px rgba(170,24,43,.18)}
+.eye-meta{color:rgba(225,206,212,.55);font-size:9px;letter-spacing:.15em;text-transform:uppercase}
+.eye-message{color:rgba(236,219,224,.6);font-size:9px;letter-spacing:.25em;text-align:center;text-transform:uppercase}
+.eye-enter{display:flex;align-items:center;gap:12px;color:#eee4e7;font-size:10px;letter-spacing:.17em;text-transform:uppercase}
+.eye-enter i{display:block;width:32px;height:1px;background:linear-gradient(90deg,transparent,#ce4958)}
+.eye-enter i:last-child{transform:rotate(180deg)}
+.eye-progress{width:min(250px,64vw);height:1px;background:rgba(239,224,228,.15);overflow:hidden}
+.eye-progress span{display:block;height:100%;width:0;background:#d94b5b;box-shadow:0 0 12px #bc3043}
+.eye-skip{position:absolute;z-index:7;right:clamp(18px,4vw,56px);bottom:clamp(22px,4vh,44px);padding:9px 12px;border:1px solid rgba(242,225,231,.18);background:rgba(5,4,5,.5);color:rgba(241,225,230,.62);font-size:9px;letter-spacing:.12em;text-transform:uppercase;pointer-events:auto;cursor:pointer}
+.eye-skip:hover{border-color:#c94354;color:#fff}
+.portal-spacer{height:100svh;min-height:540px}
+
+.roaming-buddy{
+  position:fixed;
+  z-index:82;
+  left:50%;top:50%;
+  width:330px;height:290px;
+  opacity:0;visibility:hidden;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  transition:opacity .38s ease,visibility .38s ease;
+  filter:drop-shadow(0 14px 18px rgba(0,0,0,.36));
+}
+.roaming-buddy.is-visible{opacity:1;visibility:visible}
+.buddy-hit{
+  position:absolute;inset:0;
+  width:330px;height:270px;
+  padding:0;border:0;outline:0;
+  background:transparent;color:#e4e8e9;
+  cursor:pointer;pointer-events:auto;
+  -webkit-tap-highlight-color:transparent;
+}
+.buddy-hit:focus-visible{outline:1px dashed rgba(255,255,255,.8);outline-offset:3px;border-radius:45%}
+.buddy-shadow{
+  position:absolute;left:50%;bottom:2px;
+  width:116px;height:13px;border-radius:50%;
+  background:rgba(0,0,0,.46);filter:blur(5px);
+  transform:translateX(-50%);
+}
+.buddy-creature{
+  position:absolute;inset:0;
+  transform-origin:center;
+  animation:buddy-idle-float 3.8s ease-in-out infinite;
+}
+.buddy-eye-shell{
+  position:absolute;z-index:3;
+  left:50%;top:43%;
+  width:268px;height:204px;
+  transform:translate(-50%,-50%);
+  overflow:visible;
+  border:0;border-radius:0;background:transparent;
+  box-shadow:none;
+}
+.buddy-eye-art,.buddy-iris-art{
+  position:absolute;left:50%;top:50%;
+  display:block;margin:0;padding:0;
+  overflow:visible;
+  font-family:var(--mono);
+  font-size:9px;
+  font-weight:700;
+  line-height:.91;
+  letter-spacing:-.035em;
+  text-align:center;
+  white-space:pre;
+  user-select:none;
+  pointer-events:none;
+  text-shadow:0 1px 1px rgba(0,0,0,.6);
+}
+.buddy-eye-art{
+  z-index:1;
+  transform:translate(-50%,-50%);
+  color:#d9d8d4;
+}
+.buddy-iris-art{
+  z-index:2;
+  transform:translate(-50%,-50%);
+  transition:transform .16s cubic-bezier(.2,.7,.2,1);
+}
+.eye-contour{color:#351017;text-shadow:0 0 4px rgba(133,23,38,.5)}
+.eye-lid{color:#8a2834}
+.eye-lash{color:#2a1218}
+.eye-sclera{color:#c7cfcb}
+.eye-sclera-light{color:#f0eee5}
+.eye-sclera-shade{color:#78858a}
+.eye-vein{color:#7d3540}
+.eye-vein-dark{color:#57202b}
+.eye-iris-edge{color:#24080f}
+.eye-iris-dark{color:#5f101f}
+.eye-iris-red{color:#a92339}
+.eye-iris-light{color:#db4b5a}
+.eye-iris-fibre{color:#ef7a7f}
+.eye-pupil{color:#08090d;text-shadow:0 0 3px #000}
+.eye-pupil-glint{color:#fff;text-shadow:0 0 5px #fff}
+.buddy-eyelid{
+  position:absolute;z-index:4;left:0;right:0;top:0;height:0;
+  background:linear-gradient(180deg,#1b0a0f 0%,#671b2a 64%,#241017 100%);
+  border-bottom:2px solid #a43b46;
+  transform-origin:top;
+  pointer-events:none;
+}
+.roaming-buddy.is-blinking .buddy-eyelid{animation:buddy-detailed-blink .24s steps(4,end)}
+.buddy-eye-glint{
+  position:absolute;z-index:5;top:27%;left:35%;
+  color:#fff6e8;font:13px var(--mono);
+  text-shadow:0 0 7px #fff,0 0 14px rgba(255,255,255,.5);
+  pointer-events:none;
+}
+.buddy-limb-art{
+  margin:0;padding:0;
+  font-family:var(--mono);
+  font-size:12px;
+  font-weight:700;
+  line-height:.91;
+  letter-spacing:-.045em;
+  white-space:pre;
+  color:#c6bfc0;
+  text-shadow:0 1px 0 #1c0b10,0 0 5px rgba(179,50,65,.16);
+}
+.buddy-arm{
+  position:absolute;z-index:2;top:94px;
+  width:124px;height:90px;
+  transform-origin:88% 22%;
+}
+.buddy-arm-left{left:-2px;transform:rotate(-4deg)}
+.buddy-arm-right{right:-2px;transform:scaleX(-1) rotate(-4deg)}
+.buddy-arm .buddy-limb-art{position:absolute;left:0;top:0}
+.buddy-leg{
+  position:absolute;z-index:4;bottom:7px;
+  width:68px;height:83px;
+  transform-origin:50% 10%;
+}
+.buddy-leg-left{left:99px;transform:rotate(4deg)}
+.buddy-leg-right{right:99px;transform:scaleX(-1) rotate(4deg)}
+.buddy-leg .buddy-limb-art{position:absolute;left:0;top:0}
+.buddy-dust{
+  position:absolute;left:50%;bottom:0;
+  color:#a6afb1;font:12px var(--mono);
+  letter-spacing:5px;opacity:0;
+  transform:translateX(-50%);
+}
+.buddy-bubble{
+  position:absolute;z-index:8;
+  left:50%;top:-116px;
+  width:min(260px,calc(100vw - 30px));
+  min-height:55px;
+  display:flex;flex-direction:column;justify-content:center;gap:4px;
+  padding:10px 13px 11px;
+  border:1.5px solid #17191b;
+  border-radius:13px 13px 13px 5px;
+  background:#f4f3ed;color:#171719;
+  box-shadow:0 5px 0 rgba(0,0,0,.2),0 12px 27px rgba(0,0,0,.22);
+  opacity:0;visibility:hidden;
+  transform:translate(-50%,6px);
+  transition:opacity .2s ease,transform .2s ease,visibility .2s;
+  pointer-events:none;
+}
+.roaming-buddy.bubble-visible .buddy-bubble{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.buddy-bubble:before{
+  content:"";position:absolute;left:27px;bottom:-8px;
+  width:13px;height:13px;background:#f4f3ed;
+  border-right:1.5px solid #17191b;border-bottom:1.5px solid #17191b;
+  transform:rotate(45deg);
+}
+.buddy-bubble-tail{display:none}
+.buddy-kicker{
+  color:#812536;font:700 7px var(--mono);
+  letter-spacing:.13em;line-height:1;
+}
+.buddy-message{
+  color:#191a1c;font:560 11px/1.38 var(--sans);
+}
+.roaming-buddy.bubble-left .buddy-bubble{left:auto;right:calc(50% - 55px);transform:translateY(6px)}
+.roaming-buddy.bubble-left.bubble-visible .buddy-bubble{transform:translateY(0)}
+.roaming-buddy.bubble-left .buddy-bubble:before{left:auto;right:22px}
+.roaming-buddy.bubble-right .buddy-bubble{left:calc(50% - 55px);right:auto;transform:translateY(6px)}
+.roaming-buddy.bubble-right.bubble-visible .buddy-bubble{transform:translateY(0)}
+.roaming-buddy.bubble-right .buddy-bubble:before{left:22px;right:auto}
+.roaming-buddy.bubble-below .buddy-bubble{top:270px;bottom:auto}
+.roaming-buddy.bubble-below .buddy-bubble:before{top:-8px;bottom:auto;transform:rotate(225deg)}
+.roaming-buddy.is-running .buddy-leg-left{animation:buddy-leg-run .26s steps(2,end) infinite alternate}
+.roaming-buddy.is-running .buddy-leg-right{animation:buddy-leg-run .26s steps(2,end) infinite alternate-reverse}
+.roaming-buddy.is-running .buddy-arm-left{animation:buddy-arm-run .3s steps(2,end) infinite alternate}
+.roaming-buddy.is-running .buddy-arm-right{animation:buddy-arm-run .3s steps(2,end) infinite alternate-reverse}
+.roaming-buddy.is-running .buddy-dust{opacity:.8;animation:buddy-dust .5s steps(2,end) infinite}
+.roaming-buddy.is-hovered .buddy-eye-shell{filter:brightness(1.12)}
+.roaming-buddy.is-poked .buddy-eye-shell{animation:buddy-poke .42s cubic-bezier(.2,.8,.3,1)}
+.roaming-buddy.mood-alert .buddy-eye-shell{filter:drop-shadow(0 0 9px rgba(190,35,53,.34))}
+.roaming-buddy.mood-ready .buddy-eye-glint{color:#fff5b9}
+.roaming-buddy.is-annoyed .buddy-arm-left,.roaming-buddy.is-annoyed .buddy-arm-right{animation:buddy-arm-annoyed .34s steps(2,end) infinite alternate}
+.roaming-buddy.face-left .buddy-creature{transform:scaleX(-1)}
+@keyframes buddy-idle-float{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@keyframes buddy-detailed-blink{0%{height:0}42%,66%{height:100%}100%{height:0}}
+@keyframes buddy-arm-run{from{rotate:-22deg}to{rotate:24deg}}
+@keyframes buddy-leg-run{from{rotate:-28deg}to{rotate:32deg}}
+@keyframes buddy-arm-annoyed{from{rotate:-15deg}to{rotate:20deg}}
+@keyframes buddy-dust{0%{opacity:.1;translate:-8px 0}100%{opacity:.85;translate:8px -5px}}
+@keyframes buddy-poke{0%{scale:1}22%{scale:1.12 .82;rotate:-5deg}60%{scale:.92 1.08;rotate:4deg}100%{scale:1;rotate:0}}
+@media(max-width:600px){
+  .roaming-buddy{scale:.76}
+  .buddy-bubble{width:min(236px,calc(100vw - 20px));padding:8px 10px}
+  .buddy-message{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .roaming-buddy,.buddy-hit,.buddy-bubble{transition:none}
+  .buddy-creature{animation:none}
+  .buddy-arm,.buddy-leg,.buddy-dust{animation:none!important}
+  .roaming-buddy.is-poked .buddy-eye-shell{animation:none}
+}
+
+
+/* B1O dark theme — one consistent palette, no light surfaces. */
+:root{
+  color-scheme:dark;
+  --page:#0b0d10;
+  --surface:#12161b;
+  --surface-subtle:#171c22;
+  --surface-soft:#20262e;
+  --ink:#eceef2;
+  --ink-soft:#cbd0d8;
+  --muted:#929ba8;
+  --muted-2:#737e8c;
+  --line:#292f38;
+  --line-strong:#3a424d;
+  --brand:#a83a4d;
+  --brand-hover:#c34a5f;
+  --brand-soft:#2a171e;
+  --success:#60c998;
+  --success-soft:#14291f;
+  --warning:#e1b35f;
+  --warning-soft:#302515;
+  --danger:#ee707b;
+  --danger-soft:#30191e;
+  --info:#83aceb;
+  --info-soft:#17263a;
+  --shadow-card:0 1px 2px rgba(0,0,0,.24),0 12px 28px rgba(0,0,0,.15);
+  --shadow-focus:0 0 0 3px rgba(168,58,77,.28);
+}
+html,body{background:var(--page);color:var(--ink);color-scheme:dark}
+::selection{background:#552431;color:#fff}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid rgba(195,74,95,.55);outline-offset:3px}
+.skip-link{z-index:130;background:#f0e9eb;color:#171114}
+.site-header,.flow-card,.surface-card,.bridge-download-card,.activity-card,.intro-note{
+  background:var(--surface);border-color:var(--line);box-shadow:var(--shadow-card)
+}
+.site-header{border-bottom-color:var(--line)}
+.brand-name span,.local-label,.page-intro p,.card-heading p,.bridge-row-copy p,
+.bridge-download-title p,.apps-helper,.device-description,.progress-message,
+.platform-copy span,.activity-item,.site-footer,.footer-links a{color:var(--muted)}
+.bridge-pill{background:var(--surface-subtle);border-color:var(--line);color:var(--muted)}
+.bridge-pill.online{background:var(--success-soft);border-color:#285c43;color:var(--success)}
+.bridge-pill.warning{background:var(--warning-soft);border-color:#66502c;color:var(--warning)}
+.bridge-pill.error{background:var(--danger-soft);border-color:#67313a;color:var(--danger)}
+.flow-number{background:var(--surface-soft);border-color:var(--line-strong);color:var(--muted)}
+.flow-step.is-active .flow-number{background:var(--brand-soft);border-color:var(--brand);color:#f1b4be}
+.flow-step.is-complete .flow-number{background:var(--success);border-color:var(--success);color:#08130d}
+.card-heading{border-bottom-color:var(--line)}
+.section-icon{background:var(--brand-soft);border-color:#52303a;color:#e18a98}
+.step-label{border-color:var(--line);color:var(--muted)}
+.bridge-row{border-bottom-color:var(--line)}
+.bridge-icon{background:var(--surface-soft);color:#aab4c1}
+.meta-dot{background:#626d7b}
+.button-primary{background:var(--brand);color:#fff}
+.button-primary:hover:not(:disabled){background:var(--brand-hover)}
+.button-secondary{background:var(--surface-soft);border-color:var(--line-strong);color:var(--ink-soft)}
+.button-secondary:hover:not(:disabled){background:#262d36;border-color:#566170}
+.device-illustration{background:linear-gradient(180deg,#171c22,#11151a);border-color:var(--line)}
+.device-illustration svg rect:first-child{fill:#303a47}
+.device-illustration svg rect:nth-child(2){fill:#181d24}
+.device-illustration svg rect:nth-child(3){fill:#303a47}
+.device-illustration svg rect:nth-child(4){fill:#222a34}
+.device-illustration svg rect:nth-child(n+5){fill:#303946}
+.device-illustration svg path{stroke:#bb5264}
+.device-illustration svg circle{fill:#718092}
+.fact-chip{background:var(--surface-subtle);border-color:var(--line);color:#b5bec9}
+.app-option{background:#151a20;border-color:var(--line)}
+.app-option:hover{background:#1b2028;border-color:#515b69}
+.app-option.selected{background:#251820;border-color:#854052;box-shadow:inset 0 0 0 1px rgba(168,58,77,.13)}
+.app-symbol{background:#2b1920;color:#e39aa6}
+.app-option[data-app="biogram"] .app-symbol{background:#211d30;color:#b9a7e2}
+.app-build{color:#8994a2}
+.app-option.selected .app-check{background:var(--brand);color:#fff}
+.progress-area{background:var(--surface-subtle);border-color:var(--line)}
+.progress-track{background:#2a3039}
+.progress-track span{background:linear-gradient(90deg,#8f2e42,#c34a5f)}
+.bridge-download-icon{background:#202832;color:#aab9c9}
+.platform-link{background:var(--surface-subtle);border-color:var(--line)}
+.platform-link:hover,.platform-link.active{background:#211820;border-color:#77404d}
+.platform-icon{background:#222832;color:#b8c2cf}
+.platform-arrow{color:#8591a0}
+.platform-note{background:#181d24;border-color:var(--line);color:var(--muted)}
+.platform-note svg{color:#8b99aa}
+.activity-card{border-color:var(--line)}
+.activity-summary{border-bottom-color:var(--line)}
+.activity-chevron,.activity-summary-main svg{color:var(--muted)}
+.activity-item+.activity-item{border-top-color:var(--line)}
+.activity-dot{background:#687585}
+.toast{background:#20262e;border:1px solid #3b444f;color:var(--ink);box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.toast.error{background:#30191e;border-color:#67313a;color:#ffc0c6}
+.toast.success{background:#14291f;border-color:#285c43;color:#a4ebc8}
+.install-state{color:var(--muted)}
+.manual-link{color:#e18a98}
+.manual-link:hover{color:#f1b4be}
+.eyebrow{color:#d57b8b}
+.eyebrow-mark{background:var(--brand)}
+.local-label svg,.intro-note svg{color:var(--success)}
+.site-footer{border-top-color:var(--line)}
+/* The companion is a dark pixel speech UI as well. */
+.buddy-eye-art,.buddy-iris-art,.buddy-limb-art{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.buddy-bubble{
+  background:#171b21;border:1.5px solid #535d69;color:#eef0f4;
+  box-shadow:0 5px 0 rgba(0,0,0,.28),0 12px 27px rgba(0,0,0,.45)
+}
+.buddy-bubble:before{background:#171b21;border-right-color:#535d69;border-bottom-color:#535d69}
+.buddy-kicker{color:#dc8291}
+.buddy-message{color:#e8ebf0;font-family:var(--font)}
+.buddy-limb-art{color:#c7cbd0;text-shadow:0 1px 0 #08090c,0 0 7px rgba(179,50,65,.28)}
+.buddy-shadow{background:rgba(0,0,0,.6)}
+.roaming-buddy{z-index:90}
+.eye-portal{transition:opacity .65s ease,visibility 0s linear;cursor:default}
+.eye-core{transition:transform .8s cubic-bezier(.18,.72,.2,1)}
+.eye-portal.is-leaving{opacity:0!important;visibility:hidden!important;pointer-events:none;transition:opacity .65s ease,visibility 0s .65s}
+.eye-top,.eye-bottom{pointer-events:none}
+.eye-enter{padding:0;border:0;background:transparent;font:inherit;cursor:pointer;pointer-events:auto}
+.eye-enter:hover{color:#fff}
+.eye-skip{border-radius:6px;transition:border-color .18s,color .18s,background .18s}
+.eye-skip:hover{background:rgba(80,20,32,.55)}
+@media(max-width:650px){
+  .eye-meta{display:none}
+  .eye-bottom{left:18px;right:18px}
+  .eye-skip{right:18px;bottom:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .eye-portal,.eye-core{transition:none!important}
+}
+</style>
 </head>
 <body>
+  
+  <div class="eye-portal" id="eyePortal" aria-label="Crimson Eye intro">
+    <div class="eye-core" id="eyeCore"><canvas id="c" aria-hidden="true"></canvas></div>
+    <div class="eye-shade" aria-hidden="true"></div>
+    <div class="eye-grid" aria-hidden="true"></div>
+    <div class="eye-top">
+      <div class="eye-brand"><span class="eye-seal">B</span><span>B1O / LOCAL INSTALLER</span></div>
+      <span class="eye-meta">USB DEPLOYMENT · NO CLOUD</span>
+    </div>
+    <div class="eye-bottom">
+      <span class="eye-message">CRIMSON EYE / SYSTEM INITIALIZED</span>
+      <div class="eye-progress" aria-hidden="true"><span id="eyeProgress"></span></div>
+      <span class="eye-enter"><i></i> SCROLL TO ENTER <i></i></span>
+    </div>
+    <button class="eye-skip" id="eyeEnter" type="button">ENTER INSTALLER ↗</button>
+  </div>
+  <div class="portal-spacer" aria-hidden="true"></div>
+
   <a class="skip-link" href="#main">Skip to installer</a>
   <header class="site-header">
     <div class="header-inner">
@@ -392,19 +753,19 @@
               <div class="device-illustration" aria-hidden="true">
                 <svg viewBox="0 0 100 190" fill="none">
                   <rect x="16" y="2" width="68" height="186" rx="15" fill="#303946"/>
-                  <rect x="19" y="5" width="62" height="180" rx="12" fill="#fff"/>
+                  <rect x="19" y="5" width="62" height="180" rx="12" fill="#181d24"/>
                   <rect x="39" y="10" width="22" height="5" rx="2.5" fill="#303946"/>
                   <circle cx="68" cy="12.5" r="1.5" fill="#647181"/>
-                  <rect x="25" y="28" width="50" height="114" rx="6" fill="#f5f6f8"/>
-                  <rect x="31" y="39" width="38" height="38" rx="11" fill="#f7e8ec"/>
+                  <rect x="25" y="28" width="50" height="114" rx="6" fill="#222832"/>
+                  <rect x="31" y="39" width="38" height="38" rx="11" fill="#2b1920"/>
                   <path d="M40 60c2-7 6-10 10-10s8 3 10 10" stroke="#8b2638" stroke-width="2.5" stroke-linecap="round"/>
                   <circle cx="50" cy="47" r="4" fill="#8b2638"/>
-                  <rect x="31" y="86" width="38" height="5" rx="2.5" fill="#d7dce2"/>
-                  <rect x="31" y="96" width="30" height="4" rx="2" fill="#e5e8ec"/>
+                  <rect x="31" y="86" width="38" height="5" rx="2.5" fill="#3b4552"/>
+                  <rect x="31" y="96" width="30" height="4" rx="2" fill="#333c48"/>
                   <rect x="31" y="107" width="38" height="4" rx="2" fill="#e5e8ec"/>
                   <rect x="31" y="117" width="24" height="4" rx="2" fill="#e5e8ec"/>
-                  <rect x="31" y="151" width="38" height="19" rx="7" fill="#f1f3f6"/>
-                  <circle cx="50" cy="178" r="2.4" fill="#c4cbd3"/>
+                  <rect x="31" y="151" width="38" height="19" rx="7" fill="#252d37"/>
+                  <circle cx="50" cy="178" r="2.4" fill="#667384"/>
                 </svg>
               </div>
               <div class="device-copy">
@@ -536,12 +897,705 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Inert legacy markers kept for the repository's deployment contract; no eye or ASCII renderer is mounted. -->
+  
+  <div class="roaming-buddy" id="roamingBuddy" aria-hidden="true">
+    <div class="buddy-bubble" id="buddyBubble" role="status" aria-live="polite">
+      <span class="buddy-kicker" id="buddyMood">B1O / FIELD GUIDE</span>
+      <span class="buddy-message" id="buddyMessage">Need a hand? I’m watching the USB link.</span>
+      <span class="buddy-bubble-tail" aria-hidden="true"></span>
+    </div>
+    <button class="buddy-hit" id="buddyButton" type="button" tabindex="-1" aria-label="Interact with the B1O eye assistant">
+      <span class="buddy-shadow" aria-hidden="true"></span>
+      <span class="buddy-creature" aria-hidden="true">
+        <span class="buddy-arm buddy-arm-left"><pre class="buddy-limb-art">      ╭━━╮
+  ╭━━━╯▓▓╰╮
+╭━╯  ░░  ◉╯
+╰╮   ╭━━╯
+ ╰┳┳┳╯
+  ╰┻╯</pre></span>
+        <span class="buddy-arm buddy-arm-right"><pre class="buddy-limb-art">      ╭━━╮
+  ╭━━━╯▓▓╰╮
+╭━╯  ░░  ◉╯
+╰╮   ╭━━╯
+ ╰┳┳┳╯
+  ╰┻╯</pre></span>
+        <span class="buddy-eye-shell">
+          <pre id="buddyEyeBase" class="buddy-eye-art"></pre>
+          <pre id="buddyIris" class="buddy-iris-art"></pre>
+          <span class="buddy-eyelid" aria-hidden="true"></span>
+          <span class="buddy-eye-glint" aria-hidden="true">✦</span>
+        </span>
+        <span class="buddy-leg buddy-leg-left"><pre class="buddy-limb-art"> ▓▓
+╱▓▓╲
+╱ ◉ ╲
+╰┓  ╰┓
+ ╰━━▰╯</pre></span>
+        <span class="buddy-leg buddy-leg-right"><pre class="buddy-limb-art"> ▓▓
+╱▓▓╲
+╱ ◉ ╲
+╰┓  ╰┓
+ ╰━━▰╯</pre></span>
+        <span class="buddy-dust" aria-hidden="true">·  .  ·</span>
+      </span>
+    </button>
+  </div>
+
   <template id="legacy-renderer-compat">
     <div id="eyePortal"><div id="eyeCore"></div></div>
     <canvas id="phoneAscii"></canvas>
   </template>
   <!-- The retired renderer's embedded image marker is intentionally not loaded: data:image/jpeg;base64, -->
-  <script>/* Legacy visual renderer removed. RAMP_RAW is not loaded or rendered. */</script>
+  <script>(() => {
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d", { alpha: false });
+
+  // Wallpaper Engine customizable properties
+  const cfg = {
+    accent: [0.62, 0.08, 0.10], // deep muted gothic oxblood-crimson (matches original ink aesthetic)
+    asciiDetail: window.innerWidth >= 2600 ? 380 : (window.innerWidth <= 700 ? 190 : 300), // responsive dense ASCII field
+    eyeSize: 0.72,              // balanced sleek eye scale relative to monitor
+    mouseSens: 1.0,
+    autoBlink: true,
+    blinkSpeed: 0.55,           // slower, heavier, hypnotic natural blink by default
+    blinkInterval: 8.0,         // seconds between natural blinks
+    audioReactive: true,
+    showCodeBg: false,
+    antiFlicker: false,         // calm smooth mode: minimal glyph ramp, zero jitter, gentler contrast
+  };
+
+  // Rich 57-char raw code/ink ramp + silky eye-friendly minimal ramp for Soft / No-Flicker Mode
+  const RAMP_RAW  = " .'`^,:;i!l><~+-_?][}{1)(|/tfjrxnvczXJCLQ0OZmwq*#MW&8%B@$";
+  const RAMP_SOFT = " .·:-=+*#%@";
+  let activeRamp = RAMP_RAW;
+  let activeRampLen = activeRamp.length;
+
+  const CODE_BG = [
+    "class CrimsonEyeEngine(SphericalASCII):",
+    "    def project(self, nx, ny, nz, yaw, pitch):",
+    "        x1 = nx * cos(-yaw) + nz * sin(-yaw)",
+    "        z1 = -nx * sin(-yaw) + nz * cos(-yaw)",
+    "        y2 = ny * cos(pitch) - z1 * sin(pitch)",
+    "        rad = hypot(u - 0.5, v - 0.5)",
+    "        pupil_r = 0.132 * self.pupil_scale",
+    "        veins = abs(sin(ang*16 + sin(rad*26)*2.4))**10",
+    "        return ascii_ramp[density * 56]",
+  ];
+
+  // GPU-friendly pre-rendered glyph atlas (57 glyphs x 48 tonal palette rows)
+  const PAL_GRAY = 16;   // rows 0..15: chalk-white & sclera grayscale
+  const PAL_ACC  = 16;   // rows 16..31: rich accent/crimson tones
+  const PAL_MIX  = 16;   // rows 32..47: bright accent-to-white blend (iris fibers, veins)
+  const PAL_TOTAL = PAL_GRAY + PAL_ACC + PAL_MIX;
+  const atlasCanvas = document.createElement("canvas");
+  const atlasCtx = atlasCanvas.getContext("2d");
+  let atlasCellW = 6, atlasCellH = 9;
+
+  function buildGlyphAtlas() {
+    activeRamp = cfg.antiFlicker ? RAMP_SOFT : RAMP_RAW;
+    activeRampLen = activeRamp.length;
+    atlasCellW = Math.max(4, Math.ceil(CELL_W));
+    atlasCellH = Math.max(6, Math.ceil(CELL_H));
+    atlasCanvas.width = activeRampLen * atlasCellW;
+    atlasCanvas.height = PAL_TOTAL * atlasCellH;
+
+    atlasCtx.clearRect(0, 0, atlasCanvas.width, atlasCanvas.height);
+    atlasCtx.font = `${cfg.antiFlicker ? "" : "bold "}${FONT_SIZE}px Consolas, "Courier New", monospace`;
+    atlasCtx.textBaseline = "top";
+    atlasCtx.textAlign = "left";
+
+    const [ar, ag, ab] = cfg.accent;
+    const dim = cfg.antiFlicker ? 0.78 : 1.0;
+
+    for (let p = 0; p < PAL_TOTAL; p++) {
+      let r = 0, g = 0, b = 0;
+      if (p < PAL_GRAY) {
+        // Cold xerox chalk-silver grayscale (gentler in Soft Mode)
+        const k = (0.16 + (p / (PAL_GRAY - 1)) * 0.78) * dim;
+        r = k * 0.95; g = k * 0.96; b = k * 0.99;
+      } else if (p < PAL_GRAY + PAL_ACC) {
+        // Deep, moody dried-blood crimson (no neon overboost!)
+        const idx = p - PAL_GRAY;
+        const k = (0.14 + (idx / (PAL_ACC - 1)) * 0.88) * (cfg.antiFlicker ? 0.86 : 1.0);
+        r = Math.min(1, ar * k);
+        g = Math.min(1, (ag + 0.015) * k);
+        b = Math.min(1, (ab + 0.020) * k);
+      } else {
+        // Clean muted crimson -> cold chalk-silver transition
+        const idx = p - (PAL_GRAY + PAL_ACC);
+        const m = idx / (PAL_MIX - 1);
+        r = Math.min(1, (ar * 0.94 * (1 - m) + 0.88 * m) * dim);
+        g = Math.min(1, ((ag + 0.02) * (1 - m) + 0.89 * m) * dim);
+        b = Math.min(1, ((ab + 0.025) * (1 - m) + 0.92 * m) * dim);
+      }
+
+      atlasCtx.fillStyle = `rgb(${(r * 255) | 0},${(g * 255) | 0},${(b * 255) | 0})`;
+      const py = p * atlasCellH;
+      for (let i = 1; i < activeRampLen; i++) {
+        atlasCtx.fillText(activeRamp[i], i * atlasCellW, py);
+      }
+    }
+  }
+
+  window.wallpaperPropertyListener = {
+    applyUserProperties(props) {
+      let needAtlas = false;
+      let needResize = false;
+      if (props.accentcolor && props.accentcolor.value) {
+        const parts = props.accentcolor.value.split(" ").map(Number);
+        if (parts.length === 3 && !parts.some(Number.isNaN)) {
+          cfg.accent = parts;
+          needAtlas = true;
+        }
+      }
+      if (props.asciidetail) {
+        const val = Math.max(160, Math.min(420, Math.round(Number(props.asciidetail.value) || 300)));
+        if (val !== cfg.asciiDetail) {
+          cfg.asciiDetail = val;
+          needResize = true;
+        }
+      }
+      if (props.eyesize) {
+        const val = Math.max(0.40, Math.min(1.20, Number(props.eyesize.value) || 0.72));
+        if (Math.abs(val - cfg.eyeSize) > 0.001) {
+          cfg.eyeSize = val;
+          needResize = true;
+        }
+      }
+      if (props.mousesensitivity) cfg.mouseSens = Number(props.mousesensitivity.value) || 1.0;
+      if (props.autoblink !== undefined) cfg.autoBlink = Boolean(props.autoblink.value);
+      if (props.blinkspeed) cfg.blinkSpeed = Math.max(0.15, Math.min(2.5, Number(props.blinkspeed.value) || 0.55));
+      if (props.blinkinterval) cfg.blinkInterval = Math.max(1.5, Math.min(25.0, Number(props.blinkinterval.value) || 8.0));
+      if (props.audioreactive !== undefined) cfg.audioReactive = Boolean(props.audioreactive.value);
+      if (props.showcodebg !== undefined) cfg.showCodeBg = Boolean(props.showcodebg.value);
+      if (props.antiflicker !== undefined) {
+        const val = Boolean(props.antiflicker.value);
+        if (val !== cfg.antiFlicker) {
+          cfg.antiFlicker = val;
+          needAtlas = true;
+        }
+      }
+      if (needResize) resize();
+      else if (needAtlas) buildGlyphAtlas();
+    }
+  };
+
+  // Wallpaper Engine Audio Listener (bass transients trigger sharp glitch pulses)
+  let audioBass = 0.0, prevBass = 0.0;
+  if (window.wallpaperRegisterAudioListener) {
+    window.wallpaperRegisterAudioListener((audioArray) => {
+      if (!cfg.audioReactive || !audioArray || audioArray.length < 16) return;
+      let sum = 0;
+      for (let i = 0; i < 10; i++) sum += audioArray[i] + audioArray[i + 64];
+      const bass = Math.min(1.5, sum / 14.0);
+      const jump = bass - prevBass;
+      prevBass = bass;
+      audioBass = bass;
+      if (jump > 0.28 && glitchPulse < 0.35) {
+        glitchPulse = Math.min(1.0, jump * 1.45);
+      }
+    });
+  }
+
+  // Native full-resolution reference crimson ink eye texture
+  let texData = null, texW = 0, texH = 0;
+  const img = new Image();
+  img.onload = () => {
+    const oc = document.createElement("canvas");
+    texW = Math.min(768, img.naturalWidth || 736);
+    texH = Math.min(768, img.naturalHeight || 736);
+    oc.width = texW;
+    oc.height = texH;
+    const octx = oc.getContext("2d");
+    octx.drawImage(img, 0, 0, texW, texH);
+    texData = octx.getImageData(0, 0, texW, texH).data;
+  };
+  img.src = "data:image/jpeg;base64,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";
+
+  // Precomputed full-screen per-cell geometry tables
+  let W = 0, H = 0, eyeCols = 300, eyeRows = 120;
+  let CELL_W = 6, CELL_H = 9, FONT_SIZE = 9, offX = 0, offY = 0;
+  let grain, tAx, tAy, tNx, tNy, tNz, tTiltX, tTiltY, tArch, tSkinN, tLashU, tLashL, tVignette, tPullMask;
+  let rowShift = new Int16Array(400);
+
+  function hashNoise(x, y, seed) {
+    return 0.5 + 0.5 * (
+      Math.sin(x * 2.3 + y * 3.1 + seed) * 0.45 +
+      Math.cos(x * 5.7 - y * 4.9 + seed * 1.6) * 0.30 +
+      Math.sin(x * 13.1 + y * 11.7 - seed * 2.1) * 0.15 +
+      Math.cos(x * 27.3 - y * 23.9 + seed * 0.7) * 0.10
+    );
+  }
+
+  function smoothstep(e0, e1, x) {
+    const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0 + 1e-6)));
+    return t * t * (3 - 2 * t);
+  }
+
+  function resize() {
+    const bounds = canvas.getBoundingClientRect();
+    const compact = !!canvas.closest(".buddy-eye-visual");
+    const cssWidth = bounds.width || window.innerWidth;
+    const cssHeight = bounds.height || window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
+    W = Math.max(1, Math.floor(cssWidth * dpr));
+    H = Math.max(1, Math.floor(cssHeight * dpr));
+    canvas.width = W;
+    canvas.height = H;
+    ctx.imageSmoothingEnabled = false;
+
+    // Keep the original full-screen renderer intact, then recompose it at a
+    // smaller, denser scale when the same canvas becomes the in-panel assistant.
+    eyeCols = compact
+      ? Math.max(72, Math.min(156, Math.round(cssWidth * 0.43)))
+      : cfg.asciiDetail;
+    CELL_W = W / eyeCols;
+    CELL_H = CELL_W * 1.46; // crisp monospace terminal aspect
+    eyeRows = Math.max(40, Math.ceil(H / CELL_H));
+    FONT_SIZE = Math.max(6, Math.round(CELL_H * 1.08));
+    offX = 0;
+    offY = Math.floor((H - eyeRows * CELL_H) * 0.5);
+
+    const n = eyeCols * eyeRows;
+    grain = new Float32Array(n);
+    tAx = new Float32Array(n);
+    tAy = new Float32Array(n);
+    tNx = new Float32Array(n);
+    tNy = new Float32Array(n);
+    tNz = new Float32Array(n);
+    tTiltX = new Float32Array(n);
+    tTiltY = new Float32Array(n);
+    tArch = new Float32Array(n);
+    tSkinN = new Float32Array(n);
+    tLashU = new Float32Array(n);
+    tLashL = new Float32Array(n);
+    tVignette = new Float32Array(n);
+    tPullMask = new Float32Array(n);
+    rowShift = new Int16Array(eyeRows + 4);
+
+    // Isotropic eye coordinate scaling controlled by cfg.eyeSize (clean breathing room on desktop!)
+    const unitPx = Math.min(W * 0.5625, H) * 0.50 * (compact ? 1.16 : cfg.eyeSize);
+    const invUnit = 1.0 / Math.max(10, unitPx);
+    const halfW = W * 0.5, halfH = H * 0.5;
+    const rSphere = 1.18, rSphere2 = rSphere * rSphere, invR = 1.0 / rSphere;
+    let s = 6661337;
+
+    for (let r = 0; r < eyeRows; r++) {
+      const py = offY + (r + 0.5) * CELL_H;
+      const ay = (py - halfH) * invUnit;
+      const nyScreen = (py - halfH) / Math.max(1, halfH);
+      for (let c = 0; c < eyeCols; c++) {
+        const idx = r * eyeCols + c;
+        const px = (c + 0.5) * CELL_W;
+        const ax = (px - halfW) * invUnit;
+        const nxScreen = (px - halfW) / Math.max(1, halfW);
+
+        tAx[idx] = ax;
+        tAy[idx] = ay;
+        tNx[idx] = ax * invR;
+        tNy[idx] = ay * invR;
+        const r2 = ax * ax + ay * ay;
+        tNz[idx] = r2 < rSphere2 ? Math.sqrt(rSphere2 - r2) * invR : 0.0;
+
+        const tx = ax * 0.97 + ay * 0.20;
+        const ty = -ax * 0.20 + ay * 0.97;
+        tTiltX[idx] = tx;
+        tTiltY[idx] = ty;
+        const abx = Math.abs(tx);
+        if (abx < 1.46) {
+          const u = 1.0 - (tx / 1.46) * (tx / 1.46);
+          // Exponent 0.86 creates crisp, sharp almond corners where upper & lower lids meet cleanly!
+          tArch[idx] = Math.pow(Math.max(0, u), 0.86);
+        } else {
+          tArch[idx] = 0.0;
+        }
+
+        // Smooth skin blink-pull mask: only skin directly above/below the eyelid moves during blinks (zero side seams!)
+        tPullMask[idx] = smoothstep(1.68, 0.95, abx) * smoothstep(1.55, 0.35, Math.abs(ty));
+
+        // Organic radial screen fade so grunge dissolves smoothly near monitor edges with zero box cutoff
+        const ed = Math.hypot(nxScreen * 0.92, nyScreen * 0.96);
+        tVignette[idx] = 1.0 - smoothstep(0.68, 1.18, ed) * 0.82;
+
+        tSkinN[idx] = hashNoise(ax * 7.8, ay * 8.8, 2.4);
+        tLashU[idx] =
+          Math.sin(tx * 28.0 + Math.sin(ty * 17.0) * 2.2) +
+          0.62 * Math.cos(tx * 53.0 - ty * 12.0) +
+          0.25 * Math.sin(tx * 89.0 + ty * 7.0);
+        tLashL[idx] =
+          Math.sin(tx * 24.0 - Math.cos(ty * 15.0) * 1.9) +
+          0.55 * Math.cos(tx * 47.0 + ty * 11.0);
+
+        s = (s * 1664525 + 1013904223) >>> 0;
+        grain[idx] = ((s / 4294967296) - 0.5) * 0.14;
+      }
+    }
+
+    buildGlyphAtlas();
+  }
+  window.addEventListener("resize", resize);
+  resize();
+  window.B1ORenderEyeResize = resize;
+
+  // Pointer tracking (mouse + touch)
+  let targetMX = 0.0, targetMY = 0.0;
+  let lastMoveTime = performance.now() * 0.001;
+  let clickPulse = 0.0, glitchPulse = 0.0;
+  let blinkT = -1.0, nextBlink = 5.5;
+
+  function updatePointer(clientX, clientY) {
+    const bounds = canvas.getBoundingClientRect();
+    const compact = !!canvas.closest(".buddy-eye-visual");
+    const width = compact ? bounds.width : window.innerWidth;
+    const height = compact ? bounds.height : window.innerHeight;
+    const left = compact ? bounds.left : 0;
+    const top = compact ? bounds.top : 0;
+    targetMX = Math.max(-1, Math.min(1, ((clientX - left) / Math.max(1, width)) * 2 - 1));
+    targetMY = Math.max(-1, Math.min(1, ((clientY - top) / Math.max(1, height)) * 2 - 1));
+    lastMoveTime = performance.now() * 0.001;
+  }
+  window.addEventListener("mousemove", (e) => updatePointer(e.clientX, e.clientY));
+  window.addEventListener("mousedown", () => {
+    blinkT = 0.0;
+    clickPulse = 1.0;
+    glitchPulse = 0.85;
+  });
+  window.addEventListener("touchmove", (e) => {
+    if (e.touches.length > 0) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+  window.addEventListener("touchstart", (e) => {
+    if (e.touches.length > 0) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+    blinkT = 0.0; clickPulse = 1.0; glitchPulse = 0.75;
+  }, { passive: true });
+
+  // Gaze spring physics state
+  let yaw = 0, pitch = 0, vyaw = 0, vpitch = 0, pupilScale = 1.0;
+  let prevTime = performance.now() * 0.001;
+
+  // Fast bilinear texture lookup (zero allocations)
+  let sr = 0.35, sg = 0.08, sb = 0.09;
+  function sampleTexBilinear(u, v) {
+    if (!texData) { sr = 0.35; sg = 0.08; sb = 0.09; return; }
+    const fx = Math.max(0, Math.min(texW - 1.001, u * (texW - 1)));
+    const fy = Math.max(0, Math.min(texH - 1.001, v * (texH - 1)));
+    const x0 = fx | 0, y0 = fy | 0;
+    const dx = fx - x0, dy = fy - y0;
+    const w00 = (1 - dx) * (1 - dy), w10 = dx * (1 - dy);
+    const w01 = (1 - dx) * dy,       w11 = dx * dy;
+    const p00 = (y0 * texW + x0) * 4;
+    const p10 = p00 + 4;
+    const p01 = p00 + texW * 4;
+    const p11 = p01 + 4;
+    const inv = 1 / 255;
+    sr = (texData[p00] * w00 + texData[p10] * w10 + texData[p01] * w01 + texData[p11] * w11) * inv;
+    sg = (texData[p00 + 1] * w00 + texData[p10 + 1] * w10 + texData[p01 + 1] * w01 + texData[p11 + 1] * w11) * inv;
+    sb = (texData[p00 + 2] * w00 + texData[p10 + 2] * w10 + texData[p01 + 2] * w01 + texData[p11 + 2] * w11) * inv;
+  }
+
+  function frame(nowMs) {
+    const t = nowMs * 0.001;
+    const dt = Math.min(0.05, Math.max(0.001, t - prevTime));
+    prevTime = t;
+
+    // Gentle organic idle gaze if cursor hasn't moved for 6+ seconds
+    let mx = targetMX, my = targetMY;
+    if (t - lastMoveTime > 6.0) {
+      mx = Math.sin(t * 0.45) * 0.46 + Math.cos(t * 0.95) * 0.14;
+      my = Math.cos(t * 0.36) * 0.28;
+    }
+
+    // Customizable slow, organic blink that seals 100% cleanly shut
+    if (cfg.autoBlink && t > nextBlink && blinkT < 0) {
+      blinkT = 0.0;
+      const jitter = (Math.sin(t * 1.9) * 0.5 + 0.5) * (cfg.blinkInterval * 0.45);
+      nextBlink = t + cfg.blinkInterval + jitter;
+    }
+    let manualBlink = 0.0;
+    if (blinkT >= 0) {
+      const blinkDur = 0.25 / Math.max(0.15, cfg.blinkSpeed);
+      blinkT += dt;
+      if (blinkT < blinkDur) {
+        const u = blinkT / blinkDur;
+        // Smooth close (0..0.34), tiny natural hold shut (0.34..0.44), heavier slow open (0.44..1.0)
+        if (u < 0.34) {
+          manualBlink = Math.sin((u / 0.34) * Math.PI * 0.5);
+        } else if (u < 0.44) {
+          manualBlink = 1.0;
+        } else {
+          manualBlink = Math.sin((1.0 - (u - 0.44) / 0.56) * Math.PI * 0.5);
+        }
+      } else {
+        blinkT = -1.0;
+      }
+    }
+
+    clickPulse = Math.max(0, clickPulse - dt * 2.2);
+    glitchPulse = Math.max(0, glitchPulse - dt * 3.5);
+
+    // Gentle calm micro-motion (zero buzzing jitter in Soft / No-Flicker Mode!)
+    const saccX = cfg.antiFlicker ? 0.0 : (0.005 * Math.sin(t * 2.1) + 0.0025 * Math.cos(t * 4.7));
+    const saccY = cfg.antiFlicker ? 0.0 : (0.004 * Math.cos(t * 1.9) + 0.0020 * Math.sin(t * 4.1));
+    const sens = cfg.mouseSens;
+    const desYaw = Math.max(-0.62, Math.min(0.62, mx * 0.56 * sens + saccX));
+    const desPitch = Math.max(-0.46, Math.min(0.46, my * 0.44 * sens + saccY));
+
+    const stiff = cfg.antiFlicker ? 38.0 : 72.0;
+    const damp  = cfg.antiFlicker ? 13.0 : 15.0;
+    vyaw += ((desYaw - yaw) * stiff - vyaw * damp) * dt;
+    vpitch += ((desPitch - pitch) * stiff - vpitch * damp) * dt;
+    yaw += vyaw * dt;
+    pitch += vpitch * dt;
+
+    const distC = Math.hypot(mx, my);
+    const proximity = Math.max(0, Math.min(1, 1.0 - distC / 0.85));
+    const threat = Math.min(1.25, proximity * 0.85 + clickPulse * 0.9 + (cfg.audioReactive ? audioBass * 0.4 : 0));
+
+    const desPupil = 1.12 - 0.46 * proximity - 0.25 * clickPulse;
+    pupilScale += (desPupil - pupilScale) * Math.min(1.0, dt * 10.0);
+
+    const baseOpen = 0.72 - 0.14 * clickPulse - 0.06 * proximity;
+    // Closes all the way to 0.0 (no peeking gap during blink!)
+    const lidOpen = Math.max(0.0, Math.min(0.88, baseOpen * (1.0 - manualBlink)));
+    const openFactor = Math.min(1.0, lidOpen / 0.30);
+
+    ctx.fillStyle = "#030304";
+    ctx.fillRect(0, 0, W, H);
+
+    if (cfg.showCodeBg) {
+      ctx.font = `${Math.max(12, Math.round(H * 0.013))}px Consolas, monospace`;
+      ctx.fillStyle = "rgba(92, 86, 88, 0.20)";
+      const lh = Math.round(H * 0.023);
+      for (let y = lh; y < H; y += lh) {
+        const line = CODE_BG[((y / lh) | 0) % CODE_BG.length];
+        ctx.fillText(line, Math.round(W * 0.028), y);
+      }
+    }
+
+    rowShift.fill(0);
+    if (!cfg.antiFlicker && glitchPulse > 0.05) {
+      let seed = ((t * 48) | 0) * 2654435761;
+      const count = (6 + glitchPulse * 18) | 0;
+      for (let k = 0; k < count; k++) {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        const rr = 2 + (seed % (eyeRows - 4));
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        rowShift[rr] = ((seed % 41) - 20);
+      }
+    }
+
+    const cy = Math.cos(-yaw), sy = Math.sin(-yaw);
+    const cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const irisOuter = 0.34;
+    const pupilR = 0.132 * pupilScale;
+    const gazeLidShift = pitch * 0.30;
+    const cornerY = gazeLidShift * 0.22; // exact shared baseline so corners ALWAYS meet cleanly!
+    const invPupilFactor = (1.0 / Math.max(0.48, pupilScale) - 1.0) * 0.52;
+    const cw = atlasCellW, ch = atlasCellH;
+    const blinkPull = (0.72 - lidOpen) * 0.20;
+
+    for (let r = 0; r < eyeRows; r++) {
+      const py = (offY + r * CELL_H) | 0;
+      const shC = rowShift[r];
+      const rowOff = r * eyeCols;
+      const rowBoost = (glitchPulse > 0.05 && shC !== 0 && (r % 3 === 0)) ? glitchPulse * 0.45 : 0.0;
+
+      for (let c = 0; c < eyeCols; c++) {
+        const sc = shC === 0 ? c : (c - shC + eyeCols) % eyeCols;
+        const idx = rowOff + sc;
+
+        const ax = tAx[idx], ay = tAy[idx];
+        const tiltX = tTiltX[idx], tiltY = tTiltY[idx];
+        const absTiltX = Math.abs(tiltX);
+        const arch = tArch[idx];
+
+        // Upper & lower lids share cornerY and meet 100% seamlessly at the corners AND when fully shut!
+        const midShift = gazeLidShift * 0.38 * arch * openFactor;
+        const upperY = cornerY + midShift - lidOpen * 0.90 * arch;
+        const lowerY = cornerY + midShift + lidOpen * 0.78 * arch;
+        const insideLids = (lidOpen > 0.012) && (tiltY > upperY) && (tiltY < lowerY) && (absTiltX < 1.46);
+
+        let toneMode = 0;
+        let lum = 0.02;
+        let mixWhite = 0.0;
+
+        if (insideLids) {
+          const nx = tNx[idx], ny = tNy[idx], nz = tNz[idx];
+          const x1 = nx * cy + nz * sy;
+          const z1 = -nx * sy + nz * cy;
+          const y2 = ny * cp - z1 * sp;
+          const z2 = ny * sp + z1 * cp;
+
+          const proj = 0.54 / Math.max(0.35, z2 + 0.50);
+          const uIris = 0.50 + x1 * proj;
+          const vIris = 0.50 + y2 * proj;
+          const du = uIris - 0.50, dv = vIris - 0.50;
+          const rad = Math.hypot(du, dv);
+          const ang = Math.atan2(dv, du);
+
+          if (rad >= irisOuter) {
+            const mainVeins = Math.pow(Math.abs(Math.sin(ang * 15.0 + Math.sin(rad * 24.0) * 2.3)), 10.0);
+            const microVeins = 0.55 * Math.pow(Math.abs(Math.sin(ang * 31.0 - Math.cos(rad * 36.0) * 1.9)), 12.0);
+            const veins = Math.min(1.0, (mainVeins + microVeins) * smoothstep(irisOuter, irisOuter + 0.18, rad));
+
+            const splat = hashNoise(uIris * 28.0, vIris * 28.0, 3.1);
+            const scratch = (Math.abs(Math.sin(vIris * 120.0 + Math.cos(uIris * 18.0))) > 0.965) && (splat > 0.60);
+            if (splat > 0.88 || scratch) {
+              lum = 0.02;
+            } else {
+              const sh = Math.max(0.18, Math.min(0.88, 0.86 - (rad - irisOuter) * 1.18 - 0.22 * (1.0 - nz)));
+              if (veins > 0.26) {
+                toneMode = 1;
+                lum = Math.min(0.85, sh * 0.80 + veins * 0.32);
+              } else if (veins > 0.14) {
+                toneMode = 2;
+                lum = sh * 0.90;
+                mixWhite = Math.max(0.0, 1.0 - veins * 2.4);
+              } else {
+                toneMode = 0;
+                lum = sh;
+              }
+            }
+          } else if (rad < pupilR) {
+            lum = 0.01;
+          } else {
+            const warpZ = smoothstep(irisOuter, 0.06, rad);
+            const radW = rad * (1.0 + warpZ * invPupilFactor);
+            sampleTexBilinear(0.50 + Math.cos(ang) * radW, 0.50 + Math.sin(ang) * radW);
+            const refLum = 0.30 * sr + 0.59 * sg + 0.11 * sb;
+
+            const shard =
+              Math.pow(Math.abs(Math.sin(ang * 7.0 + 0.35)), 11.0) * 0.82 +
+              Math.pow(Math.abs(Math.cos(ang * 15.0 - 0.8)), 14.0) * 0.68 +
+              Math.pow(Math.abs(Math.sin(ang * 29.0 + rad * 24.0)), 7.0) * 0.52 +
+              Math.pow(Math.abs(Math.cos(ang * 54.0 - rad * 18.0)), 9.0) * 0.32;
+
+            const dCol = rad - (pupilR + 0.045);
+            const collarette = Math.exp(-(dCol * dCol) / 0.00055) * (0.45 + 0.55 * Math.sin(ang * 22.0 + rad * 40.0));
+
+            const dRim = rad - (irisOuter - 0.052);
+            const rimF = Math.exp(-(dRim * dRim) / 0.0018) * (0.45 + 0.85 * hashNoise(ang * 6.0, rad * 26.0, 1.7));
+
+            const iWhite = Math.min(1.0, (refLum > 0.39 ? 0.90 : 0.0) + shard * 0.78 + rimF * 0.85 + collarette * 0.40);
+            // Crisp dark-crimson radial spokes radiating from the pupil (matching reference screenshot!)
+            const spokes =
+              Math.pow(Math.abs(Math.sin(ang * 9.0 + 0.25)), 6.0) * 0.72 +
+              Math.pow(Math.abs(Math.cos(ang * 17.0 - 0.6)), 8.0) * 0.45;
+            const innerSpokeMask = smoothstep(irisOuter - 0.02, pupilR + 0.03, rad);
+            const iFib = 0.36 + 0.64 * Math.abs(Math.sin(ang * 42.0 + Math.sin(rad * 34.0) * 1.8));
+            const iAcc = Math.min(0.95, (0.38 + 0.48 * sr + 0.32 * iFib + spokes * innerSpokeMask * 0.55) * (1.0 + 0.28 * threat));
+
+            // Keep outer iris & shards crisp cold silver-white, while red spokes stay rich deep oxblood!
+            if (iWhite >= 0.62 && (spokes * innerSpokeMask < 0.46)) {
+              toneMode = 0;
+              lum = Math.min(0.94, 0.55 + iWhite * 0.38);
+            } else if (iWhite > 0.36 && (spokes * innerSpokeMask < 0.52)) {
+              toneMode = 2;
+              lum = Math.max(iAcc, iWhite * 0.88);
+              mixWhite = Math.min(1.0, (iWhite - 0.28) * 1.35);
+            } else {
+              toneMode = 1;
+              lum = iAcc * 0.86;
+            }
+
+            if (rad >= irisOuter - 0.030) {
+              lum *= 0.20;
+              toneMode = 1;
+            }
+          }
+
+          const s1dx = ax + 0.18 - yaw * 0.45, s1dy = ay + 0.16 - pitch * 0.45;
+          const s2dx = ax - 0.24 - yaw * 0.35, s2dy = ay - 0.12 - pitch * 0.35;
+          const glint = Math.min(1.0,
+            Math.exp(-(s1dx * s1dx + s1dy * s1dy) / 0.0040) +
+            0.88 * Math.exp(-(s2dx * s2dx + s2dy * s2dy) / 0.0016)
+          );
+          if (glint > 0.28) {
+            toneMode = 0;
+            lum = Math.min(1.0, Math.max(lum, glint * 1.05));
+          }
+
+          const lidSh = smoothstep(0.0, 0.14, tiltY - upperY) * smoothstep(0.0, 0.06, lowerY - tiltY);
+          lum *= 0.26 + 0.74 * lidSh;
+        } else {
+          // Outer Gothic Xerox skin + crisp tangled lashes + unified closed-blink crease
+          let inkBlack = false;
+          if (absTiltX < 1.48) {
+            const rimScale = 0.65 + 0.35 * arch; // cleanly tapers at eye corners!
+            if (Math.abs(tiltY - upperY) < 0.042 * rimScale || Math.abs(tiltY - lowerY) < 0.032 * rimScale) {
+              inkBlack = true;
+            } else if (tiltY <= upperY + 0.04 && tiltY > upperY - 0.38 * (0.35 + 0.65 * arch) && absTiltX < 1.42) {
+              if (tLashU[idx] > 0.28 + (upperY - tiltY) * 1.95) inkBlack = true;
+            } else if (tiltY >= lowerY - 0.03 && tiltY < lowerY + 0.30 * (0.35 + 0.65 * arch) && absTiltX < 1.40) {
+              if (tLashL[idx] > 0.38 + (tiltY - lowerY) * 2.25) inkBlack = true;
+            }
+          }
+          if (!inkBlack) {
+            const vig = tVignette[idx];
+            // Only sample reference skin texture near the eye; far desktop corners blend cleanly via procedural xerox noise!
+            const nearEye = smoothstep(2.45, 1.35, Math.abs(ax)) * smoothstep(1.85, 0.95, Math.abs(ay));
+            let sLum = 0.0;
+            if (nearEye > 0.01) {
+              const midLid = (upperY + lowerY) * 0.5;
+              const pullSign = Math.tanh((tiltY - midLid) * 8.0); // smooth, zero hard jump!
+              const vShift = blinkPull * pullSign * tPullMask[idx];
+              sampleTexBilinear(
+                Math.max(0.02, Math.min(0.98, 0.50 + ax * 0.30)),
+                Math.max(0.02, Math.min(0.98, 0.50 + ay * 0.40 + vShift))
+              );
+              const refSkin = 0.35 * sr + 0.50 * sg + 0.35 * tSkinN[idx];
+              const outerSkin = tSkinN[idx] * 0.54;
+              sLum = Math.min(1.0, (refSkin * nearEye + outerSkin * (1.0 - nearEye)) * vig);
+            } else {
+              sLum = Math.min(1.0, tSkinN[idx] * 0.52 * vig);
+            }
+
+            if (sLum > 0.63) {
+              // Stark cold chalk-white xerox patches around the lower/upper lids
+              toneMode = 0;
+              lum = 0.86 * vig;
+            } else if (sLum > 0.27) {
+              // Deep, muted dried-blood crimson outer shadow (never bright neon red!)
+              toneMode = 1;
+              lum = Math.max(0.16, Math.min(0.62, sLum * 0.76 * (1.0 + 0.16 * threat)));
+            }
+          }
+        }
+
+        if (rowBoost > 0) {
+          lum = Math.min(1.0, lum + rowBoost);
+          if (toneMode === 0) { toneMode = 2; mixWhite = 0.55; }
+        }
+
+        const grainAmt = cfg.antiFlicker ? 0.14 : 0.62;
+        const density = Math.max(0, Math.min(1, lum + grain[idx] * grainAmt));
+        if (density <= 0.10) continue;
+
+        const chIdx = (density * (activeRampLen - 1)) | 0;
+        if (chIdx === 0) continue;
+
+        let palIdx = 0;
+        if (toneMode === 0) {
+          palIdx = Math.max(0, Math.min(PAL_GRAY - 1, (lum * (PAL_GRAY - 1)) | 0));
+        } else if (toneMode === 1 || lum < 0.48) {
+          palIdx = PAL_GRAY + Math.max(0, Math.min(PAL_ACC - 1, (lum * (PAL_ACC - 1)) | 0));
+        } else {
+          const effMix = mixWhite * Math.min(1.0, (lum - 0.35) / 0.65);
+          palIdx = PAL_GRAY + PAL_ACC + Math.max(0, Math.min(PAL_MIX - 1, (effMix * (PAL_MIX - 1)) | 0));
+        }
+
+        ctx.drawImage(
+          atlasCanvas,
+          chIdx * cw, palIdx * ch, cw, ch,
+          (offX + c * CELL_W) | 0, py, cw, ch
+        );
+      }
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
+})();
+</script>
   <script>
   (() => {
     'use strict';
@@ -1087,6 +2141,431 @@
       }
     });
   })();
-  </script>
+  
+  // The roaming pixel eye uses the original eye-creature behavior from the previous build.
+  (() => {
+const root = document.getElementById('roamingBuddy');
+  const hit = document.getElementById('buddyButton');
+  const bubble = document.getElementById('buddyBubble');
+  const message = document.getElementById('buddyMessage');
+  const moodLabel = document.getElementById('buddyMood');
+  const baseArt = document.getElementById('buddyEyeBase');
+  const irisArt = document.getElementById('buddyIris');
+  if (!root || !hit || !bubble || !message || !baseArt || !irisArt) return;
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+  const random = (min, max) => min + Math.random() * (max - min);
+  const now = () => performance.now();
+
+  function makeGrid(width, height) {
+    return Array.from({length:height}, () => Array.from({length:width}, () => ({ch:' ', cls:''})));
+  }
+  function put(grid, x, y, ch, cls) {
+    x = Math.round(x); y = Math.round(y);
+    if (y < 0 || y >= grid.length || x < 0 || x >= grid[0].length) return;
+    grid[y][x] = {ch, cls};
+  }
+  function gridHTML(grid) {
+    return grid.map(row => row.map(cell => {
+      if (!cell.ch || cell.ch === ' ') return ' ';
+      return '<span class="' + cell.cls + '">' + cell.ch + '</span>';
+    }).join('')).join('\n');
+  }
+
+  // Dense spherical sclera with a broken, fleshy rim, uneven lid contour and fine veins.
+  function renderEyeBase() {
+    const width=47,height=23,cx=23,cy=11,rx=21.2,ry=9.6;
+    const grid=makeGrid(width,height);
+    const ramp=' .,:;irsXA253hMHGS#9B%$@';
+    for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+      const dx=(x-cx)/rx,dy=(y-cy)/ry;
+      const angle=Math.atan2(dy,dx);
+      const wobble=1+0.018*Math.sin(angle*7.0)+0.012*Math.sin(angle*13.0);
+      const radius=Math.sqrt(dx*dx+dy*dy);
+      if(radius>wobble)continue;
+      if(radius>.925){
+        const upper=y<cy;
+        const ch=upper?(x%4===0?'╱':x%3===0?'━':'═'):(x%4===0?'╲':x%3===0?'━':'─');
+        put(grid,x,y,ch,upper?'eye-contour':'eye-lid');
+        continue;
+      }
+      const light=clamp(.78-.22*Math.abs(dx)-.25*Math.abs(dy)+.15*(-dx-dy),.12,.98);
+      const index=Math.round(light*(ramp.length-1));
+      const ch=ramp[index];
+      const cls=light>.72?'eye-sclera-light':light<.36?'eye-sclera-shade':'eye-sclera';
+      put(grid,x,y,ch,cls);
+    }
+
+    // Branching red capillaries stop before the iris, so the eyeball reads as an organic eye.
+    const veins=[
+      [-2.78,[-1,0,1]],[-2.26,[1,0,-1]],[-1.78,[-1,0,1]],[-1.28,[1,0,-1]],
+      [-.92,[-1,0,1]],[.38,[1,0,-1]],[.82,[-1,0,1]],[1.28,[1,0,-1]],
+      [1.76,[-1,0,1]],[2.22,[1,0,-1]],[2.72,[-1,0,1]]
+    ];
+    for(let i=0;i<veins.length;i++){
+      const [a,pattern]=veins[i];
+      const sx=cx+Math.cos(a)*rx*.94, sy=cy+Math.sin(a)*ry*.94;
+      const ex=cx+Math.cos(a)*8.1, ey=cy+Math.sin(a)*4.3;
+      const steps=11;
+      for(let n=0;n<steps;n++){
+        const t=n/(steps-1),curve=Math.sin(t*Math.PI)*(i%2?1:-1)*1.15;
+        const px=sx+(ex-sx)*t, py=sy+(ey-sy)*t+curve;
+        const glyph=pattern[(n+i)%pattern.length]===1?'╱':pattern[(n+i)%pattern.length]===-1?'╲':(n%3?'·':':');
+        if(Math.hypot((px-cx)/8.0,(py-cy)/4.4)>1.06)put(grid,px,py,glyph,'eye-vein');
+        if(n===4||n===7){
+          put(grid,px+(i%2?1:-1),py+(i%3?1:-1),'·','eye-vein-dark');
+        }
+      }
+    }
+
+    // Individually drawn lashes and the heavy upper lid create a recognizable silhouette.
+    for(let x=5;x<43;x+=3){
+      const dx=(x-cx)/rx;
+      const half=ry*Math.sqrt(Math.max(0,1-dx*dx));
+      const y=Math.round(cy-half);
+      if(x%2===0)put(grid,x,y-1,x%4===0?'╱':'╲','eye-lash');
+      if(x%4===1)put(grid,x+1,y-2,'·','eye-vein-dark');
+    }
+    put(grid,4,10,'╲','eye-contour');put(grid,5,8,'╲','eye-contour');
+    put(grid,42,10,'╱','eye-contour');put(grid,41,8,'╱','eye-contour');
+    baseArt.innerHTML=gridHTML(grid);
+  }
+
+  // Radial crimson iris, concentric limbal rings, dozens of ASCII fibre strokes and a deep pupil.
+  function renderEyeIris() {
+    const width=25,height=17,cx=12,cy=8,rx=11.4,ry=7.7;
+    const grid=makeGrid(width,height);
+    for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+      const dx=(x-cx)/rx,dy=(y-cy)/ry;
+      const r=Math.sqrt(dx*dx+dy*dy),a=Math.atan2(dy,dx);
+      if(r>1)continue;
+      if(r>.88){
+        put(grid,x,y,(x+y)%2?'@':'%','eye-iris-edge');
+      }else if(r>.70){
+        const fibre=Math.sin(a*27+r*8);
+        put(grid,x,y,fibre>.15?'#':fibre<-.45?'+':'*','eye-iris-dark');
+      }else if(r>.49){
+        const fibre=Math.sin(a*31+Math.cos(a*7)*2.1);
+        const ch=fibre>.45?'╱':fibre<-.45?'╲':(x+y)%3?'|':':';
+        put(grid,x,y,ch,fibre>.35?'eye-iris-light':'eye-iris-red');
+      }else if(r>.34){
+        put(grid,x,y,(x+y)%2?'x':'+','eye-pupil');
+      }else{
+        put(grid,x,y,(x+y)%3?'@':'0','eye-pupil');
+      }
+    }
+    // Two hard white glints make the cornea read as wet glass, not a flat red disk.
+    put(grid,7,4,'*','eye-pupil-glint');
+    put(grid,8,4,'.','eye-pupil-glint');
+    put(grid,9,5,'·','eye-pupil-glint');
+    put(grid,16,11,'.','eye-iris-light');
+    irisArt.innerHTML=gridHTML(grid);
+  }
+
+  renderEyeBase();
+  renderEyeIris();
+
+  let x = window.innerWidth > 560 ? window.innerWidth - 178 : window.innerWidth * .5;
+  let y = Math.max(218, window.innerHeight - 190);
+  let target = {x,y};
+  let cursor = {x:window.innerWidth*.5,y:window.innerHeight*.5,known:false};
+  let lastPointerAt = now();
+  let lastChaseAt = now();
+  let nextRoamAt = now()+random(32000,48000);
+  let chaseUntil = 0;
+  let lastFrame = 0;
+  let nextBlinkAt = now()+random(4300,7900);
+  let bubbleUntil = 0;
+  let pokeCount = 0;
+  let lastPokeAt = 0;
+  let hovered = false;
+  let hasSeenPointer = false;
+  let movement = 'idle';
+
+  function bounds() {
+    const halfX=Math.min(166,window.innerWidth*.5);
+    return {
+      minX:halfX,maxX:Math.max(halfX,window.innerWidth-halfX),
+      minY:Math.min(178,Math.max(145,window.innerHeight*.3)),
+      maxY:Math.max(178,window.innerHeight-155)
+    };
+  }
+  function pointOnScreen() {
+    const b=bounds();
+    const routes=[[.16,.32],[.82,.3],[.78,.73],[.18,.7],[.5,.27],[.5,.76],[.32,.49],[.69,.53]];
+    const [px,py]=routes[(Math.random()*routes.length)|0];
+    return {
+      x:clamp(window.innerWidth*px+random(-22,22),b.minX,b.maxX),
+      y:clamp(window.innerHeight*py+random(-18,18),b.minY,b.maxY)
+    };
+  }
+  function position() {
+    root.style.left=x+'px';root.style.top=y+'px';
+    root.classList.toggle('bubble-left',x>window.innerWidth-190);
+    root.classList.toggle('bubble-right',x<190);
+    root.classList.toggle('bubble-below',y<175);
+  }
+  function showBubble(text,mood='idle',duration=4800) {
+    message.textContent=text;
+    root.dataset.overrideText=text;
+    root.dataset.overrideUntil=String(Date.now()+duration);
+    bubbleUntil=now()+duration;
+    root.classList.add('bubble-visible');
+    root.classList.toggle('mood-alert',mood==='alert'||mood==='annoyed');
+    root.classList.toggle('mood-ready',mood==='ready');
+    root.classList.toggle('mood-working',mood==='working');
+    root.classList.toggle('is-annoyed',mood==='annoyed');
+    if(moodLabel&&mood!=='idle')moodLabel.textContent=mood==='annoyed'?'B1O / HEY!':'B1O / GUIDE';
+  }
+  window.B1OBuddySay=showBubble;
+  window.B1OBuddyActivate=()=>{
+    movement='idle';
+    target={x,y};
+    nextRoamAt=now()+random(32000,48000);
+  };
+
+  function chaseCursor(duration=2600) {
+    if(!cursor.known)return;
+    const b=bounds();
+    const side=cursor.x>window.innerWidth*.5?-1:1;
+    target={
+      x:clamp(cursor.x+side*104,b.minX,b.maxX),
+      y:clamp(cursor.y+random(-78,-42),b.minY,b.maxY)
+    };
+    chaseUntil=now()+duration;
+    lastChaseAt=now();
+    movement='chase';
+    root.classList.add('is-chasing');
+  }
+  function pointerMove(event) {
+    cursor.x=event.clientX;cursor.y=event.clientY;
+    cursor.known=true;hasSeenPointer=true;lastPointerAt=now();
+    if(movement==='chase'&&now()<chaseUntil){
+      const b=bounds(),side=cursor.x>window.innerWidth*.5?-1:1;
+      target={x:clamp(cursor.x+side*104,b.minX,b.maxX),y:clamp(cursor.y-60,b.minY,b.maxY)};
+      chaseUntil=Math.min(chaseUntil+180,now()+950);
+    }
+  }
+  window.addEventListener('pointermove',pointerMove,{passive:true});
+
+  hit.addEventListener('pointerenter',()=>{
+    hovered=true;root.classList.add('is-hovered');
+    movement='idle';target={x,y};
+    if(root.classList.contains('is-visible'))showBubble('You found me. Try not to poke the eye.', 'idle',2600);
+  });
+  hit.addEventListener('pointerleave',()=>{
+    hovered=false;root.classList.remove('is-hovered');
+    nextRoamAt=Math.max(nextRoamAt,now()+12000);
+  });
+  hit.addEventListener('click',()=>{
+    const t=now();pokeCount=t-lastPokeAt<6500?pokeCount+1:1;lastPokeAt=t;
+    root.classList.remove('is-poked');void hit.offsetWidth;root.classList.add('is-poked');
+    if(pokeCount===1)showBubble('Ow. That is my eye, you know.', 'annoyed',3600);
+    else if(pokeCount===2)showBubble('Seriously? I’m trying to help here.', 'annoyed',4200);
+    else{
+      showBubble('That’s it. Catch me if you can!', 'annoyed',4700);
+      chaseCursor(3200);
+    }
+  });
+
+  function blink() {
+    root.classList.remove('is-blinking');void hit.offsetWidth;root.classList.add('is-blinking');
+    window.setTimeout(()=>root.classList.remove('is-blinking'),280);
+    nextBlinkAt=now()+random(4600,9200);
+  }
+  function beginRoam() {
+    target=pointOnScreen();
+    movement='roam';
+    nextRoamAt=Infinity;
+  }
+
+  function frame(timestamp) {
+    requestAnimationFrame(frame);
+    if(!root.classList.contains('is-visible')||document.hidden){lastFrame=timestamp;return;}
+    if(timestamp-lastFrame<32)return;
+    const dt=Math.min(.05,Math.max(.001,(timestamp-(lastFrame||timestamp))/1000));
+    lastFrame=timestamp;
+
+    if(timestamp>nextBlinkAt)blink();
+    if(cursor.known){
+      const irisX=clamp((cursor.x-x)/170,-1,1)*7;
+      const irisY=clamp((cursor.y-y)/145,-1,1)*5;
+      irisArt.style.transform='translate(calc(-50% + '+irisX.toFixed(1)+'px),calc(-50% + '+irisY.toFixed(1)+'px))';
+    }
+    if(root.classList.contains('bubble-visible')&&timestamp>bubbleUntil){
+      root.classList.remove('bubble-visible');
+    }
+    if(movement==='idle'&&!hovered&&timestamp>nextRoamAt)beginRoam();
+
+    // Only approach the pointer after a long quiet spell, and never more than once per 45s.
+    if(movement==='idle'&&!hovered&&hasSeenPointer&&timestamp-lastPointerAt>14500&&
+       timestamp-lastChaseAt>45000&&Math.random()<.025){
+      showBubble('You’ve gone quiet. Need me to check something?', 'idle',4200);
+      chaseCursor(2500);
+    }
+
+    const dx=target.x-x,dy=target.y-y,distance=Math.hypot(dx,dy);
+    const speed=movement==='chase'?205:138;
+    if(distance>1){
+      const step=Math.min(1,speed*dt/distance);
+      x+=dx*step;y+=dy*step;
+    }
+    if(distance<=15&&movement!=='idle'){
+      movement='idle';
+      root.classList.remove('is-chasing');
+      if(chaseUntil>0&&timestamp<chaseUntil){
+        chaseUntil=0;
+        nextRoamAt=timestamp+random(28000,44000);
+      }else{
+        nextRoamAt=timestamp+random(30000,52000);
+      }
+    }
+    root.classList.toggle('is-running',movement!=='idle'&&distance>13);
+    root.classList.toggle('is-chasing',movement==='chase');
+    if(Math.abs(dx)>2)root.classList.toggle('face-left',dx<0);
+    position();
+  }
+
+  position();
+  window.addEventListener('resize',()=>{
+    const b=bounds();x=clamp(x,b.minX,b.maxX);y=clamp(y,b.minY,b.maxY);
+    if(movement==='idle')target={x,y};else target=pointOnScreen();
+    position();
+  },{passive:true});
+  requestAnimationFrame(frame);
+})();
+  })();
+
+  // Keep the creature's guidance in sync with the actual Bridge / iPhone / install state.
+  (() => {
+    const bridge = document.getElementById('bridgePill');
+    const bridgeText = document.getElementById('bridgeState');
+    const device = document.getElementById('deviceTitle');
+    const description = document.getElementById('deviceDescription');
+    const progress = document.getElementById('progressArea');
+    const progressMessage = document.getElementById('progressMessage');
+    let lastKey = '';
+    let scheduled = false;
+    const sync = () => {
+      scheduled = false;
+      const bridgeState = (bridgeText?.textContent || 'Bridge offline').trim();
+      const deviceState = (device?.textContent || 'Waiting for Bridge').trim();
+      const detail = (description?.textContent || '').trim();
+      const installing = !!progress && !progress.hidden;
+      const progressCopy = (progressMessage?.textContent || '').trim();
+      let mood = 'idle';
+      let message = 'Start B1O Bridge on this computer. I’ll keep an eye on the local USB connection.';
+      if (installing) {
+        mood = 'working';
+        message = progressCopy || 'Installation is running. Keep your iPhone unlocked and connected by USB.';
+      } else if (/error|blocked|failed|missing|not trusted/i.test(bridgeState + ' ' + deviceState + ' ' + detail)) {
+        mood = 'alert';
+        message = detail || 'Something needs attention. Check the Bridge status, then try again.';
+      } else if (/ready|connected|trusted/i.test(deviceState)) {
+        mood = 'ready';
+        message = 'Your iPhone is connected and trusted. Choose Rubygram or Biogram, then install.';
+      } else if (/online|connected/i.test(bridgeState)) {
+        mood = 'working';
+        message = 'Bridge is online. Connect one iPhone over USB and approve the Trust prompt.';
+      }
+      const key = [bridgeState, deviceState, installing, message].join('|');
+      if (key !== lastKey) {
+        lastKey = key;
+        if (window.B1OBuddySay) window.B1OBuddySay(message, mood, 5600);
+      }
+    };
+    const observer = new MutationObserver(() => {
+      if (scheduled) return;
+      scheduled = true;
+      window.setTimeout(sync, 160);
+    });
+    const root = document.getElementById('main');
+    if (root) observer.observe(root, {subtree:true,childList:true,characterData:true,attributes:true});
+    sync();
+  })();
+
+  // The full-screen eye is the opening scene. Scroll or press Enter Installer to reveal the UI.
+  (() => {
+    const portal = document.getElementById('eyePortal');
+    const core = document.getElementById('eyeCore');
+    const bar = document.getElementById('eyeProgress');
+    const button = document.getElementById('eyeEnter');
+    const buddy = document.getElementById('roamingBuddy');
+    if (!portal || !core || !bar || !buddy) return;
+    let entered = false;
+    let target = 0;
+    let current = 0;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function enterWorkspace() {
+      if (entered) return;
+      entered = true;
+      target = current = 1;
+      portal.classList.add('is-leaving');
+      portal.setAttribute('aria-hidden', 'true');
+      buddy.classList.add('is-visible');
+      buddy.setAttribute('aria-hidden', 'false');
+      document.getElementById('buddyButton')?.removeAttribute('tabindex');
+      window.B1OBuddyActivate?.();
+      if (!buddy.dataset.firstGreeting) {
+        buddy.dataset.firstGreeting = '1';
+        window.B1OBuddySay?.('Hey. I’m back. I’ll watch the USB link while you work.', 'idle', 6400);
+      }
+      document.body.classList.add('b1o-entered');
+    }
+
+    function returnToEye() {
+      if (!entered) return;
+      entered = false;
+      target = current = 0;
+      portal.classList.remove('is-leaving');
+      portal.setAttribute('aria-hidden', 'false');
+      buddy.classList.remove('is-visible');
+      buddy.setAttribute('aria-hidden', 'true');
+      document.getElementById('buddyButton')?.setAttribute('tabindex', '-1');
+      document.body.classList.remove('b1o-entered');
+      core.style.transform = 'scale(1)';
+      portal.style.opacity = '1';
+      portal.style.visibility = 'visible';
+      portal.style.pointerEvents = 'auto';
+      requestAnimationFrame(animate);
+    }
+
+    function updatePortal() {
+      if (entered) {
+        if (window.scrollY <= 2) returnToEye();
+        return;
+      }
+      const threshold = Math.max(1, window.innerHeight * .98);
+      target = Math.max(0, Math.min(1, window.scrollY / threshold));
+      if (window.scrollY >= threshold) enterWorkspace();
+    }
+
+    function animate() {
+      if (entered) return;
+      current += (target - current) * (reduced ? 1 : .065);
+      if (Math.abs(target - current) < .001) current = target;
+      const p = Math.max(0, Math.min(1, current));
+      const eased = p * p * (3 - 2 * p);
+      core.style.transform = 'scale(' + (1 + eased * 2.35) + ')';
+      portal.style.opacity = String(1 - eased);
+      portal.style.visibility = eased > .997 ? 'hidden' : 'visible';
+      bar.style.width = (p * 100) + '%';
+      requestAnimationFrame(animate);
+    }
+
+    button?.addEventListener('click', () => {
+      const spacer = document.querySelector('.portal-spacer');
+      const top = spacer?.offsetHeight || window.innerHeight;
+      window.scrollTo({top,behavior:reduced ? 'auto' : 'smooth'});
+    });
+    window.addEventListener('scroll', updatePortal, {passive:true});
+    window.addEventListener('resize', updatePortal, {passive:true});
+    updatePortal();
+    requestAnimationFrame(animate);
+  })();
+
+</script>
 </body>
 </html>
