@@ -352,6 +352,167 @@ a{color:inherit;text-decoration:none}
 }
 @media(prefers-reduced-motion:reduce){.phone-control-label i{animation:none}.term-panel,.term-mod,.phone-control-button,.phone-tool-button{transition:none}}
 
+
+/* B1O FIELD ASSISTANT — the original eye, now living inside the connection flow. */
+#phoneStage{
+  height:258px!important;
+  min-height:258px!important;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 66%,rgba(122,29,38,.13),transparent 62%),
+    linear-gradient(180deg,#070a0c,#050708)!important;
+}
+#phoneStage:before{
+  opacity:.18;
+  background-size:28px 28px;
+}
+#phoneStage:after{opacity:.16}
+#phoneAscii,#phoneControlsRoot,.ascii-hint{display:none!important}
+.buddy-stage{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .6s cubic-bezier(.22,.72,.24,1),visibility .6s;
+}
+.buddy-stage.is-visible{opacity:1;visibility:visible}
+.buddy-speech{
+  position:absolute;
+  z-index:5;
+  top:13px;
+  left:14px;
+  right:14px;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  min-height:57px;
+  padding:9px 12px;
+  border:1px solid rgba(119,132,138,.28);
+  background:rgba(8,11,13,.89);
+  box-shadow:0 8px 24px rgba(0,0,0,.18);
+  text-align:left;
+}
+.buddy-kicker{
+  color:#a34a53;
+  font-size:7px;
+  letter-spacing:.16em;
+}
+.buddy-message{
+  max-width:620px;
+  color:#c6cdcf;
+  font-family:var(--sans);
+  font-size:10px;
+  line-height:1.45;
+}
+.buddy-character{
+  position:absolute;
+  z-index:2;
+  top:68%;
+  left:50%;
+  width:220px;
+  height:158px;
+  transform:translate(-50%,-50%);
+  animation:buddy-patrol 8.4s cubic-bezier(.42,0,.28,1) infinite;
+  will-change:transform;
+}
+.buddy-eye-visual{
+  position:absolute;
+  z-index:2;
+  top:43%;
+  left:50%;
+  width:184px;
+  height:126px;
+  overflow:hidden;
+  transform:translate(-50%,-50%);
+  background:#030304;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 52%,transparent 78%);
+  mask-image:radial-gradient(ellipse at center,#000 52%,transparent 78%);
+}
+.buddy-eye-visual .eye-core{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  transform:scale(1);
+  transform-origin:center;
+}
+.buddy-eye-visual #c{position:absolute;inset:0;width:100%;height:100%}
+.buddy-limb{
+  position:absolute;
+  z-index:3;
+  color:#aab3b6;
+  font-family:var(--mono);
+  text-shadow:0 0 8px rgba(166,183,188,.16);
+  user-select:none;
+}
+.buddy-limb span{display:block;font-size:31px;line-height:1}
+.buddy-limb i{
+  position:absolute;
+  color:#d1d7d8;
+  font-size:10px;
+  font-style:normal;
+}
+.buddy-arm{top:49px;width:43px;height:44px}
+.buddy-arm-left{left:5px;transform-origin:top right;animation:buddy-arm-left 1.45s ease-in-out infinite}
+.buddy-arm-right{right:5px;transform-origin:top left;animation:buddy-arm-right 1.3s ease-in-out infinite}
+.buddy-arm-left span{transform:rotate(13deg)}
+.buddy-arm-right span{transform:rotate(-13deg)}
+.buddy-arm-left i{left:0;bottom:0}
+.buddy-arm-right i{right:0;bottom:0}
+.buddy-leg{bottom:2px;width:39px;height:39px}
+.buddy-leg-left{left:70px;transform-origin:top center;animation:buddy-leg-left .58s ease-in-out infinite alternate}
+.buddy-leg-right{right:70px;transform-origin:top center;animation:buddy-leg-right .58s ease-in-out infinite alternate}
+.buddy-leg span{font-size:27px}
+.buddy-leg-left i{left:0;bottom:0}
+.buddy-leg-right i{right:0;bottom:0}
+.buddy-stage-foot{
+  position:absolute;
+  z-index:5;
+  left:14px;
+  right:14px;
+  bottom:10px;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  color:#7f8a8f;
+  font-size:7px;
+  letter-spacing:.11em;
+}
+#buddyMood{color:#aab4b7}
+#eyeBuddy.is-arriving{animation:buddy-arrive .85s cubic-bezier(.16,.8,.25,1) both, buddy-patrol 8.4s 0.85s cubic-bezier(.42,0,.28,1) infinite}
+#eyeBuddy.is-ready .buddy-arm-left,
+#eyeBuddy.is-ready .buddy-arm-right{animation-duration:.7s}
+#eyeBuddy.is-ready{filter:drop-shadow(0 0 12px rgba(166,184,151,.12))}
+#eyeBuddy.is-alert{animation:buddy-alert .42s ease-in-out 1}
+#eyeBuddy.is-working .buddy-leg-left,
+#eyeBuddy.is-working .buddy-leg-right{animation-duration:.28s}
+@keyframes buddy-patrol{
+  0%,100%{transform:translate(-50%,-50%)}
+  23%{transform:translate(calc(-50% - 25px),calc(-50% - 2px))}
+  48%{transform:translate(calc(-50% + 17px),-50%)}
+  76%{transform:translate(calc(-50% + 28px),calc(-50% - 1px))}
+}
+@keyframes buddy-arm-left{0%,100%{rotate:-8deg}50%{rotate:15deg}}
+@keyframes buddy-arm-right{0%,100%{rotate:9deg}50%{rotate:-16deg}}
+@keyframes buddy-leg-left{from{rotate:13deg}to{rotate:-12deg}}
+@keyframes buddy-leg-right{from{rotate:-12deg}to{rotate:13deg}}
+@keyframes buddy-arrive{0%{opacity:0;translate:0 -28px;scale:.78}100%{opacity:1;translate:0 0;scale:1}}
+@keyframes buddy-alert{0%,100%{translate:0 0}30%{translate:-4px 0}65%{translate:4px 0}}
+@media(max-width:540px){
+  #phoneStage{height:236px!important;min-height:236px!important}
+  .buddy-character{top:69%;scale:.88}
+  .buddy-eye-visual{width:170px;height:116px}
+  .buddy-speech{top:10px;left:10px;right:10px;padding:8px 10px}
+  .buddy-message{font-size:9px}
+  .buddy-stage-foot{left:10px;right:10px;font-size:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  .buddy-character,.buddy-arm,.buddy-leg,#eyeBuddy.is-arriving{animation:none!important}
+  .buddy-stage{transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -388,10 +549,27 @@ a{color:inherit;text-decoration:none}
 
     <div class="term-grid">
       <section class="term-panel term-device" id="deviceCard" aria-live="polite">
-        <div class="term-panel-head"><span>01 / DEVICE LINK</span><span id="deviceMeta">USB · WAITING</span></div>
-        <div class="ascii-stage" id="phoneStage" aria-label="Interactive three dimensional ASCII iPhone model. Drag to rotate and use the scroll wheel to zoom.">
-          <canvas id="phoneAscii" aria-hidden="true"></canvas>
-          <span class="ascii-hint">DRAG / ROTATE &nbsp;·&nbsp; SCROLL / ZOOM</span>
+        <div class="term-panel-head"><span>01 / DEVICE CONNECTION</span><span id="deviceMeta">USB · WAITING</span></div>
+        <div class="ascii-stage" id="phoneStage" aria-label="B1O ASCII eye assistant. It watches the connection state and explains the next step.">
+          <canvas id="phoneAscii" aria-hidden="true" hidden></canvas>
+          <div class="buddy-stage" id="buddyStage">
+            <div class="buddy-speech" role="status" aria-live="polite">
+              <span class="buddy-kicker">B1O / FIELD ASSISTANT</span>
+              <span class="buddy-message" id="buddyMessage">I’ll guide you through the connection, one step at a time.</span>
+            </div>
+            <div class="buddy-character" id="eyeBuddy" aria-hidden="true">
+              <div class="buddy-limb buddy-arm buddy-arm-left"><span>╲</span><i>o</i></div>
+              <div class="buddy-limb buddy-arm buddy-arm-right"><span>╱</span><i>o</i></div>
+              <div class="buddy-eye-visual" id="buddyVisual"></div>
+              <div class="buddy-limb buddy-leg buddy-leg-left"><span>╱</span><i>⌟</i></div>
+              <div class="buddy-limb buddy-leg buddy-leg-right"><span>╲</span><i>⌞</i></div>
+            </div>
+            <div class="buddy-stage-foot">
+              <span id="buddyMood">LOCAL GUIDE / WAITING</span>
+              <span>NO ACCOUNT · LOCAL USB</span>
+            </div>
+          </div>
+          <span class="ascii-hint" hidden>DRAG / ROTATE</span>
         </div>
 
         <div class="phone-control-rail" id="phoneControlsRoot" aria-label="3D phone model controls">
@@ -428,10 +606,10 @@ a{color:inherit;text-decoration:none}
       </section>
 
       <section class="term-panel term-apps">
-        <div class="term-panel-head"><span>02 / SELECT MOD</span><span>GITHUB RELEASES · LATEST</span></div>
+        <div class="term-panel-head"><span>02 / CHOOSE APP</span><span>GITHUB RELEASES · LATEST</span></div>
         <div class="term-apps-intro">
-          <strong>Available packages</strong>
-          <p>Select one IPA. B1O Bridge downloads and installs it on the connected iPhone.</p>
+          <strong>Choose your iOS app</strong>
+          <p>Pick one build. B1O Bridge will download the latest IPA and install it over USB.</p>
         </div>
         <div class="term-mod-list" role="group" aria-label="Choose an application">
           <button class="term-mod selected" type="button" data-app="rubygram" aria-pressed="true">
@@ -683,15 +861,22 @@ a{color:inherit;text-decoration:none}
   }
 
   function resize() {
+    const bounds = canvas.getBoundingClientRect();
+    const compact = !!canvas.closest(".buddy-eye-visual");
+    const cssWidth = bounds.width || window.innerWidth;
+    const cssHeight = bounds.height || window.innerHeight;
     const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
-    W = Math.floor(window.innerWidth * dpr);
-    H = Math.floor(window.innerHeight * dpr);
+    W = Math.max(1, Math.floor(cssWidth * dpr));
+    H = Math.max(1, Math.floor(cssHeight * dpr));
     canvas.width = W;
     canvas.height = H;
     ctx.imageSmoothingEnabled = false;
 
-    // 100% full-screen seamless ASCII grid (zero vertical black cutoff bars on 16:9 / 21:9!)
-    eyeCols = cfg.asciiDetail;
+    // Keep the original full-screen renderer intact, then recompose it at a
+    // smaller, denser scale when the same canvas becomes the in-panel assistant.
+    eyeCols = compact
+      ? Math.max(72, Math.min(156, Math.round(cssWidth * 0.43)))
+      : cfg.asciiDetail;
     CELL_W = W / eyeCols;
     CELL_H = CELL_W * 1.46; // crisp monospace terminal aspect
     eyeRows = Math.max(40, Math.ceil(H / CELL_H));
@@ -717,7 +902,7 @@ a{color:inherit;text-decoration:none}
     rowShift = new Int16Array(eyeRows + 4);
 
     // Isotropic eye coordinate scaling controlled by cfg.eyeSize (clean breathing room on desktop!)
-    const unitPx = Math.min(W * 0.5625, H) * 0.50 * cfg.eyeSize;
+    const unitPx = Math.min(W * 0.5625, H) * 0.50 * (compact ? 1.16 : cfg.eyeSize);
     const invUnit = 1.0 / Math.max(10, unitPx);
     const halfW = W * 0.5, halfH = H * 0.5;
     const rSphere = 1.18, rSphere2 = rSphere * rSphere, invR = 1.0 / rSphere;
@@ -778,6 +963,7 @@ a{color:inherit;text-decoration:none}
   }
   window.addEventListener("resize", resize);
   resize();
+  window.B1ORenderEyeResize = resize;
 
   // Pointer tracking (mouse + touch)
   let targetMX = 0.0, targetMY = 0.0;
@@ -786,8 +972,14 @@ a{color:inherit;text-decoration:none}
   let blinkT = -1.0, nextBlink = 5.5;
 
   function updatePointer(clientX, clientY) {
-    targetMX = Math.max(-1, Math.min(1, (clientX / window.innerWidth) * 2 - 1));
-    targetMY = Math.max(-1, Math.min(1, (clientY / window.innerHeight) * 2 - 1));
+    const bounds = canvas.getBoundingClientRect();
+    const compact = !!canvas.closest(".buddy-eye-visual");
+    const width = compact ? bounds.width : window.innerWidth;
+    const height = compact ? bounds.height : window.innerHeight;
+    const left = compact ? bounds.left : 0;
+    const top = compact ? bounds.top : 0;
+    targetMX = Math.max(-1, Math.min(1, ((clientX - left) / Math.max(1, width)) * 2 - 1));
+    targetMY = Math.max(-1, Math.min(1, ((clientY - top) / Math.max(1, height)) * 2 - 1));
     lastMoveTime = performance.now() * 0.001;
   }
   window.addEventListener("mousemove", (e) => updatePointer(e.clientX, e.clientY));
@@ -1166,6 +1358,80 @@ a{color:inherit;text-decoration:none}
     output.prepend(row);
     while (output.children.length > 4) output.lastElementChild.remove();
   }
+  function updateBuddyMessage() {
+    const message = $('#buddyMessage');
+    if (!message) return;
+    const bridge = state.bridge;
+    const device = bridge?.device;
+    const toolsReady = !!(bridge?.tools?.ideviceId && bridge?.tools?.ideviceInstaller);
+    const job = bridge?.job;
+    let copy = 'I’ll guide you through the connection, one step at a time.';
+    let mood = 'idle';
+    let label = 'LOCAL GUIDE / WAITING';
+
+    if (state.installPending || isBusy(job)) {
+      copy = 'Installation is running. Keep your iPhone unlocked and connected by USB.';
+      mood = 'working';
+      label = 'INSTALL / RUNNING';
+    } else if (job?.status === 'complete') {
+      copy = 'All done. Your app has been installed on the connected iPhone.';
+      mood = 'ready';
+      label = 'INSTALL / COMPLETE';
+    } else if (job?.status === 'error') {
+      copy = 'The installation stopped. Check the latest Bridge output below, then try again.';
+      mood = 'alert';
+      label = 'INSTALL / NEEDS ATTENTION';
+    } else if (!state.bridgeOnline) {
+      if (state.loopbackPermission === 'denied') {
+        copy = 'Local access is blocked. Allow Loopback / Apps on device for this site, then connect again.';
+        mood = 'alert';
+        label = 'BROWSER ACCESS / BLOCKED';
+      } else if (state.error) {
+        copy = 'I can’t reach B1O Bridge. Start the desktop app on this computer, then press CONNECT BRIDGE.';
+        mood = 'alert';
+        label = 'BRIDGE / NOT RESPONDING';
+      } else if (state.loopbackPermission === 'prompt') {
+        copy = 'Press CONNECT BRIDGE and approve the browser’s local-device permission when it appears.';
+        mood = 'idle';
+        label = 'BROWSER ACCESS / WAITING';
+      } else {
+        copy = 'Start B1O Bridge on this computer. I’ll check the local connection as soon as you connect.';
+        mood = 'idle';
+        label = 'BRIDGE / OFFLINE';
+      }
+    } else if (!toolsReady) {
+      copy = 'Bridge is open, but its iPhone tools are missing. Repair or reinstall B1O Bridge.';
+      mood = 'alert';
+      label = 'USB TOOLS / MISSING';
+    } else if (bridge.multipleDevices) {
+      copy = 'I found more than one iPhone. Disconnect the extras so only one device remains connected.';
+      mood = 'alert';
+      label = 'USB / MULTIPLE DEVICES';
+    } else if (!device?.connected) {
+      copy = 'Connect one iPhone with a USB cable. Unlock it and keep it awake while I look for it.';
+      mood = 'working';
+      label = 'USB / SEARCHING';
+    } else if (!device.trusted) {
+      copy = 'Your iPhone is here. Unlock it and tap “Trust This Computer” on the phone.';
+      mood = 'alert';
+      label = 'IPHONE / TRUST REQUIRED';
+    } else {
+      copy = 'Your iPhone is connected and trusted. Choose Rubygram or Biogram, then install.';
+      mood = 'ready';
+      label = 'DEVICE / READY';
+    }
+
+    message.textContent = copy;
+    const character = $('#eyeBuddy');
+    if (character) {
+      character.classList.toggle('is-alert', mood === 'alert');
+      character.classList.toggle('is-ready', mood === 'ready');
+      character.classList.toggle('is-working', mood === 'working');
+    }
+    const moodNode = $('#buddyMood');
+    if (moodNode) moodNode.textContent = label;
+  }
+
   function selectedProject() { return PROJECTS[state.selected]; }
   function isBusy(job) { return !!job && ['queued','running','downloading','installing'].includes(job.status); }
   function esc(value) { return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
@@ -1244,6 +1510,7 @@ a{color:inherit;text-decoration:none}
       code.classList.add('ready');
     }
     updateInstallButton();
+    updateBuddyMessage();
   }
 
   function renderSelection() {
@@ -1302,6 +1569,7 @@ a{color:inherit;text-decoration:none}
       job.stage === 'installing' ? 'INSTALLING ON IPHONE' : 'PREPARING INSTALLATION';
     $('#progressMessage').textContent = job.message || 'Working…';
     updateInstallButton();
+    updateBuddyMessage();
   }
 
   async function queryLoopbackPermission() {
@@ -1455,6 +1723,7 @@ a{color:inherit;text-decoration:none}
     }
     state.installPending = true;
     updateInstallButton();
+    updateBuddyMessage();
     $('#progressArea').hidden = false;
     $('#progressLabel').textContent = 'STARTING INSTALLATION';
     $('#progressMessage').textContent = `Preparing ${project.name}…`;
@@ -1477,6 +1746,7 @@ a{color:inherit;text-decoration:none}
       $('#progressLabel').textContent = 'COULD NOT START';
       $('#progressMessage').textContent = error.message || 'Check B1O Bridge and try again.';
       log(error.message || 'Could not start installation.', 'error');
+      updateBuddyMessage();
     } finally {
       state.installPending = false;
       updateInstallButton();
@@ -1752,6 +2022,7 @@ a{color:inherit;text-decoration:none}
   }
   function renderPhone(now){
     requestAnimationFrame(renderPhone);
+    if(phoneCanvas.hidden || !phoneCanvas.isConnected)return;
     if(now-lastPhoneFrame<28)return;
     lastPhoneFrame=now;
     if(!phoneCols)resizePhoneCanvas();
@@ -1841,7 +2112,14 @@ a{color:inherit;text-decoration:none}
     log(`Package selected: ${selectedProject().name}.`,'ok');
   }));
   $('#installButton').addEventListener('click',installSelected);
-  $('#connectBridgeButton').addEventListener('click',()=>pollBridge(true,true));
+  $('#connectBridgeButton').addEventListener('click',()=>{
+    const message = $('#buddyMessage');
+    const mood = $('#buddyMood');
+    if (message) message.textContent = 'Checking B1O Bridge on this computer…';
+    if (mood) mood.textContent = 'LOCAL LINK / CHECKING';
+    $('#eyeBuddy')?.classList.add('is-working');
+    pollBridge(true,true);
+  });
   $('#deviceRefresh').addEventListener('click',()=>pollBridge(true,true));
   function tickClock(){$('#clock').textContent=new Date().toLocaleTimeString(undefined,{hour12:false})}
   tickClock();setInterval(tickClock,1000);
@@ -1854,30 +2132,63 @@ a{color:inherit;text-decoration:none}
     else log('Waiting for user permission to connect to the local Bridge. Click CONNECT BRIDGE.','warn');
   });
 
-/* One-way entry: the eye remains the opening scene; after entry the installer becomes the page root. */
-const portal=$("#eyePortal"),core=$("#eyeCore"),bar=$("#eyeProgress"),spacer=document.querySelector(".portal-spacer");
+/* The original Crimson Eye becomes the live installer companion, and returns
+   to the opening scene when the visitor scrolls back to the top. */
+const portal=$("#eyePortal"),core=$("#eyeCore"),bar=$("#eyeProgress");
+const buddyStage=$("#buddyStage"),buddyVisual=$("#buddyVisual");
 let target=0,current=0,portalEntered=false;
 const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 function enterWorkspace(){
   if(portalEntered)return;
-  portalEntered=true;target=1;current=1;
-  portal.style.opacity="0";portal.style.visibility="hidden";portal.setAttribute("aria-hidden","true");
-  spacer.style.height="0px";spacer.style.minHeight="0px";spacer.style.display="none";
+  portalEntered=true;
+  target=1;current=1;
+  buddyVisual.appendChild(core);
+  core.style.transform="scale(1)";
+  portal.style.opacity="0";
+  portal.style.visibility="hidden";
+  portal.style.pointerEvents="none";
+  portal.setAttribute("aria-hidden","true");
+  buddyStage.classList.add("is-visible");
+  requestAnimationFrame(()=>{
+    window.B1ORenderEyeResize?.();
+    $("#eyeBuddy")?.classList.add("is-arriving");
+  });
   document.body.classList.add("b1o-entered");
-  window.scrollTo(0,0);
 }
+
+function returnToEye(){
+  if(!portalEntered)return;
+  portalEntered=false;
+  target=0;current=0;
+  portal.insertBefore(core,portal.firstChild);
+  core.style.transform="scale(1)";
+  buddyStage.classList.remove("is-visible");
+  $("#eyeBuddy")?.classList.remove("is-arriving","is-alert","is-ready","is-working");
+  portal.style.visibility="visible";
+  portal.style.pointerEvents="auto";
+  portal.style.opacity="1";
+  portal.removeAttribute("aria-hidden");
+  document.body.classList.remove("b1o-entered");
+  window.B1ORenderEyeResize?.();
+  requestAnimationFrame(animatePortal);
+}
+
 function updatePortal(){
-  if(portalEntered)return;
-  const threshold=Math.max(1,window.innerHeight*.92);
+  if(portalEntered){
+    if(window.scrollY<=2)returnToEye();
+    return;
+  }
+  const threshold=Math.max(1,window.innerHeight*.98);
   target=Math.max(0,Math.min(1,window.scrollY/threshold));
   if(window.scrollY>=threshold)enterWorkspace();
 }
 function animatePortal(){
   if(portalEntered)return;
-  current+=(target-current)*(reduced?1:.075);
+  current+=(target-current)*(reduced?1:.065);
   if(Math.abs(target-current)<.001)current=target;
   const p=Math.max(0,Math.min(1,current)),eased=p*p*(3-2*p);
-  core.style.transform="scale("+(1+eased*13.5)+")";
+  core.style.transform="scale("+(1+eased*2.35)+")";
   portal.style.opacity=String(1-eased);
   portal.style.visibility=eased>.997?"hidden":"visible";
   bar.style.width=(p*100)+"%";
