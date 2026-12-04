@@ -354,275 +354,211 @@ a{color:inherit;text-decoration:none}
 
 
 
-/* FIELD GUIDE — a small ASCII eye creature roaming the installer viewport. */
+
+/* FIELD GUIDE — detailed ASCII eyeball creature. Calm by default; movement is intentional. */
 #eyePortal{transition:opacity .52s ease,visibility 0s linear 0s}
 #eyePortal.is-leaving{transition:opacity .52s ease,visibility 0s linear .52s}
 #eyePortal.is-leaving #eyeCore{transition:transform .58s cubic-bezier(.18,.8,.2,1)}
-.buddy-bubble{top:-98px}
-#phoneStage{
-  height:340px!important;
-  min-height:310px!important;
-  position:relative;
-}
+#phoneStage{height:340px!important;min-height:310px!important;position:relative}
 #phoneAscii{display:block!important;width:100%;height:100%}
 #phoneControlsRoot{display:block!important}
 .ascii-hint{display:block!important}
-@media(max-width:860px){
-  #phoneStage{height:310px!important;min-height:285px!important}
-}
-@media(max-width:540px){
-  #phoneStage{height:270px!important;min-height:250px!important}
-  .ascii-hint{font-size:7px}
-}
+@media(max-width:860px){#phoneStage{height:310px!important;min-height:285px!important}}
+@media(max-width:540px){#phoneStage{height:270px!important;min-height:250px!important}.ascii-hint{font-size:7px}}
 
 .roaming-buddy{
-  --buddy-x:160px;
-  --buddy-y:240px;
   position:fixed;
   z-index:82;
-  left:var(--buddy-x);
-  top:var(--buddy-y);
-  width:154px;
-  height:154px;
-  opacity:0;
-  visibility:hidden;
+  left:50%;top:50%;
+  width:330px;height:290px;
+  opacity:0;visibility:hidden;
   pointer-events:none;
   transform:translate(-50%,-50%);
-  transition:opacity .42s ease,visibility .42s ease;
-  filter:drop-shadow(0 12px 16px rgba(0,0,0,.34));
+  transition:opacity .38s ease,visibility .38s ease;
+  filter:drop-shadow(0 14px 18px rgba(0,0,0,.36));
 }
 .roaming-buddy.is-visible{opacity:1;visibility:visible}
 .buddy-hit{
-  position:absolute;
-  left:50%;
-  top:50%;
-  width:146px;
-  height:140px;
-  padding:0;
-  border:0;
-  outline:0;
-  background:transparent;
-  color:#e4e8e9;
-  cursor:pointer;
-  pointer-events:auto;
-  transform:translate(-50%,-50%);
+  position:absolute;inset:0;
+  width:330px;height:270px;
+  padding:0;border:0;outline:0;
+  background:transparent;color:#e4e8e9;
+  cursor:pointer;pointer-events:auto;
   -webkit-tap-highlight-color:transparent;
 }
-.buddy-hit:focus-visible{outline:1px dashed rgba(255,255,255,.75);outline-offset:1px;border-radius:50%}
+.buddy-hit:focus-visible{outline:1px dashed rgba(255,255,255,.8);outline-offset:3px;border-radius:45%}
 .buddy-shadow{
-  position:absolute;
-  left:50%;
-  bottom:2px;
-  width:58px;
-  height:8px;
-  border-radius:50%;
-  background:rgba(0,0,0,.45);
-  filter:blur(3px);
+  position:absolute;left:50%;bottom:2px;
+  width:116px;height:13px;border-radius:50%;
+  background:rgba(0,0,0,.46);filter:blur(5px);
   transform:translateX(-50%);
 }
-.buddy-eye-shell{
-  position:absolute;
-  z-index:2;
-  left:50%;
-  top:47%;
-  width:112px;
-  height:83px;
-  display:grid;
-  place-items:center;
-  overflow:hidden;
-  transform:translate(-50%,-50%);
-  border:1px solid rgba(208,216,218,.45);
-  border-radius:49% 51% 48% 52% / 48% 48% 52% 52%;
-  background:radial-gradient(ellipse at 47% 42%,#f0f1ed 0,#c8d0d0 58%,#59666c 100%);
-  box-shadow:inset 0 -6px 12px rgba(0,0,0,.22),0 0 0 3px rgba(113,30,40,.64),0 0 0 6px rgba(14,17,19,.9),0 0 20px rgba(157,34,49,.22);
-  transition:transform .2s ease,filter .2s ease;
+.buddy-creature{
+  position:absolute;inset:0;
+  transform-origin:center;
+  animation:buddy-idle-float 3.8s ease-in-out infinite;
 }
-.buddy-eye-art{
-  position:relative;
-  z-index:1;
-  margin:0;
-  color:#dce1df;
+.buddy-eye-shell{
+  position:absolute;z-index:3;
+  left:50%;top:43%;
+  width:268px;height:204px;
+  transform:translate(-50%,-50%);
+  overflow:visible;
+  border:0;border-radius:0;background:transparent;
+  box-shadow:none;
+}
+.buddy-eye-art,.buddy-iris-art{
+  position:absolute;left:50%;top:50%;
+  display:block;margin:0;padding:0;
+  overflow:visible;
   font-family:var(--mono);
-  font-size:10.5px;
+  font-size:9px;
   font-weight:700;
-  line-height:.86;
-  letter-spacing:-.08em;
+  line-height:.91;
+  letter-spacing:-.035em;
   text-align:center;
-  text-shadow:0 1px 0 rgba(0,0,0,.3);
   white-space:pre;
   user-select:none;
+  pointer-events:none;
+  text-shadow:0 1px 1px rgba(0,0,0,.6);
 }
-.eye-edge{color:#641c27}
-.eye-white{color:#e6e9e5}
-.eye-iris{color:#9e2031;text-shadow:0 0 5px rgba(156,24,42,.65)}
-.eye-pupil{
-  position:relative;
-  display:inline-block;
-  z-index:3;
-  color:#08090b;
-  font-size:15px;
-  line-height:1;
-  text-shadow:0 0 2px #fff;
-  transform:translate(0,0);
-  transition:transform .12s ease-out;
+.buddy-eye-art{
+  z-index:1;
+  transform:translate(-50%,-50%);
+  color:#d9d8d4;
 }
-.buddy-lid{
-  position:absolute;
-  z-index:4;
-  inset:0;
-  border-radius:50%;
-  background:linear-gradient(#1a1114 0 48%,transparent 49%);
-  transform:scaleY(0);
+.buddy-iris-art{
+  z-index:2;
+  transform:translate(-50%,-50%);
+  transition:transform .16s cubic-bezier(.2,.7,.2,1);
+}
+.eye-contour{color:#351017;text-shadow:0 0 4px rgba(133,23,38,.5)}
+.eye-lid{color:#8a2834}
+.eye-lash{color:#2a1218}
+.eye-sclera{color:#c7cfcb}
+.eye-sclera-light{color:#f0eee5}
+.eye-sclera-shade{color:#78858a}
+.eye-vein{color:#7d3540}
+.eye-vein-dark{color:#57202b}
+.eye-iris-edge{color:#24080f}
+.eye-iris-dark{color:#5f101f}
+.eye-iris-red{color:#a92339}
+.eye-iris-light{color:#db4b5a}
+.eye-iris-fibre{color:#ef7a7f}
+.eye-pupil{color:#08090d;text-shadow:0 0 3px #000}
+.eye-pupil-glint{color:#fff;text-shadow:0 0 5px #fff}
+.buddy-eyelid{
+  position:absolute;z-index:4;left:0;right:0;top:0;height:0;
+  background:linear-gradient(180deg,#1b0a0f 0%,#671b2a 64%,#241017 100%);
+  border-bottom:2px solid #a43b46;
   transform-origin:top;
   pointer-events:none;
 }
-.roaming-buddy.is-blinking .buddy-lid{animation:buddy-blink .22s ease-in-out}
-.buddy-glint{
-  position:absolute;
-  z-index:5;
-  top:24px;
-  right:29px;
-  color:#fff;
-  font-family:var(--mono);
-  font-size:12px;
-  text-shadow:0 0 5px #fff;
+.roaming-buddy.is-blinking .buddy-eyelid{animation:buddy-detailed-blink .24s steps(4,end)}
+.buddy-eye-glint{
+  position:absolute;z-index:5;top:27%;left:35%;
+  color:#fff6e8;font:13px var(--mono);
+  text-shadow:0 0 7px #fff,0 0 14px rgba(255,255,255,.5);
   pointer-events:none;
 }
-.buddy-arm,.buddy-leg{
-  position:absolute;
-  z-index:1;
-  color:#d8dddc;
+.buddy-limb-art{
+  margin:0;padding:0;
   font-family:var(--mono);
+  font-size:12px;
   font-weight:700;
-  text-shadow:0 1px 2px #000,0 0 5px rgba(255,255,255,.12);
-  user-select:none;
+  line-height:.91;
+  letter-spacing:-.045em;
+  white-space:pre;
+  color:#c6bfc0;
+  text-shadow:0 1px 0 #1c0b10,0 0 5px rgba(179,50,65,.16);
 }
 .buddy-arm{
-  top:39px;
-  width:39px;
-  height:36px;
-  font-size:22px;
+  position:absolute;z-index:2;top:94px;
+  width:124px;height:90px;
+  transform-origin:88% 22%;
 }
-.buddy-arm b,.buddy-leg b{display:block;font-weight:700;line-height:.9}
-.buddy-arm i,.buddy-leg i{
-  position:absolute;
-  color:#f0f1ee;
-  font-size:10px;
-  font-style:normal;
-}
-.buddy-arm-left{left:0;transform-origin:top right;animation:buddy-wave-left 1.5s steps(2,end) infinite}
-.buddy-arm-left b{transform:rotate(18deg)}
-.buddy-arm-left i{left:1px;bottom:0}
-.buddy-arm-right{right:0;transform-origin:top left;animation:buddy-wave-right 1.25s steps(2,end) infinite}
-.buddy-arm-right b{transform:rotate(-18deg)}
-.buddy-arm-right i{right:0;bottom:0}
+.buddy-arm-left{left:-2px;transform:rotate(-4deg)}
+.buddy-arm-right{right:-2px;transform:scaleX(-1) rotate(-4deg)}
+.buddy-arm .buddy-limb-art{position:absolute;left:0;top:0}
 .buddy-leg{
-  z-index:3;
-  bottom:9px;
-  width:38px;
-  height:31px;
-  font-size:24px;
+  position:absolute;z-index:4;bottom:7px;
+  width:68px;height:83px;
+  transform-origin:50% 10%;
 }
-.buddy-leg-left{left:42px;transform-origin:top center}
-.buddy-leg-right{right:42px;transform-origin:top center}
-.buddy-leg i{bottom:-3px}
+.buddy-leg-left{left:99px;transform:rotate(4deg)}
+.buddy-leg-right{right:99px;transform:scaleX(-1) rotate(4deg)}
+.buddy-leg .buddy-limb-art{position:absolute;left:0;top:0}
 .buddy-dust{
-  position:absolute;
-  left:50%;
-  bottom:-1px;
-  color:#a6afb1;
-  font-size:12px;
-  letter-spacing:5px;
-  opacity:0;
+  position:absolute;left:50%;bottom:0;
+  color:#a6afb1;font:12px var(--mono);
+  letter-spacing:5px;opacity:0;
   transform:translateX(-50%);
 }
 .buddy-bubble{
-  position:absolute;
-  z-index:6;
-  left:50%;
-  top:-108px;
-  width:min(256px,calc(100vw - 28px));
-  min-height:54px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  gap:4px;
+  position:absolute;z-index:8;
+  left:50%;top:-116px;
+  width:min(260px,calc(100vw - 30px));
+  min-height:55px;
+  display:flex;flex-direction:column;justify-content:center;gap:4px;
   padding:10px 13px 11px;
   border:1.5px solid #17191b;
   border-radius:13px 13px 13px 5px;
-  background:#f4f3ed;
-  color:#171719;
+  background:#f4f3ed;color:#171719;
   box-shadow:0 5px 0 rgba(0,0,0,.2),0 12px 27px rgba(0,0,0,.22);
-  opacity:1;
-  transform:translateX(-50%) translateY(0);
-  transition:opacity .18s ease,transform .18s ease;
+  opacity:0;visibility:hidden;
+  transform:translate(-50%,6px);
+  transition:opacity .2s ease,transform .2s ease,visibility .2s;
   pointer-events:none;
 }
+.roaming-buddy.bubble-visible .buddy-bubble{opacity:1;visibility:visible;transform:translate(-50%,0)}
 .buddy-bubble:before{
-  content:"";
-  position:absolute;
-  left:28px;
-  bottom:-8px;
-  width:13px;
-  height:13px;
-  background:#f4f3ed;
-  border-right:1.5px solid #17191b;
-  border-bottom:1.5px solid #17191b;
+  content:"";position:absolute;left:27px;bottom:-8px;
+  width:13px;height:13px;background:#f4f3ed;
+  border-right:1.5px solid #17191b;border-bottom:1.5px solid #17191b;
   transform:rotate(45deg);
 }
 .buddy-bubble-tail{display:none}
 .buddy-kicker{
-  color:#812536;
-  font-family:var(--mono);
-  font-size:7px;
-  font-weight:700;
-  letter-spacing:.13em;
-  line-height:1;
+  color:#812536;font:700 7px var(--mono);
+  letter-spacing:.13em;line-height:1;
 }
 .buddy-message{
-  color:#191a1c;
-  font-family:var(--sans);
-  font-size:11px;
-  font-weight:560;
-  line-height:1.38;
+  color:#191a1c;font:560 11px/1.38 var(--sans);
 }
-.roaming-buddy.bubble-left .buddy-bubble{left:auto;right:calc(50% - 45px);transform:none}
+.roaming-buddy.bubble-left .buddy-bubble{left:auto;right:calc(50% - 55px);transform:translateY(6px)}
+.roaming-buddy.bubble-left.bubble-visible .buddy-bubble{transform:translateY(0)}
 .roaming-buddy.bubble-left .buddy-bubble:before{left:auto;right:22px}
-.roaming-buddy.bubble-right .buddy-bubble{left:calc(50% - 45px);right:auto;transform:none}
+.roaming-buddy.bubble-right .buddy-bubble{left:calc(50% - 55px);right:auto;transform:translateY(6px)}
+.roaming-buddy.bubble-right.bubble-visible .buddy-bubble{transform:translateY(0)}
 .roaming-buddy.bubble-right .buddy-bubble:before{left:22px;right:auto}
-.roaming-buddy.bubble-below .buddy-bubble{top:106px;bottom:auto}
-.roaming-buddy.bubble-below .buddy-bubble:before{
-  top:-8px;bottom:auto;transform:rotate(225deg);
-}
-.roaming-buddy.is-running .buddy-leg-left{animation:buddy-run-left .24s steps(2,end) infinite alternate}
-.roaming-buddy.is-running .buddy-leg-right{animation:buddy-run-right .24s steps(2,end) infinite alternate}
-.roaming-buddy.is-running .buddy-arm-left{animation:buddy-run-arm-left .24s steps(2,end) infinite alternate}
-.roaming-buddy.is-running .buddy-arm-right{animation:buddy-run-arm-right .24s steps(2,end) infinite alternate}
+.roaming-buddy.bubble-below .buddy-bubble{top:270px;bottom:auto}
+.roaming-buddy.bubble-below .buddy-bubble:before{top:-8px;bottom:auto;transform:rotate(225deg)}
+.roaming-buddy.is-running .buddy-leg-left{animation:buddy-leg-run .26s steps(2,end) infinite alternate}
+.roaming-buddy.is-running .buddy-leg-right{animation:buddy-leg-run .26s steps(2,end) infinite alternate-reverse}
+.roaming-buddy.is-running .buddy-arm-left{animation:buddy-arm-run .3s steps(2,end) infinite alternate}
+.roaming-buddy.is-running .buddy-arm-right{animation:buddy-arm-run .3s steps(2,end) infinite alternate-reverse}
 .roaming-buddy.is-running .buddy-dust{opacity:.8;animation:buddy-dust .5s steps(2,end) infinite}
-.roaming-buddy.is-chasing .buddy-eye-shell{filter:brightness(1.12) saturate(1.25)}
-.roaming-buddy.is-hovered .buddy-eye-shell{transform:translate(-50%,-50%) scale(1.08)}
-.roaming-buddy.is-poked .buddy-eye-shell{animation:buddy-poke .38s cubic-bezier(.2,.8,.3,1)}
-.roaming-buddy.mood-alert .buddy-eye-shell{box-shadow:inset 0 -6px 12px rgba(0,0,0,.22),0 0 0 3px #8d2836,0 0 0 6px #0e1113,0 0 22px rgba(196,44,55,.34)}
-.roaming-buddy.mood-ready .buddy-glint{color:#fff6cb;text-shadow:0 0 8px #fff0ab}
-.roaming-buddy.is-annoyed .buddy-arm-left,
-.roaming-buddy.is-annoyed .buddy-arm-right{animation-duration:.35s}
-.roaming-buddy.face-left .buddy-hit{scale:-1 1}
-@keyframes buddy-blink{0%,100%{transform:scaleY(0)}45%,60%{transform:scaleY(1)}}
-@keyframes buddy-wave-left{0%,100%{rotate:-7deg}50%{rotate:16deg}}
-@keyframes buddy-wave-right{0%,100%{rotate:8deg}50%{rotate:-17deg}}
-@keyframes buddy-run-left{from{rotate:28deg}to{rotate:-32deg}}
-@keyframes buddy-run-right{from{rotate:-32deg}to{rotate:28deg}}
-@keyframes buddy-run-arm-left{from{rotate:-28deg}to{rotate:26deg}}
-@keyframes buddy-run-arm-right{from{rotate:26deg}to{rotate:-28deg}}
-@keyframes buddy-dust{0%{opacity:.1;translate:-8px 0}100%{opacity:.9;translate:8px -5px}}
-@keyframes buddy-poke{0%{transform:translate(-50%,-50%) scale(1)}22%{transform:translate(-50%,-50%) scale(1.18,.78) rotate(-8deg)}60%{transform:translate(-50%,-50%) scale(.88,1.12) rotate(5deg)}100%{transform:translate(-50%,-50%) scale(1)}}
+.roaming-buddy.is-hovered .buddy-eye-shell{filter:brightness(1.12)}
+.roaming-buddy.is-poked .buddy-eye-shell{animation:buddy-poke .42s cubic-bezier(.2,.8,.3,1)}
+.roaming-buddy.mood-alert .buddy-eye-shell{filter:drop-shadow(0 0 9px rgba(190,35,53,.34))}
+.roaming-buddy.mood-ready .buddy-eye-glint{color:#fff5b9}
+.roaming-buddy.is-annoyed .buddy-arm-left,.roaming-buddy.is-annoyed .buddy-arm-right{animation:buddy-arm-annoyed .34s steps(2,end) infinite alternate}
+.roaming-buddy.face-left .buddy-creature{transform:scaleX(-1)}
+@keyframes buddy-idle-float{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@keyframes buddy-detailed-blink{0%{height:0}42%,66%{height:100%}100%{height:0}}
+@keyframes buddy-arm-run{from{rotate:-22deg}to{rotate:24deg}}
+@keyframes buddy-leg-run{from{rotate:-28deg}to{rotate:32deg}}
+@keyframes buddy-arm-annoyed{from{rotate:-15deg}to{rotate:20deg}}
+@keyframes buddy-dust{0%{opacity:.1;translate:-8px 0}100%{opacity:.85;translate:8px -5px}}
+@keyframes buddy-poke{0%{scale:1}22%{scale:1.12 .82;rotate:-5deg}60%{scale:.92 1.08;rotate:4deg}100%{scale:1;rotate:0}}
 @media(max-width:600px){
-  .roaming-buddy{scale:.86}
-  .buddy-bubble{width:min(226px,calc(100vw - 20px));padding:8px 10px}
+  .roaming-buddy{scale:.76}
+  .buddy-bubble{width:min(236px,calc(100vw - 20px));padding:8px 10px}
   .buddy-message{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){
-  .roaming-buddy,.buddy-hit,.buddy-eye-shell,.buddy-bubble{transition:none}
+  .roaming-buddy,.buddy-hit,.buddy-bubble{transition:none}
+  .buddy-creature{animation:none}
   .buddy-arm,.buddy-leg,.buddy-dust{animation:none!important}
   .roaming-buddy.is-poked .buddy-eye-shell{animation:none}
 }
@@ -772,28 +708,50 @@ a{color:inherit;text-decoration:none}
 <div class="roaming-buddy" id="roamingBuddy" aria-hidden="true">
   <div class="buddy-bubble" id="buddyBubble" role="status" aria-live="polite">
     <span class="buddy-kicker" id="buddyMood">B1O / FIELD GUIDE</span>
-    <span class="buddy-message" id="buddyMessage">Hey. I’ll keep an eye on the USB connection.</span>
+    <span class="buddy-message" id="buddyMessage">Need a hand? I’m watching the USB link.</span>
     <span class="buddy-bubble-tail" aria-hidden="true"></span>
   </div>
-  <button class="buddy-hit" id="buddyButton" type="button" tabindex="-1" aria-label="Poke the B1O eye assistant">
+  <button class="buddy-hit" id="buddyButton" type="button" tabindex="-1" aria-label="Interact with the B1O eye assistant">
     <span class="buddy-shadow" aria-hidden="true"></span>
-    <span class="buddy-arm buddy-arm-left" aria-hidden="true"><b>╲</b><i>o</i></span>
-    <span class="buddy-arm buddy-arm-right" aria-hidden="true"><b>╱</b><i>o</i></span>
-    <span class="buddy-eye-shell" aria-hidden="true">
-      <pre class="buddy-eye-art"><span class="eye-edge">    .:;++++++;:.    </span>
-<span class="eye-white">  .:++########++:.  </span>
-<span class="eye-white"> :+##</span><span class="eye-iris">@@@@@@@@@@</span><span class="eye-white">##+: </span>
-<span class="eye-white">:+##</span><span class="eye-iris">@@@@@@</span><span class="eye-pupil" id="buddyPupil">O</span><span class="eye-iris">@@@@@@</span><span class="eye-white">##+:</span>
-<span class="eye-white">|##</span><span class="eye-iris">@@@@@@@@@@@@</span><span class="eye-white">##|</span>
-<span class="eye-white">:+##</span><span class="eye-iris">@@@@@@@@@@</span><span class="eye-white">##+:</span>
-<span class="eye-white">  ':+########+:'  </span>
-<span class="eye-edge">    '::++++::'    </span></pre>
-      <span class="buddy-lid" aria-hidden="true"></span>
-      <span class="buddy-glint" aria-hidden="true">*</span>
+    <span class="buddy-creature" aria-hidden="true">
+      <span class="buddy-arm buddy-arm-left">
+        <pre class="buddy-limb-art">      ╭━━╮
+  ╭━━━╯▓▓╰╮
+╭━╯  ░░  ◉╯
+╰╮   ╭━━╯
+ ╰┳┳┳╯
+  ╰┻╯</pre>
+      </span>
+      <span class="buddy-arm buddy-arm-right">
+        <pre class="buddy-limb-art">      ╭━━╮
+  ╭━━━╯▓▓╰╮
+╭━╯  ░░  ◉╯
+╰╮   ╭━━╯
+ ╰┳┳┳╯
+  ╰┻╯</pre>
+      </span>
+      <span class="buddy-eye-shell">
+        <pre id="buddyEyeBase" class="buddy-eye-art"></pre>
+        <pre id="buddyIris" class="buddy-iris-art"></pre>
+        <span class="buddy-eyelid" aria-hidden="true"></span>
+        <span class="buddy-eye-glint" aria-hidden="true">✦</span>
+      </span>
+      <span class="buddy-leg buddy-leg-left">
+        <pre class="buddy-limb-art"> ▓▓
+╱▓▓╲
+╱ ◉ ╲
+╰┓  ╰┓
+ ╰━━▰╯</pre>
+      </span>
+      <span class="buddy-leg buddy-leg-right">
+        <pre class="buddy-limb-art"> ▓▓
+╱▓▓╲
+╱ ◉ ╲
+╰┓  ╰┓
+ ╰━━▰╯</pre>
+      </span>
+      <span class="buddy-dust" aria-hidden="true">·  .  ·</span>
     </span>
-    <span class="buddy-leg buddy-leg-left" aria-hidden="true"><b>╱</b><i>_</i></span>
-    <span class="buddy-leg buddy-leg-right" aria-hidden="true"><b>╲</b><i>_</i></span>
-    <span class="buddy-dust" aria-hidden="true">·  .  ·</span>
   </button>
 </div>
 
@@ -1548,13 +1506,19 @@ a{color:inherit;text-decoration:none}
     }
 
     const overrideActive = Date.now() < Number(assistant.dataset.overrideUntil || 0);
+    const changed = assistant.dataset.stateCopy !== copy;
+    assistant.dataset.stateCopy = copy;
     const displayCopy = overrideActive ? (assistant.dataset.overrideText || copy) : copy;
     if (message.textContent !== displayCopy) message.textContent = displayCopy;
+    if (changed && !overrideActive) {
+      assistant.dataset.bubbleUntil = String(Date.now() + 7600);
+      assistant.classList.add('bubble-visible');
+    }
     assistant.classList.toggle('mood-alert', mood === 'alert');
     assistant.classList.toggle('mood-ready', mood === 'ready');
     assistant.classList.toggle('mood-working', mood === 'working');
     const moodNode = $('#buddyMood');
-    if (moodNode) moodNode.textContent = label;
+    if (moodNode && !overrideActive) moodNode.textContent = label;
   }
 
   function selectedProject() { return PROJECTS[state.selected]; }
@@ -2277,6 +2241,10 @@ function enterWorkspace(){
   roamingBuddy?.classList.add("is-visible");
   roamingBuddy?.setAttribute("aria-hidden","false");
   if(roamingBuddy)roamingBuddy.querySelector("#buddyButton")?.removeAttribute("tabindex");
+  if(!roamingBuddy?.dataset.firstGreeting){
+    roamingBuddy.dataset.firstGreeting="1";
+    window.B1OBuddySay?.('Hey. I’ll keep an eye on this install while you work.', 'idle', 6500);
+  }
   document.body.classList.add("b1o-entered");
 }
 
@@ -2367,195 +2335,290 @@ updatePortal();requestAnimationFrame(animatePortal);
   window.ReactDOM.createRoot(root).render(h(PhoneControls));
   window.B1OReactMounted=true;
 })();
+
 (() => {
   const root = document.getElementById('roamingBuddy');
   const hit = document.getElementById('buddyButton');
-  const pupil = document.getElementById('buddyPupil');
+  const bubble = document.getElementById('buddyBubble');
   const message = document.getElementById('buddyMessage');
   const moodLabel = document.getElementById('buddyMood');
-  if (!root || !hit || !pupil || !message) return;
+  const baseArt = document.getElementById('buddyEyeBase');
+  const irisArt = document.getElementById('buddyIris');
+  if (!root || !hit || !bubble || !message || !baseArt || !irisArt) return;
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
   const random = (min, max) => min + Math.random() * (max - min);
   const now = () => performance.now();
 
-  let x = Math.min(window.innerWidth * .18, 180);
-  let y = Math.max(185, window.innerHeight * .36);
-  let target = { x: Math.min(window.innerWidth * .78, window.innerWidth - 100), y: Math.max(190, window.innerHeight * .27) };
-  let cursor = { x: window.innerWidth * .5, y: window.innerHeight * .5, known: false };
+  function makeGrid(width, height) {
+    return Array.from({length:height}, () => Array.from({length:width}, () => ({ch:' ', cls:''})));
+  }
+  function put(grid, x, y, ch, cls) {
+    x = Math.round(x); y = Math.round(y);
+    if (y < 0 || y >= grid.length || x < 0 || x >= grid[0].length) return;
+    grid[y][x] = {ch, cls};
+  }
+  function gridHTML(grid) {
+    return grid.map(row => row.map(cell => {
+      if (!cell.ch || cell.ch === ' ') return ' ';
+      return '<span class="' + cell.cls + '">' + cell.ch + '</span>';
+    }).join('')).join('\n');
+  }
+
+  // Dense spherical sclera with a broken, fleshy rim, uneven lid contour and fine veins.
+  function renderEyeBase() {
+    const width=47,height=23,cx=23,cy=11,rx=21.2,ry=9.6;
+    const grid=makeGrid(width,height);
+    const ramp=' .,:;irsXA253hMHGS#9B%$@';
+    for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+      const dx=(x-cx)/rx,dy=(y-cy)/ry;
+      const angle=Math.atan2(dy,dx);
+      const wobble=1+0.018*Math.sin(angle*7.0)+0.012*Math.sin(angle*13.0);
+      const radius=Math.sqrt(dx*dx+dy*dy);
+      if(radius>wobble)continue;
+      if(radius>.925){
+        const upper=y<cy;
+        const ch=upper?(x%4===0?'╱':x%3===0?'━':'═'):(x%4===0?'╲':x%3===0?'━':'─');
+        put(grid,x,y,ch,upper?'eye-contour':'eye-lid');
+        continue;
+      }
+      const light=clamp(.78-.22*Math.abs(dx)-.25*Math.abs(dy)+.15*(-dx-dy),.12,.98);
+      const index=Math.round(light*(ramp.length-1));
+      const ch=ramp[index];
+      const cls=light>.72?'eye-sclera-light':light<.36?'eye-sclera-shade':'eye-sclera';
+      put(grid,x,y,ch,cls);
+    }
+
+    // Branching red capillaries stop before the iris, so the eyeball reads as an organic eye.
+    const veins=[
+      [-2.78,[-1,0,1]],[-2.26,[1,0,-1]],[-1.78,[-1,0,1]],[-1.28,[1,0,-1]],
+      [-.92,[-1,0,1]],[.38,[1,0,-1]],[.82,[-1,0,1]],[1.28,[1,0,-1]],
+      [1.76,[-1,0,1]],[2.22,[1,0,-1]],[2.72,[-1,0,1]]
+    ];
+    for(let i=0;i<veins.length;i++){
+      const [a,pattern]=veins[i];
+      const sx=cx+Math.cos(a)*rx*.94, sy=cy+Math.sin(a)*ry*.94;
+      const ex=cx+Math.cos(a)*8.1, ey=cy+Math.sin(a)*4.3;
+      const steps=11;
+      for(let n=0;n<steps;n++){
+        const t=n/(steps-1),curve=Math.sin(t*Math.PI)*(i%2?1:-1)*1.15;
+        const px=sx+(ex-sx)*t, py=sy+(ey-sy)*t+curve;
+        const glyph=pattern[(n+i)%pattern.length]===1?'╱':pattern[(n+i)%pattern.length]===-1?'╲':(n%3?'·':':');
+        if(Math.hypot((px-cx)/8.0,(py-cy)/4.4)>1.06)put(grid,px,py,glyph,'eye-vein');
+        if(n===4||n===7){
+          put(grid,px+(i%2?1:-1),py+(i%3?1:-1),'·','eye-vein-dark');
+        }
+      }
+    }
+
+    // Individually drawn lashes and the heavy upper lid create a recognizable silhouette.
+    for(let x=5;x<43;x+=3){
+      const dx=(x-cx)/rx;
+      const half=ry*Math.sqrt(Math.max(0,1-dx*dx));
+      const y=Math.round(cy-half);
+      if(x%2===0)put(grid,x,y-1,x%4===0?'╱':'╲','eye-lash');
+      if(x%4===1)put(grid,x+1,y-2,'·','eye-vein-dark');
+    }
+    put(grid,4,10,'╲','eye-contour');put(grid,5,8,'╲','eye-contour');
+    put(grid,42,10,'╱','eye-contour');put(grid,41,8,'╱','eye-contour');
+    baseArt.innerHTML=gridHTML(grid);
+  }
+
+  // Radial crimson iris, concentric limbal rings, dozens of ASCII fibre strokes and a deep pupil.
+  function renderEyeIris() {
+    const width=25,height=17,cx=12,cy=8,rx=11.4,ry=7.7;
+    const grid=makeGrid(width,height);
+    for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+      const dx=(x-cx)/rx,dy=(y-cy)/ry;
+      const r=Math.sqrt(dx*dx+dy*dy),a=Math.atan2(dy,dx);
+      if(r>1)continue;
+      if(r>.88){
+        put(grid,x,y,(x+y)%2?'@':'%','eye-iris-edge');
+      }else if(r>.70){
+        const fibre=Math.sin(a*27+r*8);
+        put(grid,x,y,fibre>.15?'#':fibre<-.45?'+':'*','eye-iris-dark');
+      }else if(r>.49){
+        const fibre=Math.sin(a*31+Math.cos(a*7)*2.1);
+        const ch=fibre>.45?'╱':fibre<-.45?'╲':(x+y)%3?'|':':';
+        put(grid,x,y,ch,fibre>.35?'eye-iris-light':'eye-iris-red');
+      }else if(r>.34){
+        put(grid,x,y,(x+y)%2?'x':'+','eye-pupil');
+      }else{
+        put(grid,x,y,(x+y)%3?'@':'0','eye-pupil');
+      }
+    }
+    // Two hard white glints make the cornea read as wet glass, not a flat red disk.
+    put(grid,7,4,'*','eye-pupil-glint');
+    put(grid,8,4,'.','eye-pupil-glint');
+    put(grid,9,5,'·','eye-pupil-glint');
+    put(grid,16,11,'.','eye-iris-light');
+    irisArt.innerHTML=gridHTML(grid);
+  }
+
+  renderEyeBase();
+  renderEyeIris();
+
+  let x = window.innerWidth > 560 ? window.innerWidth - 178 : window.innerWidth * .5;
+  let y = Math.max(218, window.innerHeight - 190);
+  let target = {x,y};
+  let cursor = {x:window.innerWidth*.5,y:window.innerHeight*.5,known:false};
   let lastPointerAt = now();
-  let lastChaseAt = 0;
+  let lastChaseAt = now();
+  let nextRoamAt = now()+random(32000,48000);
   let chaseUntil = 0;
   let lastFrame = 0;
-  let lastBlinkAt = now() + random(2200, 5600);
-  let pauseUntil = now() + 850;
+  let nextBlinkAt = now()+random(4300,7900);
+  let bubbleUntil = 0;
   let pokeCount = 0;
   let lastPokeAt = 0;
   let hovered = false;
+  let hasSeenPointer = false;
+  let movement = 'idle';
 
   function bounds() {
+    const halfX=Math.min(166,window.innerWidth*.5);
     return {
-      minX: Math.min(88, window.innerWidth * .28),
-      maxX: Math.max(88, window.innerWidth - Math.min(88, window.innerWidth * .28)),
-      minY: Math.min(178, Math.max(128, window.innerHeight * .24)),
-      maxY: Math.max(178, window.innerHeight - 92)
+      minX:halfX,maxX:Math.max(halfX,window.innerWidth-halfX),
+      minY:Math.min(178,Math.max(145,window.innerHeight*.3)),
+      maxY:Math.max(178,window.innerHeight-155)
     };
   }
-
   function pointOnScreen() {
-    const b = bounds();
-    const routes = [
-      [.13,.29],[.82,.23],[.84,.72],[.17,.76],
-      [.51,.34],[.76,.48],[.25,.52],[.51,.79]
-    ];
-    const [rx, ry] = routes[(Math.random() * routes.length) | 0];
+    const b=bounds();
+    const routes=[[.16,.32],[.82,.3],[.78,.73],[.18,.7],[.5,.27],[.5,.76],[.32,.49],[.69,.53]];
+    const [px,py]=routes[(Math.random()*routes.length)|0];
     return {
-      x: clamp(window.innerWidth * rx + random(-38,38), b.minX, b.maxX),
-      y: clamp(window.innerHeight * ry + random(-26,26), b.minY, b.maxY)
+      x:clamp(window.innerWidth*px+random(-22,22),b.minX,b.maxX),
+      y:clamp(window.innerHeight*py+random(-18,18),b.minY,b.maxY)
     };
   }
-
   function position() {
-    root.style.left = x + 'px';
-    root.style.top = y + 'px';
-    const b = bounds();
-    root.classList.toggle('bubble-left', x > window.innerWidth - 190);
-    root.classList.toggle('bubble-right', x < 190);
-    root.classList.toggle('bubble-below', y < 178);
+    root.style.left=x+'px';root.style.top=y+'px';
+    root.classList.toggle('bubble-left',x>window.innerWidth-190);
+    root.classList.toggle('bubble-right',x<190);
+    root.classList.toggle('bubble-below',y<175);
   }
-
-  function sayBuddy(text, mood='idle', duration=4300) {
-    root.dataset.overrideText = text;
-    root.dataset.overrideUntil = String(Date.now() + duration);
-    message.textContent = text;
-    root.classList.remove('is-annoyed');
-    if (mood === 'annoyed' || mood === 'alert') root.classList.add('is-annoyed');
-    if (moodLabel && mood !== 'idle') moodLabel.textContent = mood === 'annoyed' ? 'B1O / HEY!' : 'B1O / GUIDE';
+  function showBubble(text,mood='idle',duration=4800) {
+    message.textContent=text;
+    root.dataset.overrideText=text;
+    root.dataset.overrideUntil=String(Date.now()+duration);
+    bubbleUntil=now()+duration;
+    root.classList.add('bubble-visible');
+    root.classList.toggle('mood-alert',mood==='alert'||mood==='annoyed');
+    root.classList.toggle('mood-ready',mood==='ready');
+    root.classList.toggle('mood-working',mood==='working');
+    root.classList.toggle('is-annoyed',mood==='annoyed');
+    if(moodLabel&&mood!=='idle')moodLabel.textContent=mood==='annoyed'?'B1O / HEY!':'B1O / GUIDE';
   }
-  window.B1OBuddySay = sayBuddy;
+  window.B1OBuddySay=showBubble;
 
-  function chaseCursor(duration=3900) {
-    if (!cursor.known) return;
-    chaseUntil = now() + duration;
-    lastChaseAt = now();
-    root.classList.add('is-chasing');
-    const side = cursor.x > window.innerWidth * .65 ? 1 : -1;
-    target = {
-      x: cursor.x + side * 76,
-      y: cursor.y - 68
+  function chaseCursor(duration=2600) {
+    if(!cursor.known)return;
+    const b=bounds();
+    const side=cursor.x>window.innerWidth*.5?-1:1;
+    target={
+      x:clamp(cursor.x+side*104,b.minX,b.maxX),
+      y:clamp(cursor.y+random(-78,-42),b.minY,b.maxY)
     };
-    const b = bounds();
-    target.x = clamp(target.x, b.minX, b.maxX);
-    target.y = clamp(target.y, b.minY, b.maxY);
+    chaseUntil=now()+duration;
+    lastChaseAt=now();
+    movement='chase';
+    root.classList.add('is-chasing');
   }
-
   function pointerMove(event) {
-    cursor.x = event.clientX;
-    cursor.y = event.clientY;
-    cursor.known = true;
-    lastPointerAt = now();
-    if (now() < chaseUntil) {
-      chaseUntil = now() + 1350;
-      const side = cursor.x > window.innerWidth * .65 ? 1 : -1;
-      const b = bounds();
-      target = {
-        x: clamp(cursor.x + side * 76, b.minX, b.maxX),
-        y: clamp(cursor.y - 68, b.minY, b.maxY)
-      };
+    cursor.x=event.clientX;cursor.y=event.clientY;
+    cursor.known=true;hasSeenPointer=true;lastPointerAt=now();
+    const irisX=clamp((cursor.x-x)/170,-1,1)*7;
+    const irisY=clamp((cursor.y-y)/145,-1,1)*5;
+    irisArt.style.transform='translate(calc(-50% + '+irisX.toFixed(1)+'px),calc(-50% + '+irisY.toFixed(1)+'px))';
+    if(movement==='chase'&&now()<chaseUntil){
+      const b=bounds(),side=cursor.x>window.innerWidth*.5?-1:1;
+      target={x:clamp(cursor.x+side*104,b.minX,b.maxX),y:clamp(cursor.y-60,b.minY,b.maxY)};
+      chaseUntil=Math.min(chaseUntil+180,now()+950);
     }
   }
-  window.addEventListener('pointermove', pointerMove, { passive:true });
+  window.addEventListener('pointermove',pointerMove,{passive:true});
 
-  hit.addEventListener('pointerenter', () => {
-    hovered = true;
-    root.classList.add('is-hovered');
-    if (root.classList.contains('is-visible')) sayBuddy('Found me. Need a hand with the iPhone?', 'idle', 2600);
+  hit.addEventListener('pointerenter',()=>{
+    hovered=true;root.classList.add('is-hovered');
+    movement='idle';target={x,y};
+    if(root.classList.contains('is-visible'))showBubble('You found me. Try not to poke the eye.', 'idle',2600);
   });
-  hit.addEventListener('pointerleave', () => {
-    hovered = false;
-    root.classList.remove('is-hovered');
+  hit.addEventListener('pointerleave',()=>{
+    hovered=false;root.classList.remove('is-hovered');
+    nextRoamAt=Math.max(nextRoamAt,now()+12000);
   });
-  hit.addEventListener('click', () => {
-    const t = now();
-    pokeCount = t - lastPokeAt < 5200 ? pokeCount + 1 : 1;
-    lastPokeAt = t;
-    root.classList.remove('is-poked');
-    void hit.offsetWidth;
-    root.classList.add('is-poked');
-    window.setTimeout(() => root.classList.remove('is-poked'), 460);
-    if (pokeCount === 1) {
-      sayBuddy('Hey! Watch where you poke. I’m trying to help.', 'annoyed', 3600);
-    } else if (pokeCount === 2) {
-      sayBuddy('Again?! Fine. I’ll keep an eye on you too.', 'annoyed', 4100);
-    } else {
-      sayBuddy('You asked for it. Catch me if you can!', 'annoyed', 5000);
-      chaseCursor(5200);
+  hit.addEventListener('click',()=>{
+    const t=now();pokeCount=t-lastPokeAt<6500?pokeCount+1:1;lastPokeAt=t;
+    root.classList.remove('is-poked');void hit.offsetWidth;root.classList.add('is-poked');
+    if(pokeCount===1)showBubble('Ow. That is my eye, you know.', 'annoyed',3600);
+    else if(pokeCount===2)showBubble('Seriously? I’m trying to help here.', 'annoyed',4200);
+    else{
+      showBubble('That’s it. Catch me if you can!', 'annoyed',4700);
+      chaseCursor(3200);
     }
   });
 
   function blink() {
-    root.classList.remove('is-blinking');
-    void hit.offsetWidth;
-    root.classList.add('is-blinking');
-    window.setTimeout(() => root.classList.remove('is-blinking'), 260);
-    lastBlinkAt = now() + random(2800, 6800);
+    root.classList.remove('is-blinking');void hit.offsetWidth;root.classList.add('is-blinking');
+    window.setTimeout(()=>root.classList.remove('is-blinking'),280);
+    nextBlinkAt=now()+random(4600,9200);
+  }
+  function beginRoam() {
+    target=pointOnScreen();
+    movement='roam';
+    nextRoamAt=Infinity;
   }
 
   function frame(timestamp) {
     requestAnimationFrame(frame);
-    if (!root.classList.contains('is-visible') || document.hidden) {
-      lastFrame = timestamp;
-      return;
-    }
-    const dt = Math.min(.045, Math.max(.001, (timestamp - (lastFrame || timestamp)) / 1000));
-    lastFrame = timestamp;
+    if(!root.classList.contains('is-visible')||document.hidden){lastFrame=timestamp;return;}
+    if(timestamp-lastFrame<32)return;
+    const dt=Math.min(.05,Math.max(.001,(timestamp-(lastFrame||timestamp))/1000));
+    lastFrame=timestamp;
 
-    if (timestamp > lastBlinkAt) blink();
-
-    if (!hovered && cursor.known && timestamp - lastPointerAt > 10800 &&
-        timestamp - lastChaseAt > 17500 && timestamp > chaseUntil) {
-      sayBuddy('You went quiet. I’m coming over — need help?', 'idle', 4400);
-      chaseCursor(3600);
+    if(timestamp>nextBlinkAt)blink();
+    if(root.classList.contains('bubble-visible')&&timestamp>bubbleUntil){
+      root.classList.remove('bubble-visible');
     }
-    if (timestamp > chaseUntil && root.classList.contains('is-chasing')) {
+    if(movement==='idle'&&!hovered&&timestamp>nextRoamAt)beginRoam();
+
+    // Only approach the pointer after a long quiet spell, and never more than once per 45s.
+    if(movement==='idle'&&!hovered&&hasSeenPointer&&timestamp-lastPointerAt>14500&&
+       timestamp-lastChaseAt>45000&&Math.random()<.025){
+      showBubble('You’ve gone quiet. Need me to check something?', 'idle',4200);
+      chaseCursor(2500);
+    }
+
+    const dx=target.x-x,dy=target.y-y,distance=Math.hypot(dx,dy);
+    const speed=movement==='chase'?205:138;
+    if(distance>1){
+      const step=Math.min(1,speed*dt/distance);
+      x+=dx*step;y+=dy*step;
+    }
+    if(distance<=15&&movement!=='idle'){
+      movement='idle';
       root.classList.remove('is-chasing');
-      target = pointOnScreen();
-      pauseUntil = timestamp + 500;
+      if(chaseUntil>0&&timestamp<chaseUntil){
+        chaseUntil=0;
+        nextRoamAt=timestamp+random(28000,44000);
+      }else{
+        nextRoamAt=timestamp+random(30000,52000);
+      }
     }
-
-    if (timestamp > chaseUntil && timestamp > pauseUntil && Math.hypot(target.x - x, target.y - y) < 17) {
-      target = pointOnScreen();
-      pauseUntil = timestamp + random(500, 1500);
-    }
-
-    const dx = target.x - x;
-    const dy = target.y - y;
-    const distance = Math.hypot(dx, dy);
-    const speed = reduced ? 44 : (root.classList.contains('is-chasing') ? 225 : 112);
-    if (distance > 1) {
-      const step = Math.min(1, speed * dt / distance);
-      x += dx * step;
-      y += dy * step;
-    }
-    const running = distance > 15;
-    root.classList.toggle('is-running', running);
-    if (Math.abs(dx) > 1) root.classList.toggle('face-left', dx < 0);
-
-    const gx = cursor.known ? clamp((cursor.x - x) / 125, -1, 1) : 0;
-    const gy = cursor.known ? clamp((cursor.y - y) / 105, -1, 1) : 0;
-    pupil.style.transform = 'translate(' + (gx * 5.5).toFixed(1) + 'px,' + (gy * 4).toFixed(1) + 'px)';
+    root.classList.toggle('is-running',movement!=='idle'&&distance>13);
+    root.classList.toggle('is-chasing',movement==='chase');
+    if(Math.abs(dx)>2)root.classList.toggle('face-left',dx<0);
     position();
   }
 
   position();
-  window.addEventListener('resize', () => {
-    const b = bounds();
-    x = clamp(x, b.minX, b.maxX);
-    y = clamp(y, b.minY, b.maxY);
-    target = pointOnScreen();
+  window.addEventListener('resize',()=>{
+    const b=bounds();x=clamp(x,b.minX,b.maxX);y=clamp(y,b.minY,b.maxY);
+    if(movement==='idle')target={x,y};else target=pointOnScreen();
     position();
-  }, { passive:true });
+  },{passive:true});
   requestAnimationFrame(frame);
 })();
 
